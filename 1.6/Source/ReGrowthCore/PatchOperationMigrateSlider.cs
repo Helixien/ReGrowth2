@@ -4,7 +4,6 @@ using Verse;
 
 namespace ReGrowthCore
 {
-    // Run before the framework slider fills an absent setting with its default.
     public class PatchOperationMigrateSlider : PatchOperation
     {
         public string packageId;

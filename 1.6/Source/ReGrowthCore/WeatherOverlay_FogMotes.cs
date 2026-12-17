@@ -21,7 +21,6 @@ namespace ReGrowthCore
 
         public override void TickOverlay(Map map, float lerpFactor)
         {
-            // Both weather workers tick during a transition. Only the current one emits smoke.
             var current = map.weatherManager.curWeather;
             if (weatherDef != null && weatherDef != current)
                 return;

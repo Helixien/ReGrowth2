@@ -56,7 +56,6 @@
 					<texPath>Things/Building/Linked/RG_CrystalRockFleck_Atlas</texPath>
 				</value>
 			</li>
-			<!-- Jewelry shares one rock texture across ruby, sapphire and diamond. -->
 			<li Class="PatchOperationReplace" MayRequire="kikohi.jewelry">
 				<xpath>/Defs/ThingDef[@Name="MineableGemBase" and @ParentName="RockBase"]/graphicData/texPath</xpath>
 				<value>
@@ -90,7 +89,7 @@
 					<texPath>Things/Building/Linked/RG_CrystalRockFleck_Atlas</texPath>
 				</value>
 			</li>
-			<!-- Dark Ages removes the beetle deposit when Medieval Overhaul is active. -->
+			<!-- Dark Ages : Beasts and Monsters -->
 			<li Class="PatchOperationReplace" MayRequire="Van.Beasts">
 				<xpath>/Defs/ThingDef[defName="DA_MineableSteelBeetle"]/graphicData/texPath</xpath>
 				<success>Always</success>

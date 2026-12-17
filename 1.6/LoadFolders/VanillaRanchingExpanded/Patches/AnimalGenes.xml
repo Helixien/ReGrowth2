@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- Create missing local lists without replacing inherited comps. -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[
 			defName="RG_Rabbit" or defName="RG_SabertoothSquirrel" or defName="RG_Synthetion"
@@ -11,7 +10,6 @@
 		</value>
 	</Operation>
 
-	<!-- Animals and fertilized eggs carry genes. The hemolope only exists with Biotech. -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[
 			defName="RG_Rabbit" or defName="RG_Neutrolope" or defName="RG_Hemolope" or
@@ -28,7 +26,6 @@
 		</value>
 	</Operation>
 
-	<!-- Preserve individual eggs' genes when stacks merge, split or hatch. -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[
 			defName="RG_EggKiwiFertilized" or defName="RG_EggWoollyStegosaurusFertilized" or defName="RG_RimclawEggFertilized" or

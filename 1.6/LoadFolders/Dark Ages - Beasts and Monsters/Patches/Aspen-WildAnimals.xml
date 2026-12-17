@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- Keep existing spawn weights whether set on the biome or on the animal. -->
 	<Operation Class="PatchOperationAdd">
 		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
 			not(DA_ForestOwlcat) and /Defs/PawnKindDef[defName="DA_ForestOwlcat"] and

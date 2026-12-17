@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Defs>
-	<!-- Both species use CompMilkable for their chemical products. -->
 	<VEF.AnimalGenes.FeratypeDef>
 		<defName>RG_Neutrolope</defName>
 		<label>neutrolope</label>
