@@ -74,6 +74,7 @@
 			<li>RG_Synthetion</li>
 			<li>RG_Rimclaw</li>
 			<li MayRequire="Ludeon.RimWorld.Biotech">RG_Hemolope</li>
+			<li MayRequire="ReGrowth.BOTR.BoilingForest">RG_Owlbeast</li>
 			<!-- Odyssey animals -->
 			<li MayRequire="Ludeon.RimWorld.Odyssey">Alligator</li>
 			<li MayRequire="Ludeon.RimWorld.Odyssey">AlphaThrumbo</li>
