@@ -82,6 +82,18 @@
 					<texPath>Things/Building/Linked/RG_SolidIceWall_Atlas</texPath>
 				</value>
 			</li>
+			<li Class="PatchOperationReplace" MayRequire="vanillaexpanded.gravship">
+				<xpath>/Defs/ThingDef[defName="VGE_Compressed_Vacstone"]/graphicData/texPath</xpath>
+				<value>
+					<texPath>Things/Building/Linked/RG_AsteroidWall_Atlas</texPath>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace" MayRequire="vanillaexpanded.gravship">
+				<xpath>/Defs/ThingDef[defName="VGE_Compressed_Steel" or defName="VGE_Compressed_Silver" or defName="VGE_Compressed_Gold" or defName="VGE_Compressed_Uranium" or defName="VGE_Compressed_Plasteel" or defName="VGE_Compressed_Jade"]/graphicData/texPath</xpath>
+				<value>
+					<texPath>Things/Building/Linked/RG_AsteroidWallFlecked_Atlas</texPath>
+				</value>
+			</li>
 			<!-- Vanilla Psycaster Expanded -->
 			<li Class="PatchOperationReplace" MayRequire="VanillaExpanded.VPsycastsE">
 				<xpath>/Defs/ThingDef[defName="VPE_EltexOre"]/graphicData/texPath</xpath>
