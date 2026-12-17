@@ -35,6 +35,7 @@ This mod is as lightweight as possible, adding the minimum of code required and 
 		<li>Ludeon.RimWorld.Anomaly</li>
 		<li>Ludeon.RimWorld.Odyssey</li>
 		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+		<li>vanillaexpanded.ranching</li>
 		<li>VanillaExpanded.VCEF</li>
 		<li>OskarPotocki.VFE.Tribals</li>
 		<li>oskarpotocki.vfe.empire</li>
@@ -71,5 +72,12 @@ This mod is as lightweight as possible, adding the minimum of code required and 
 			<li>zal.wmbp</li>
 			<li>NoAbandonedCamp</li>
 		</v1.6>
+		<v1.7>
+			<li>Owlchemist.PerspectiveOres</li>
+			<li>Odeum.WMBP</li>
+			<li>Odeum.BiomesKit</li>
+			<li>zal.wmbp</li>
+			<li>NoAbandonedCamp</li>
+		</v1.7>
 	</incompatibleWithByVersion>
 </ModMetaData>

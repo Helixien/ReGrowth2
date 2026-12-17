@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Create missing local lists without replacing inherited comps. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[
+			defName="RG_Rabbit" or defName="RG_SabertoothSquirrel" or defName="RG_Synthetion"
+		][not(comps)]</xpath>
+		<success>Always</success>
+		<value>
+			<comps/>
+		</value>
+	</Operation>
+
+	<!-- Animals and fertilized eggs carry genes. The hemolope only exists with Biotech. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[
+			defName="RG_Rabbit" or defName="RG_Neutrolope" or defName="RG_Hemolope" or
+			defName="RG_KiwiBird" or defName="RG_WoollyStegosaurus" or defName="RG_Rimclaw" or
+			defName="RG_Dodo" or defName="RG_SabertoothSquirrel" or defName="RG_ArcticDrak" or
+			defName="RG_Thrinaxodon" or defName="RG_Velociraptor" or defName="RG_Synthetion" or
+			defName="RG_EggKiwiFertilized" or defName="RG_EggWoollyStegosaurusFertilized" or defName="RG_RimclawEggFertilized" or
+			defName="RG_EggDodoEggFertilized" or defName="RG_EggArticDrakFertilized" or
+			defName="RG_EggThrinaxodonFertilized" or defName="RG_EggVelociraptorFertilized"
+		]/comps[not(li[@Class="VEF.AnimalGenes.CompProperties_AnimalGenes"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="VEF.AnimalGenes.CompProperties_AnimalGenes"/>
+		</value>
+	</Operation>
+
+	<!-- Preserve individual eggs' genes when stacks merge, split or hatch. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[
+			defName="RG_EggKiwiFertilized" or defName="RG_EggWoollyStegosaurusFertilized" or defName="RG_RimclawEggFertilized" or
+			defName="RG_EggDodoEggFertilized" or defName="RG_EggArticDrakFertilized" or
+			defName="RG_EggThrinaxodonFertilized" or defName="RG_EggVelociraptorFertilized"
+		]/comps[not(li[@Class="VanillaRanchingExpanded.CompProperties_GroupedEggGenes"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="VanillaRanchingExpanded.CompProperties_GroupedEggGenes"/>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[
+			defName="RG_EggKiwiFertilized" or defName="RG_EggWoollyStegosaurusFertilized" or defName="RG_RimclawEggFertilized" or
+			defName="RG_EggDodoEggFertilized" or defName="RG_EggArticDrakFertilized" or
+			defName="RG_EggThrinaxodonFertilized" or defName="RG_EggVelociraptorFertilized"
+		][not(inspectorTabs)]</xpath>
+		<success>Always</success>
+		<value>
+			<inspectorTabs/>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[
+			defName="RG_EggKiwiFertilized" or defName="RG_EggWoollyStegosaurusFertilized" or defName="RG_RimclawEggFertilized" or
+			defName="RG_EggDodoEggFertilized" or defName="RG_EggArticDrakFertilized" or
+			defName="RG_EggThrinaxodonFertilized" or defName="RG_EggVelociraptorFertilized"
+		]/inspectorTabs[not(li="VEF.AnimalGenes.ITab_AnimalGenes")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>VEF.AnimalGenes.ITab_AnimalGenes</li>
+		</value>
+	</Operation>
+</Patch>

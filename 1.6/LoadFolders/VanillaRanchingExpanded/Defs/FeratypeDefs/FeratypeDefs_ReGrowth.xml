@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Both species use CompMilkable for their chemical products. -->
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_Neutrolope</defName>
+		<label>neutrolope</label>
+		<description>A fragile relative of the boomalope engineered to produce neutroamine. Ranchers can milk both males and females.</description>
+		<feratypeFamily>VRE_Boomalope</feratypeFamily>
+		<race>RG_Neutrolope</race>
+		<iconPath>Things/Pawn/Animal/Neutrolope/Neutrolope_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_AverageMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_AverageIntelligence</li>
+			<li>VRE_AverageMilk</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef MayRequire="Ludeon.RimWorld.Biotech">
+		<defName>RG_Hemolope</defName>
+		<label>hemolope</label>
+		<description>A short-lived relative of the boomalope bred for hemogen production. Both sexes grow a large sac of hemogen on their backs.</description>
+		<feratypeFamily>VRE_Boomalope</feratypeFamily>
+		<race>RG_Hemolope</race>
+		<iconPath>Things/Pawn/Animal/Hemolope/Hemolope_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_AverageMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_AverageIntelligence</li>
+			<li>VRE_AverageMilk</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_WoollyStegosaurus</defName>
+		<label>woolly stegosaurus</label>
+		<description>This slow-moving herbivore grows a thick coat beneath its bony plates. It can learn to defend its handler with its spiked tail.</description>
+		<feratypeFamily>RG_WoollyStegosaurs</feratypeFamily>
+		<race>RG_WoollyStegosaurus</race>
+		<iconPath>Things/Pawn/Animal/ReGrowth/WoollyStegosaurus/WoollyStegosaurus_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_Slow</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_AverageMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_IntermediateIntelligence</li>
+			<li>VRE_AverageWool</li>
+			<li>VRE_AverageEggYield</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_KiwiBird</defName>
+		<label>kiwi</label>
+		<description>A round, flightless bird native to tropical forests. A hen typically lays a single egg at a time.</description>
+		<feratypeFamily>RG_Kiwis</feratypeFamily>
+		<race>RG_KiwiBird</race>
+		<iconPath>Things/Pawn/Animal/Kiwi/Kiwi_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_AverageMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_AverageIntelligence</li>
+			<li>VRE_AverageEggYield</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_Rabbit</defName>
+		<label>rabbit</label>
+		<description>A quick, light-footed herbivore. Its kits mature quickly, allowing ranchers to select for larger litters over just a few seasons.</description>
+		<feratypeFamily>RG_Rabbits</feratypeFamily>
+		<race>RG_Rabbit</race>
+		<iconPath>Things/Pawn/Animal/Rabbit/Rabbit_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_AverageMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_AverageIntelligence</li>
+			<li>VRE_AverageLitters</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_Rimclaw</defName>
+		<label>rimclaw</label>
+		<description>A lean, swift predator with a voracious appetite. A skilled handler can teach a tame rimclaw complex tasks, but a failed taming attempt can turn deadly.</description>
+		<feratypeFamily>RG_Rimclaws</feratypeFamily>
+		<race>RG_Rimclaw</race>
+		<iconPath>Things/Pawn/Animal/ReGrowth/Rimclaw/Rimclaw_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_FastMetabolism</li>
+			<li>VRE_Lean</li>
+			<li>VRE_AdvancedIntelligence</li>
+			<li>VRE_AverageEggYield</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+</Defs>

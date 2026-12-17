@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- Keep any existing partners and crossbreeding rules. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="RG_Neutrolope" or defName="RG_Hemolope"]/race[not(canCrossBreedWith)]</xpath>
+		<success>Always</success>
+		<value>
+			<canCrossBreedWith/>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/ThingDef[defName="RG_Neutrolope" or defName="RG_Hemolope"][not(modExtensions/li[@Class="VEF.AnimalBehaviours.AnimalCrossbreedExtension"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="VEF.AnimalBehaviours.AnimalCrossbreedExtension">
+				<crossBreedKindDef>Random</crossBreedKindDef>
+				<weightForMother>0.6</weightForMother>
+			</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="RG_Neutrolope" or defName="RG_Hemolope"]/race/canCrossBreedWith[not(li="Boomalope")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>Boomalope</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="RG_Neutrolope" or defName="RG_Hemolope"]/race/canCrossBreedWith[not(li="Toxalope")]</xpath>
+		<success>Always</success>
+		<value>
+			<li MayRequire="Ludeon.RimWorld.Biotech">Toxalope</li>
+		</value>
+	</Operation>
+
+	<!-- Toxalope inherits these partners from BoomalopeThingBase. -->
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Boomalope" or defName="RG_Hemolope"]/race/canCrossBreedWith[not(li="RG_Neutrolope")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>RG_Neutrolope</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Boomalope" or defName="RG_Neutrolope"]/race/canCrossBreedWith[not(li="RG_Hemolope")]</xpath>
+		<success>Always</success>
+		<value>
+			<li MayRequire="Ludeon.RimWorld.Biotech">RG_Hemolope</li>
+		</value>
+	</Operation>
+</Patch>

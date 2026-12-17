@@ -27,7 +27,7 @@
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
 		<label>Enable new rock texture</label>
-		<tooltip>Enable our new textures for rocks. Includes support for DLCs, Vanilla Expanded and Expanded Materials.</tooltip>
+		<tooltip>Enable our new textures for rocks. Includes support for DLCs, Vanilla Expanded, Expanded Materials and Jewelry.</tooltip>
 		<id>RG_Alternative_Rock_Textures</id>
 		<category>RG_RetexturesSettings</category>
 		<order>5</order>
@@ -52,6 +52,13 @@
 			</li>
 			<li Class="PatchOperationReplace">
 				<xpath>/Defs/ThingDef[defName="MineableJade"]/graphicData/texPath</xpath>
+				<value>
+					<texPath>Things/Building/Linked/RG_CrystalRockFleck_Atlas</texPath>
+				</value>
+			</li>
+			<!-- Jewelry shares one rock texture across ruby, sapphire and diamond. -->
+			<li Class="PatchOperationReplace" MayRequire="kikohi.jewelry">
+				<xpath>/Defs/ThingDef[@Name="MineableGemBase" and @ParentName="RockBase"]/graphicData/texPath</xpath>
 				<value>
 					<texPath>Things/Building/Linked/RG_CrystalRockFleck_Atlas</texPath>
 				</value>
@@ -83,9 +90,10 @@
 					<texPath>Things/Building/Linked/RG_CrystalRockFleck_Atlas</texPath>
 				</value>
 			</li>
-			<!-- Dark Ages : Beasts and Monsters -->
+			<!-- Dark Ages removes the beetle deposit when Medieval Overhaul is active. -->
 			<li Class="PatchOperationReplace" MayRequire="Van.Beasts">
 				<xpath>/Defs/ThingDef[defName="DA_MineableSteelBeetle"]/graphicData/texPath</xpath>
+				<success>Always</success>
 				<value>
 					<texPath>Things/Building/Linked/RG_RockFlecked_Atlas</texPath>
 				</value>

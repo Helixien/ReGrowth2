@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_WoollyStegosaurs</defName>
+		<label>woolly stegosaurs</label>
+		<description>Large, plate-backed grazers that dig for roots in cold soil. Ranchers prize them for their dense wool and large eggs.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_Kiwis</defName>
+		<label>kiwis</label>
+		<description>Small, flightless forest birds that lay remarkably large eggs for their size.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_Rabbits</defName>
+		<label>rabbits</label>
+		<description>Small grazing mammals with short pregnancies and frequent litters.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_Rimclaws</defName>
+		<label>rimclaws</label>
+		<description>Large, intelligent predators descended from iguanas. They thrive in hot, polluted habitats.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_Dodos</defName>
+		<label>dodos</label>
+		<description>Flightless island birds that swallow small stones to grind fruit in their gizzards.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_SabertoothSquirrels</defName>
+		<label>sabertooth squirrels</label>
+		<description>Bushy-tailed rodents with long front teeth that can split hard nuts and dig through tough soil.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_ArcticDraks</defName>
+		<label>arctic draks</label>
+		<description>Solitary hunters that swim under the ice and lie in wait for prey at breathing holes.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_Thrinaxodons</defName>
+		<label>thrinaxodons</label>
+		<description>Small, burrowing synapsids that shelter from the cold underground and hunt in packs.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_Velociraptors</defName>
+		<label>velociraptors</label>
+		<description>Swift, feathered predators that hunt together and slash at prey with sickle-shaped claws. All members of this lineage are female.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_Synthetions</defName>
+		<label>synthetions</label>
+		<description>Nimble herd animals that graze on tough grasses. Males spar with the branching horns on their snouts.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+</Defs>

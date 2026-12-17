@@ -23,6 +23,7 @@
 		<li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">1.6/LoadFolders/Vanilla Expanded Framework</li>
 		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/Vanilla Landmarks Expanded</li>
 		<li IfModActive="DankPyon.Medieval.Overhaul">1.6/LoadFolders/Medieval Overhaul</li>
+		<li IfModActive="Van.Beasts">1.6/LoadFolders/Dark Ages - Beasts and Monsters</li>
 	</v1.6>
 	<v1.7>
 		<li>/</li>
@@ -35,5 +36,7 @@
 		<li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">1.6/LoadFolders/Vanilla Expanded Framework</li>
 		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/Vanilla Landmarks Expanded</li>
 		<li IfModActive="DankPyon.Medieval.Overhaul">1.6/LoadFolders/Medieval Overhaul</li>
+		<li IfModActive="Van.Beasts">1.6/LoadFolders/Dark Ages - Beasts and Monsters</li>
+		<li IfModActive="vanillaexpanded.ranching">1.6/LoadFolders/VanillaRanchingExpanded</li>
 	</v1.7>
 </loadFolders>
