@@ -44,5 +44,6 @@
 		<li IfModActive="Van.Beasts">1.6/LoadFolders/Dark Ages - Beasts and Monsters</li>
 		<li IfModActive="VanillaExpanded.VanillaAnimalsExpanded" IfModNotActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Vanilla Animals Expanded - No Odyssey</li>
 		<li IfModActive="vanillaexpanded.ranching">1.6/LoadFolders/VanillaRanchingExpanded</li>
+		<li IfModActive="jongsh.endlesshorizon">1.6/LoadFolders/Endless Horizon</li>
 	</v1.7>
 </loadFolders>
