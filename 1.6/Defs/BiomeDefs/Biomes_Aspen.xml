@@ -174,12 +174,22 @@
 			<Swan MayRequire="Ludeon.RimWorld.Odyssey">0.1</Swan>
 			<Sparrow MayRequire="Ludeon.RimWorld.Odyssey">0.5</Sparrow>
 			<Crow MayRequire="Ludeon.RimWorld.Odyssey">0.5</Crow>
+			<AEXP_ArcticCoyote MayRequire="VanillaExpanded.VanillaAnimalsExpanded">0.15</AEXP_ArcticCoyote>
+			<AEXP_BlackBear MayRequire="VanillaExpanded.VanillaAnimalsExpanded">0.1</AEXP_BlackBear>
+			<AEXP_Beaver MayRequire="VanillaExpanded.VanillaAnimalsExpanded">0.07</AEXP_Beaver>
+			<AEXP_Boombat MayRequire="VanillaExpanded.VanillaAnimalsExpanded">0.05</AEXP_Boombat>
+			<AEXP_Hedgehog MayRequire="VanillaExpanded.VanillaAnimalsExpanded">0.5</AEXP_Hedgehog>
+			<AEXP_MegaWolverine MayRequire="VanillaExpanded.VanillaAnimalsExpanded">0.05</AEXP_MegaWolverine>
+			<AEXP_RedPanda MayRequire="VanillaExpanded.VanillaAnimalsExpanded">0.05</AEXP_RedPanda>
+			<AEXP_WildGoose MayRequire="VanillaExpanded.VanillaAnimalsExpanded">0.25</AEXP_WildGoose>
 		</wildAnimals>
 		<pollutionWildAnimals MayRequire="Ludeon.RimWorld.Biotech">
 			<WasteRat MayRequire="Ludeon.RimWorld.Biotech">1</WasteRat>
 			<Rat>0.5</Rat>
 			<Raccoon>0.25</Raccoon>
 			<Warg>0.05</Warg>
+			<VAEWaste_Wasteffalo MayRequire="VanillaExpanded.VAEWaste">0.5</VAEWaste_Wasteffalo>
+			<VAEWaste_Toxbear MayRequire="VanillaExpanded.VAEWaste">0.07</VAEWaste_Toxbear>
 		</pollutionWildAnimals>
 		<coastalWildAnimals>
 			<Walrus MayRequire="Ludeon.RimWorld.Odyssey">0.1</Walrus>

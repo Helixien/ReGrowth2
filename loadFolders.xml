@@ -22,8 +22,11 @@
 		<li IfModActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Odyssey</li>
 		<li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">1.6/LoadFolders/Vanilla Expanded Framework</li>
 		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/Vanilla Landmarks Expanded</li>
+		<li IfModActive="VanillaExpanded.VPlantsE">1.6/LoadFolders/Vanilla Plants Expanded</li>
 		<li IfModActive="DankPyon.Medieval.Overhaul">1.6/LoadFolders/Medieval Overhaul</li>
+		<li IfModActive="zal.berryexpanded">1.6/LoadFolders/Berry Expanded</li>
 		<li IfModActive="Van.Beasts">1.6/LoadFolders/Dark Ages - Beasts and Monsters</li>
+		<li IfModActive="VanillaExpanded.VanillaAnimalsExpanded" IfModNotActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Vanilla Animals Expanded - No Odyssey</li>
 	</v1.6>
 	<v1.7>
 		<li>/</li>
@@ -35,8 +38,11 @@
 		<li IfModActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Odyssey</li>
 		<li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">1.6/LoadFolders/Vanilla Expanded Framework</li>
 		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/Vanilla Landmarks Expanded</li>
+		<li IfModActive="VanillaExpanded.VPlantsE">1.6/LoadFolders/Vanilla Plants Expanded</li>
 		<li IfModActive="DankPyon.Medieval.Overhaul">1.6/LoadFolders/Medieval Overhaul</li>
+		<li IfModActive="zal.berryexpanded">1.6/LoadFolders/Berry Expanded</li>
 		<li IfModActive="Van.Beasts">1.6/LoadFolders/Dark Ages - Beasts and Monsters</li>
+		<li IfModActive="VanillaExpanded.VanillaAnimalsExpanded" IfModNotActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Vanilla Animals Expanded - No Odyssey</li>
 		<li IfModActive="vanillaexpanded.ranching">1.6/LoadFolders/VanillaRanchingExpanded</li>
 	</v1.7>
 </loadFolders>

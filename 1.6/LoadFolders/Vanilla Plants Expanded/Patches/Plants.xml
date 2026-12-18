@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="VCE_BearBerryBush"]/plant[not(sowResearchPrerequisites)]</xpath>
+		<success>Always</success>
+		<value>
+			<sowResearchPrerequisites/>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName="VCE_BearBerryBush"]/plant/sowResearchPrerequisites[not(li="RG_BerryCultivation")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>RG_BerryCultivation</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VCE_Grass" or defName="VCE_TallGrass"]/graphicData/texPath[.="Things/Plant/Grass"]</xpath>
+		<success>Always</success>
+		<value>
+			<texPath>Things/Plant/RG_Grass</texPath>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VCE_Grass" or defName="VCE_TallGrass"]/plant/leaflessGraphicPath[.="Things/Plant/Grass_Leafless"]</xpath>
+		<success>Always</success>
+		<value>
+			<leaflessGraphicPath>Things/Plant/_Leafless/RG_Grass_Leafless</leaflessGraphicPath>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/ThingDef[defName="VCE_Agave"]/plant/visualSizeRange[.="0.9~1.4"]</xpath>
+		<success>Always</success>
+		<value>
+			<visualSizeRange>0.6~1.0</visualSizeRange>
+		</value>
+	</Operation>
+</Patch>

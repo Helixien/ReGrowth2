@@ -2,7 +2,8 @@
 <Patch>
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[
-			defName="RG_Rabbit" or defName="RG_SabertoothSquirrel" or defName="RG_Synthetion"
+			defName="RG_Rabbit" or defName="Hare" or defName="Snowhare" or
+			defName="RG_SabertoothSquirrel" or defName="RG_Synthetion"
 		][not(comps)]</xpath>
 		<success>Always</success>
 		<value>
@@ -12,7 +13,8 @@
 
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[
-			defName="RG_Rabbit" or defName="RG_Neutrolope" or defName="RG_Hemolope" or
+			defName="RG_Rabbit" or defName="Hare" or defName="Snowhare" or
+			defName="RG_Neutrolope" or defName="RG_Hemolope" or
 			defName="RG_KiwiBird" or defName="RG_WoollyStegosaurus" or defName="RG_Rimclaw" or
 			defName="RG_Dodo" or defName="RG_SabertoothSquirrel" or defName="RG_ArcticDrak" or
 			defName="RG_Thrinaxodon" or defName="RG_Velociraptor" or defName="RG_Synthetion" or

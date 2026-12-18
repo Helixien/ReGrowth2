@@ -81,13 +81,8 @@
 		</animalGenes>
 	</VEF.AnimalGenes.FeratypeDef>
 
-	<VEF.AnimalGenes.FeratypeDef>
-		<defName>RG_Rabbit</defName>
-		<label>rabbit</label>
-		<description>A quick, light-footed herbivore. Its kits mature quickly, allowing ranchers to select for larger litters over just a few seasons.</description>
+	<VEF.AnimalGenes.FeratypeDef Name="RG_RabbitFeratypeBase" Abstract="True">
 		<feratypeFamily>RG_Rabbits</feratypeFamily>
-		<race>RG_Rabbit</race>
-		<iconPath>Things/Pawn/Animal/Rabbit/Rabbit_east</iconPath>
 		<animalGenes>
 			<li>VRE_AverageVitality</li>
 			<li>VRE_AverageSpeed</li>
@@ -99,6 +94,30 @@
 			<li>VRE_AverageIntelligence</li>
 			<li>VRE_AverageLitters</li>
 		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef ParentName="RG_RabbitFeratypeBase">
+		<defName>RG_Rabbit</defName>
+		<label>rabbit</label>
+		<description>A quick, light-footed herbivore. Its kits mature quickly, allowing ranchers to select for larger litters over just a few seasons.</description>
+		<race>RG_Rabbit</race>
+		<iconPath>Things/Pawn/Animal/Rabbit/Rabbit_east</iconPath>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef ParentName="RG_RabbitFeratypeBase">
+		<defName>RG_Hare</defName>
+		<label>hare</label>
+		<description>A solitary grazer that relies on speed to escape predators. Its young, called leverets, mature in a few weeks.</description>
+		<race>Hare</race>
+		<iconPath>Things/Pawn/Animal/RG_Hare/Hare_east</iconPath>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef ParentName="RG_RabbitFeratypeBase">
+		<defName>RG_Snowhare</defName>
+		<label>snowhare</label>
+		<description>A hardy, pale-coated hare that digs through deep snow to reach the plants beneath it.</description>
+		<race>Snowhare</race>
+		<iconPath>Things/Pawn/Animal/RG_Hare/Hare_east</iconPath>
 	</VEF.AnimalGenes.FeratypeDef>
 
 	<VEF.AnimalGenes.FeratypeDef>

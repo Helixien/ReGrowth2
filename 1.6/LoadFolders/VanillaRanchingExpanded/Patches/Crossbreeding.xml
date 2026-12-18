@@ -1,14 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<Operation Class="PatchOperationAdd">
-		<xpath>Defs/ThingDef[defName="RG_Neutrolope" or defName="RG_Hemolope"]/race[not(canCrossBreedWith)]</xpath>
+		<xpath>Defs/ThingDef[
+			defName="RG_Neutrolope" or defName="RG_Hemolope" or
+			defName="RG_Rabbit" or defName="Hare" or defName="Snowhare"
+		]/race[not(canCrossBreedWith)]</xpath>
 		<success>Always</success>
 		<value>
 			<canCrossBreedWith/>
 		</value>
 	</Operation>
 	<Operation Class="PatchOperationAddModExtension">
-		<xpath>Defs/ThingDef[defName="RG_Neutrolope" or defName="RG_Hemolope"][not(modExtensions/li[@Class="VEF.AnimalBehaviours.AnimalCrossbreedExtension"])]</xpath>
+		<xpath>Defs/ThingDef[
+			defName="RG_Neutrolope" or defName="RG_Hemolope" or
+			defName="RG_Rabbit" or defName="Hare" or defName="Snowhare"
+		][not(modExtensions/li[@Class="VEF.AnimalBehaviours.AnimalCrossbreedExtension"])]</xpath>
 		<success>Always</success>
 		<value>
 			<li Class="VEF.AnimalBehaviours.AnimalCrossbreedExtension">
@@ -45,6 +51,28 @@
 		<success>Always</success>
 		<value>
 			<li MayRequire="Ludeon.RimWorld.Biotech">RG_Hemolope</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Hare" or defName="Snowhare"]/race/canCrossBreedWith[not(li="RG_Rabbit")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>RG_Rabbit</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="RG_Rabbit" or defName="Snowhare"]/race/canCrossBreedWith[not(li="Hare")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>Hare</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="RG_Rabbit" or defName="Hare"]/race/canCrossBreedWith[not(li="Snowhare")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>Snowhare</li>
 		</value>
 	</Operation>
 </Patch>
