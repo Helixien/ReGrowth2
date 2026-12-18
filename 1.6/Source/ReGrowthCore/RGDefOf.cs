@@ -23,7 +23,14 @@ namespace ReGrowthCore
 
 		[MayRequireOdyssey] public static TerrainDef HotSpring;
 
+		[MayRequire("ReGrowth.BOTR.BoilingForest")] public static TerrainDef RG_HotSpring;
+
+		[MayRequire("ReGrowth.BOTR.BoilingForest")] public static TerrainDef RG_HotSpringDeep;
+
 		public static JobDef RG_Bathe;
+		public static WeatherDef RG_Windy;
+		public static WeatherDef RG_FogStorm;
+		public static WeatherDef RG_FoggySnow;
 		public static GameConditionDef Aurora;
 		public static ThingDef RG_Filth_Neutroamine;
 		public static FleckDef RG_Splash;

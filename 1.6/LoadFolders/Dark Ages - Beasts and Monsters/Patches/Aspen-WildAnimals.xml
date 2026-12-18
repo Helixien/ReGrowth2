@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(DA_ForestOwlcat) and /Defs/PawnKindDef[defName="DA_ForestOwlcat"] and
+			not(/Defs/ThingDef[defName="DA_ForestOwlcat"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<DA_ForestOwlcat>0.15</DA_ForestOwlcat>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(DA_Taraal) and /Defs/PawnKindDef[defName="DA_Taraal"] and
+			not(/Defs/ThingDef[defName="DA_Taraal"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<DA_Taraal>0.12</DA_Taraal>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(DA_DwarvenMuffton) and /Defs/PawnKindDef[defName="DA_DwarvenMuffton"] and
+			not(/Defs/ThingDef[defName="DA_DwarvenMuffton"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<DA_DwarvenMuffton>0.30</DA_DwarvenMuffton>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(DA_NorthernDrog) and /Defs/PawnKindDef[defName="DA_NorthernDrog"] and
+			not(/Defs/ThingDef[defName="DA_NorthernDrog"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<DA_NorthernDrog>0.15</DA_NorthernDrog>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(DA_Crestel) and /Defs/PawnKindDef[defName="DA_Crestel"] and
+			not(/Defs/ThingDef[defName="DA_Crestel"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<DA_Crestel>0.08</DA_Crestel>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(DA_BeardedTroll) and /Defs/PawnKindDef[defName="DA_BeardedTroll"] and
+			not(/Defs/ThingDef[defName="DA_BeardedTroll"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<DA_BeardedTroll>0.08</DA_BeardedTroll>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(DA_RedhornedLarpah) and /Defs/PawnKindDef[defName="DA_RedhornedLarpah"] and
+			not(/Defs/ThingDef[defName="DA_RedhornedLarpah"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<DA_RedhornedLarpah>0.01</DA_RedhornedLarpah>
+		</value>
+	</Operation>
+</Patch>

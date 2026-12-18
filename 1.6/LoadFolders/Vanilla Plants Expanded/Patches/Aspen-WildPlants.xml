@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildPlants[
+			not(VCE_CherryTree) and /Defs/ThingDef[defName="VCE_CherryTree" and not(plant/wildBiomes/RG_AspenForest)]
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<VCE_CherryTree>0.01</VCE_CherryTree>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildPlants[
+			not(VCE_BearBerryBush) and /Defs/ThingDef[defName="VCE_BearBerryBush" and not(plant/wildBiomes/RG_AspenForest)]
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<VCE_BearBerryBush>0.01</VCE_BearBerryBush>
+		</value>
+	</Operation>
+</Patch>

@@ -27,7 +27,7 @@
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
 		<label>Enable new rock texture</label>
-		<tooltip>Enable our new textures for rocks. Includes support for DLCs, Vanilla Expanded and Expanded Materials.</tooltip>
+		<tooltip>Enable our new textures for rocks. Includes support for DLCs, Vanilla Expanded, Expanded Materials and Jewelry.</tooltip>
 		<id>RG_Alternative_Rock_Textures</id>
 		<category>RG_RetexturesSettings</category>
 		<order>5</order>
@@ -56,6 +56,12 @@
 					<texPath>Things/Building/Linked/RG_CrystalRockFleck_Atlas</texPath>
 				</value>
 			</li>
+			<li Class="PatchOperationReplace" MayRequire="kikohi.jewelry">
+				<xpath>/Defs/ThingDef[@Name="MineableGemBase" and @ParentName="RockBase"]/graphicData/texPath</xpath>
+				<value>
+					<texPath>Things/Building/Linked/RG_CrystalRockFleck_Atlas</texPath>
+				</value>
+			</li>
 			<!-- Odyssey -->
 			<li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Odyssey">
 				<xpath>/Defs/ThingDef[defName="Vacstone"]/graphicData</xpath>
@@ -76,6 +82,18 @@
 					<texPath>Things/Building/Linked/RG_SolidIceWall_Atlas</texPath>
 				</value>
 			</li>
+			<li Class="PatchOperationReplace" MayRequire="vanillaexpanded.gravship">
+				<xpath>/Defs/ThingDef[defName="VGE_Compressed_Vacstone"]/graphicData/texPath</xpath>
+				<value>
+					<texPath>Things/Building/Linked/RG_AsteroidWall_Atlas</texPath>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace" MayRequire="vanillaexpanded.gravship">
+				<xpath>/Defs/ThingDef[defName="VGE_Compressed_Steel" or defName="VGE_Compressed_Silver" or defName="VGE_Compressed_Gold" or defName="VGE_Compressed_Uranium" or defName="VGE_Compressed_Plasteel" or defName="VGE_Compressed_Jade"]/graphicData/texPath</xpath>
+				<value>
+					<texPath>Things/Building/Linked/RG_AsteroidWallFlecked_Atlas</texPath>
+				</value>
+			</li>
 			<!-- Vanilla Psycaster Expanded -->
 			<li Class="PatchOperationReplace" MayRequire="VanillaExpanded.VPsycastsE">
 				<xpath>/Defs/ThingDef[defName="VPE_EltexOre"]/graphicData/texPath</xpath>
@@ -86,6 +104,7 @@
 			<!-- Dark Ages : Beasts and Monsters -->
 			<li Class="PatchOperationReplace" MayRequire="Van.Beasts">
 				<xpath>/Defs/ThingDef[defName="DA_MineableSteelBeetle"]/graphicData/texPath</xpath>
+				<success>Always</success>
 				<value>
 					<texPath>Things/Building/Linked/RG_RockFlecked_Atlas</texPath>
 				</value>

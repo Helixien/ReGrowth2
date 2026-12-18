@@ -194,8 +194,8 @@ namespace ReGrowthCore
 				}
 				if (this.IsHashIntervalTick(4) && !CellImmuneToDamage(base.Position))
 				{
-					//float num = Rand.Range(0.6f, 1f);
-					Vector3 a = realPosition with { y = AltitudeLayer.MoteOverhead.AltitudeFor() };
+					var a = new Vector3(realPosition.x, 0f, realPosition.y);
+					a.y = AltitudeLayer.MoteOverhead.AltitudeFor();
 					ThrowDevilDustPuff(a + Vector3Utility.RandomHorizontalOffset(1.5f), base.Map, Rand.Range(1.5f, 3f), new ColorInt(191, 161, 127).ToColor);
 				}
 			}
@@ -359,6 +359,7 @@ namespace ReGrowthCore
 			for (int i = 0; i < tmpThings.Count; i++)
 			{
 				BattleLogEntry_DamageTaken battleLogEntry_DamageTaken = null;
+				float thingDamageFactor = damageFactor;
 				switch (tmpThings[i].def.category)
 				{
 					case ThingCategory.Pawn:
@@ -368,29 +369,29 @@ namespace ReGrowthCore
 							Find.BattleLog.Add(battleLogEntry_DamageTaken);
 							if (pawn.RaceProps.baseHealthScale < 1f)
 							{
-								damageFactor *= pawn.RaceProps.baseHealthScale;
+								thingDamageFactor *= pawn.RaceProps.baseHealthScale;
 							}
 							if (pawn.RaceProps.Animal)
 							{
-								damageFactor *= 0.75f;
+								thingDamageFactor *= 0.75f;
 							}
 							if (pawn.Downed)
 							{
-								damageFactor *= 0.2f;
+								thingDamageFactor *= 0.2f;
 							}
 							break;
 						}
 					case ThingCategory.Building:
-						damageFactor = 0f;
+						thingDamageFactor *= BuildingDamageFactor;
 						break;
 					case ThingCategory.Item:
-						damageFactor = 0f;
+						thingDamageFactor *= ItemDamageFactor;
 						break;
 					case ThingCategory.Plant:
-						damageFactor *= 1.7f;
+						thingDamageFactor *= 1.7f;
 						break;
 				}
-				tmpThings[i].TakeDamage(new DamageInfo(DamageDefOf.TornadoScratch, 1f * damageFactor, 0f, angle, this)).AssociateWithLog(battleLogEntry_DamageTaken);
+				tmpThings[i].TakeDamage(new DamageInfo(DamageDefOf.TornadoScratch, 1f * thingDamageFactor, 0f, angle, this)).AssociateWithLog(battleLogEntry_DamageTaken);
 			}
 			tmpThings.Clear();
 		}

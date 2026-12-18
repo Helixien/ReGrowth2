@@ -13,6 +13,9 @@ namespace ReGrowthCore
 		int currentDay, hour, sunrise, sunset, lastMessageDay = -1;
 		PlanetTile tile;
 		public Dictionary<int, ZoneData> growZoneRegistry = new Dictionary<int, ZoneData>();
+		public readonly HashSet<int> dirtyZoneIDs = new HashSet<int>();
+
+		public void MarkZoneDirty(Zone zone) => dirtyZoneIDs.Add(zone.ID);
 		public float tempOffsetCache, latitude, longitudeTuning, baseTemperature, worldAverage, sunLow, sunHigh;
 		List<string> report = new List<string>();
 		World world;
@@ -169,7 +172,7 @@ namespace ReGrowthCore
 			int growthNeeded = (int)(plant.plant.growDays * plant.plant.harvestMinGrowth * 60000f * 1.1f * (1f - (forSowing ? 0f : zoneData.averageGrowth / plant.plant.harvestMinGrowth)));
 			int simulatedGrowth = 0;
 			int numOfDays = 0;
-			int lifespan = (int)plant.plant.LifespanDays;
+			var lifespanDays = plant.plant.LifespanDays;
 
 			while (simulatedGrowth < growthNeeded && simulatedGrowth != -1)
 			{
@@ -180,7 +183,7 @@ namespace ReGrowthCore
 					Log.Warning("[Smart Farming] failed simulating " + plant.defName + " at zone " + zone.Position);
 					simulatedGrowth = -1;
 				}
-				else if (lifespan < numOfDays) simulatedGrowth = -1;
+				else if (lifespanDays > 0f && lifespanDays < numOfDays) simulatedGrowth = -1;
 			}
 
 			if (ReGrowthCore_SmartFarming.ModSettings.logging && Prefs.DevMode)
@@ -200,14 +203,14 @@ namespace ReGrowthCore
 			//This adjusts the ticks of light if we're doing a partial day calculation, depending on what hour it currently is
 			if (numOfDays == 0)
 			{
-				hour = 14 - hour;
-				if (hour < 1)
+				int hoursOfLightLeft = 14 - hour;
+				if (hoursOfLightLeft < 1)
 				{
-					if (hour < -3) hour = 13; //Past midnight, consider it a full day
-					else hour = 0;
+					if (hoursOfLightLeft < -3) hoursOfLightLeft = 13; //Past midnight, consider it a full day
+					else hoursOfLightLeft = 0;
 				}
 
-				ticksOfLight = 2500 * hour;
+				ticksOfLight = 2500 * hoursOfLightLeft;
 			}
 
 			//Prepare date
@@ -268,8 +271,7 @@ namespace ReGrowthCore
 
 			//Calculate the yield
 			float num = plantDefToGrow.plant.harvestYield * Current.gameInt.storyteller.difficulty.cropYieldFactor * zone.cells.Count;
-			if (zoneData.nutritionCache == 0) zoneData.nutritionCache = plantDefToGrow?.plant?.harvestedThingDef?.GetStatValueAbstract(StatDefOf.Nutrition, null) ?? 0;
-			zoneData.nutritionYield = zoneData.nutritionCache * num;
+			zoneData.nutritionYield = plantDefToGrow.plant.harvestedThingDef.GetStatValueAbstract(StatDefOf.Nutrition, null) * num;
 		}
 
 		public float CalculateTotalHungerRate()
@@ -324,6 +326,20 @@ namespace ReGrowthCore
 			{
 				return;
 			}
+			if (dirtyZoneIDs.Count > 0)
+			{
+				UpdateCommonCache();
+				foreach (var zoneID in dirtyZoneIDs)
+				{
+					var zone = map.zoneManager.AllZones.FirstOrDefault(x => x.ID == zoneID);
+					if (zone != null && zone is IPlantToGrowSettable && growZoneRegistry.ContainsKey(zoneID))
+					{
+						CalculateAll(zone, false);
+						if (growZoneRegistry.TryGetValue(zoneID, out ZoneData zoneData)) zoneData.CalculateCornerCell(zone);
+					}
+				}
+				dirtyZoneIDs.Clear();
+			}
 			if (map.IsHashIntervalTick(GenDate.TicksPerHour)) //Hourly
 			{
 				ProcessZones();
@@ -361,11 +377,8 @@ namespace ReGrowthCore
 				CalculateYield(zone, zoneData);
 				var plantDefToGrow = ((IPlantToGrowSettable)zone).GetPlantDefToGrow();
 				//Sanity check on alwaysSow in case settings were changed
-				if (ReGrowthCore_SmartFarming.ModSettings.coldSowing && zoneData.sowMode == SowMode.Smart && plantDefToGrow != null && !plantDefToGrow.plant.dieIfLeafless &&
-					(plantDefToGrow.plant.forceIsTree || plantDefToGrow.plant.harvestTag == "Wood"))
-				{
-					zoneData.alwaysSow = true;
-				}
+				zoneData.alwaysSow = ReGrowthCore_SmartFarming.ModSettings.coldSowing && zoneData.sowMode == SowMode.Smart && plantDefToGrow?.plant.dieIfLeafless is false &&
+					(plantDefToGrow.plant.forceIsTree || plantDefToGrow.plant.harvestTag == "Wood");
 			}
 		}
 

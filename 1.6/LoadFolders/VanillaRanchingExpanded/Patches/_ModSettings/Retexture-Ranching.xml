@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationConditional">
+		<xpath>Defs/PawnKindDef[defName="Muffalo"]/lifeStages[
+			li[1]/bodyGraphicData/texPath="Things/Pawn/Animal/RG_Muffalo/CalfMufallo" and
+			li[2]/bodyGraphicData/texPath="Things/Pawn/Animal/RG_Muffalo/Muffalo" and
+			li[3]/bodyGraphicData/texPath="Things/Pawn/Animal/RG_Muffalo/Muffalo"
+		]</xpath>
+		<match Class="PatchOperationSequence">
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>Defs/PawnKindDef[defName="Muffalo"]/lifeStages/li[position()=2 or position()=3]/bodyGraphicData/texPath</xpath>
+					<value>
+						<texPath>Things/Pawn/Animal/RG_Muffalo/MuffaloBull</texPath>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/PawnKindDef[defName="Muffalo"]/lifeStages/li[position()=2 or position()=3]/bodyGraphicData</xpath>
+					<value>
+						<shaderType>CutoutComplex</shaderType>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/PawnKindDef[defName="Muffalo"]/lifeStages/li[2]</xpath>
+					<value>
+						<femaleGraphicData>
+							<texPath>Things/Pawn/Animal/RG_Muffalo/Muffalo</texPath>
+							<drawSize>2.25</drawSize>
+							<color>(175,195,200)</color>
+							<shadowData>
+								<volume>(0.6, 0.45, 0.45)</volume>
+								<offset>(0,0,-0.25)</offset>
+							</shadowData>
+						</femaleGraphicData>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd">
+					<xpath>Defs/PawnKindDef[defName="Muffalo"]/lifeStages/li[3]</xpath>
+					<value>
+						<femaleGraphicData>
+							<texPath>Things/Pawn/Animal/RG_Muffalo/Muffalo</texPath>
+							<drawSize>3</drawSize>
+							<color>(175,195,200)</color>
+							<shadowData>
+								<volume>(0.8, 0.6, 0.6)</volume>
+								<offset>(0,0,-0.3)</offset>
+							</shadowData>
+						</femaleGraphicData>
+					</value>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+</Patch>

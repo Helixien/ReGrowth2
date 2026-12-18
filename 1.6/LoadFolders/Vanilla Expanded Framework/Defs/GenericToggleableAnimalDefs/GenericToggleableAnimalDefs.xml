@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+	<!--=============== Animal Toggles for VES ==============-->
+	<VEF.AnimalBehaviours.GenericToggleableAnimalDef>
+		<defName>RG_ToggleableVanillaAnimals</defName>
+		<toggleablePawns>
+			<li>Bear_Grizzly</li>
+			<li>Bear_Polar</li>
+			<li>Ostrich</li>
+			<li>Emu</li>
+			<li>Cassowary</li>
+			<li>Cougar</li>
+			<li>Panther</li>
+			<li>Lynx</li>
+			<li>Cat</li>
+			<li>YorkshireTerrier</li>
+			<li>GuineaPig</li>
+			<li>LabradorRetriever</li>
+			<li>Husky</li>
+			<li>Monkey</li>
+			<li>Chicken</li>
+			<li>Duck</li>
+			<li>Turkey</li>
+			<li>Goose</li>
+			<li>Cow</li>
+			<li>Boomalope</li>
+			<li>Muffalo</li>
+			<li>Bison</li>
+			<li>Dromedary</li>
+			<li>Goat</li>
+			<li>Elk</li>
+			<li>Yak</li>
+			<li>Caribou</li>
+			<li>Horse</li>
+			<li>Donkey</li>
+			<li>Elephant</li>
+			<li>Rhinoceros</li>
+			<li>Hare</li>
+			<li>Snowhare</li>
+			<li>Cobra</li>
+			<li>Tortoise</li>
+			<li>Pig</li>
+			<li>WildBoar</li>
+			<li>Ibex</li>
+			<li>Deer</li>
+			<li>Gazelle</li>
+			<li>Chinchilla</li>
+			<li>Sheep</li>
+			<li>Alpaca</li>
+			<li>Megasloth</li>
+			<li>Capybara</li>
+			<li>Squirrel</li>
+			<li>Rat</li>
+			<li>Boomrat</li>
+			<li>Raccoon</li>
+			<li>Iguana</li>
+			<li>Warg</li>
+			<li>Wolf_Timber</li>
+			<li>Wolf_Arctic</li>
+			<li>Fox_Fennec</li>
+			<li>Fox_Red</li>
+			<li>Fox_Arctic</li>
+			<li>WasteRat</li>
+			<li>Toxalope</li>
+			<li>RG_Rabbit</li>
+			<li>RG_KiwiBird</li>
+			<li>RG_Neutrolope</li>
+			<li>RG_WoollyStegosaurus</li>
+			<li>RG_Dodo</li>
+			<li>RG_SabertoothSquirrel</li>
+			<li>RG_ArcticDrak</li>
+			<li>RG_Thrinaxodon</li>
+			<li>RG_Velociraptor</li>
+			<li>RG_Synthetion</li>
+			<li>RG_Rimclaw</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">RG_Hemolope</li>
+			<li MayRequire="ReGrowth.BOTR.BoilingForest">RG_Owlbeast</li>
+			<!-- Odyssey animals -->
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Alligator</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">AlphaThrumbo</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Armadillo</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Badger</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Bluebird</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">BogHound</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Bullfrog</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Cat_Scimitar</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">ColossusToad</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Crow</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Flamingo</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Gorilla</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">HermitCrab</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Heron</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Hippo</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">HiveQueen</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Larva</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">LavaSnail</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Locust</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Macaw</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Mastodon</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Megavole</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Mink</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">MonitorLizard</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Moose</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Muskox</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Otter</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Panda</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Peacock</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Penguin</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Porcupine</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">PrairieDog</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Quail</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Seal</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">SeaLion</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">SeaTurtle</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Sparrow</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">StoneCrab</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Swan</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Tiger</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Vulture</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Walrus</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Wolf_Great</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Wolverine</li>
+		</toggleablePawns>
+	</VEF.AnimalBehaviours.GenericToggleableAnimalDef>
+</Defs>

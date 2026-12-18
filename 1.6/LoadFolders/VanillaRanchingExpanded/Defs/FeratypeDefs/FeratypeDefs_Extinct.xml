@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_Dodo</defName>
+		<label>dodo</label>
+		<description>A sturdy bird with a heavy beak. A hen usually lays one egg every two days. Fertilized eggs take four days to hatch.</description>
+		<feratypeFamily>RG_Dodos</feratypeFamily>
+		<race>RG_Dodo</race>
+		<iconPath>Things/Pawn/Animal/ReGrowth/Dodo/Dodo_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_AverageMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_AverageIntelligence</li>
+			<li>VRE_AverageEggYield</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_SabertoothSquirrel</defName>
+		<label>sabertooth squirrel</label>
+		<description>A lean, affectionate squirrel that can learn to guard its handler. Short pregnancies allow ranchers to select for larger litters over several generations.</description>
+		<feratypeFamily>RG_SabertoothSquirrels</feratypeFamily>
+		<race>RG_SabertoothSquirrel</race>
+		<iconPath>Things/Pawn/Animal/ReGrowth/SabertoothSquirrel/SabertoothSquirrel_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_AverageMetabolism</li>
+			<li>VRE_Lean</li>
+			<li>VRE_IntermediateIntelligence</li>
+			<li>VRE_AverageLitters</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_ArcticDrak</defName>
+		<label>arctic drak</label>
+		<description>A powerful swimmer that moves slowly on land. A tame drak can learn complex tasks, but keeping one fed takes a steady supply of meat.</description>
+		<feratypeFamily>RG_ArcticDraks</feratypeFamily>
+		<race>RG_ArcticDrak</race>
+		<iconPath>Things/Pawn/Animal/ReGrowth/ArcticDrak/ArcticDrakM_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_Slow</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_FastMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_AdvancedIntelligence</li>
+			<li>VRE_AverageEggYield</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_Thrinaxodon</defName>
+		<label>thrinaxodon</label>
+		<description>A lean little hunter that forages for insects between hunts. A female can lay up to four eggs in a clutch, so a small pack can grow quickly.</description>
+		<feratypeFamily>RG_Thrinaxodons</feratypeFamily>
+		<race>RG_Thrinaxodon</race>
+		<iconPath>Things/Pawn/Animal/ReGrowth/Thrinaxodon/Thrinaxodon_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_FastMetabolism</li>
+			<li>VRE_Lean</li>
+			<li>VRE_AdvancedIntelligence</li>
+			<li>VRE_AverageEggYield</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_Velociraptor</defName>
+		<label>velociraptor</label>
+		<description>A swift predator that can learn complex tasks. She lays viable eggs without a mate, passing her genes directly to her daughters.</description>
+		<feratypeFamily>RG_Velociraptors</feratypeFamily>
+		<race>RG_Velociraptor</race>
+		<iconPath>Things/Pawn/Animal/ReGrowth/Velociraptor/Velociraptor_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_AverageCleanliness</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_FastMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_AdvancedIntelligence</li>
+			<li>VRE_SparseEggYield</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef>
+		<defName>RG_Synthetion</defName>
+		<label>synthetion</label>
+		<description>A stocky grazer that yields plenty of meat. A herd can foul a crowded barn in short order.</description>
+		<feratypeFamily>RG_Synthetions</feratypeFamily>
+		<race>RG_Synthetion</race>
+		<iconPath>Things/Pawn/Animal/ReGrowth/Synthetion/SynthetionM_east</iconPath>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_Filthy</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_AverageMetabolism</li>
+			<li>VRE_Bulky</li>
+			<li>VRE_AverageIntelligence</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+</Defs>

@@ -126,6 +126,9 @@ namespace ReGrowthCore
 
 		private void BiomesKit()
 		{
+			firstOrderBiomes.Clear();
+			secondOrderBiomes.Clear();
+			thirdOrderBiomes.Clear();
 			foreach (BiomeDef biomeDef in DefDatabase<BiomeDef>.AllDefsListForReading.Where(x => x.HasModExtension<BiomesKitControl>()))
 			{
 				// We then get the modextension from the specific BiomeDef we are iterating through right now.
@@ -164,6 +167,12 @@ namespace ReGrowthCore
 		private void BiomesKitCalcs(BiomeDef biomeDef)
 		{
 			BiomesKitControl biomesKit = biomeDef.GetModExtension<BiomesKitControl>();
+			bool spawnsBiome = biomeDef.workerClass.Name == "UniversalBiomeWorker";
+			if (spawnsBiome is false && biomesKit.setHills is null && biomesKit.spawnHills is null && biomesKit.setElevation is null && biomesKit.randomizeHilliness is false)
+			{
+				return;
+			}
+			var tmpNeighbors = new List<PlanetTile>();
 			// South Latitudes need to be negative values. Here we convert them for the user's convenience.
 			float minSouthLatitude = biomesKit.minSouthLatitude * -1;
 			float maxSouthLatitude = biomesKit.maxSouthLatitude * -1;
@@ -255,21 +264,20 @@ namespace ReGrowthCore
 						continue;
 					}
 				}
-				// Now we define the Perlin Noise seed.
-				// If the user has assigned a custom seed, we use that.
-				if (biomesKit.perlinCustomSeed != null)
-				{
-					perlinSeed = biomesKit.perlinCustomSeed.Value;
-				}
-				// If not, we check if they've asked to use the alternative preset seed.
-				else if (biomesKit.useAlternativePerlinSeedPreset) // If they have, we use that.
-				{
-					perlinSeed = tileID;
-				}
 				// Are we using perlin for this biome?
 				if (biomesKit.usePerlin == true)
 				{
-					// If we are, it's time to generate our perlin noise.
+					// Now we define the Perlin Noise seed.
+					// If the user has assigned a custom seed, we use that.
+					if (biomesKit.perlinCustomSeed != null)
+					{
+						perlinSeed = biomesKit.perlinCustomSeed.Value;
+					}
+					// If not, we check if they've asked to use the alternative preset seed.
+					else if (biomesKit.useAlternativePerlinSeedPreset) // If they have, we use that.
+					{
+						perlinSeed = tileID;
+					}
 					PerlinNoise = new Perlin(0.1, 10, 0.6, 12, perlinSeed, QualityMode.Low);
 					float perlinNoiseValue = PerlinNoise.GetValue(coords);
 					// And after that we cull the lower perlin values.
@@ -303,13 +311,13 @@ namespace ReGrowthCore
 				{
 					continue;
 				}
-				var tmpNeighbors = new List<PlanetTile>();
-				worldGrid.GetTileNeighbors(tileID, tmpNeighbors);
 				int neighbor = 0;
 				int waterNeighbors = 0;
 				bool enoughWaterNeighbors = true;
 				if (biomesKit.minimumWaterNeighbors > 0)
 				{
+					tmpNeighbors.Clear();
+					worldGrid.GetTileNeighbors(tileID, tmpNeighbors);
 					for (int count = tmpNeighbors.Count; neighbor < count; neighbor++)
 					{
 						if (worldGrid[tmpNeighbors[neighbor]].biome == BiomeDefOf.Ocean)
@@ -333,19 +341,21 @@ namespace ReGrowthCore
 				}
 				int landNeighbors = 0;
 				bool enoughLandNeighbors = true;
-				if (biomesKit.minimumWaterNeighbors > 0)
+				if (biomesKit.minimumLandNeighbors > 0)
 				{
-					for (int count = tmpNeighbors.Count; neighbor < count; neighbor++)
+					tmpNeighbors.Clear();
+					worldGrid.GetTileNeighbors(tileID, tmpNeighbors);
+					for (int i = 0; i < tmpNeighbors.Count; i++)
 					{
-						if (worldGrid[tmpNeighbors[neighbor]].biome != BiomeDefOf.Ocean)
+						if (worldGrid[tmpNeighbors[i]].biome != BiomeDefOf.Ocean)
 						{
 							landNeighbors += 1;
 						}
-						if (waterNeighbors < biomesKit.minimumLandNeighbors)
+						if (landNeighbors < biomesKit.minimumLandNeighbors)
 						{
 							enoughLandNeighbors = false;
 						}
-						if (waterNeighbors == biomesKit.minimumLandNeighbors)
+						if (landNeighbors == biomesKit.minimumLandNeighbors)
 						{
 							enoughLandNeighbors = true;
 						}
@@ -359,14 +369,12 @@ namespace ReGrowthCore
 				if (biomeDef.workerClass.Name == "UniversalBiomeWorker")
 					tile.biome = biomeDef;
 				// If the user wants to actually change the hilliness of a tile, we handle that here.
+				if (biomesKit.spawnHills != null && biomesKit.setHills == null)
+				{
+					biomesKit.setHills = biomesKit.spawnHills;
+				}
 				if (biomesKit.setHills != null)
 				{
-					int hilliness = (int)biomesKit.setHills;
-					if (biomesKit.spawnHills != null && biomesKit.setHills == null) // convert deprecated tag if modern tag is not used
-					{
-						hilliness = (int)biomesKit.spawnHills;
-						biomesKit.setHills = biomesKit.spawnHills;
-					}
 					if (biomesKit.setHills == BiomesKitHilliness.Random)
 					{
 						// random number from 0 to 3.

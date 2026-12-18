@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="MedievalOverhaul.PatchOperation_ToggleSettings">
+		<settings>
+			<li>clothChain</li>
+		</settings>
+		<active Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName="RG_Plant_TundraCotton"]/plant/harvestedThingDef[.="Cloth"]</xpath>
+			<success>Always</success>
+			<value>
+				<harvestedThingDef>DankPyon_RawCotton</harvestedThingDef>
+			</value>
+		</active>
+	</Operation>
+</Patch>

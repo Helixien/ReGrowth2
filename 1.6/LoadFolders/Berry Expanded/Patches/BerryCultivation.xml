@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BDBE_RimerryBush" or defName="BDBE_RimerryTree"]/plant[not(sowResearchPrerequisites)]</xpath>
+		<success>Always</success>
+		<value>
+			<sowResearchPrerequisites/>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="BDBE_RimerryBush" or defName="BDBE_RimerryTree"]/plant/sowResearchPrerequisites[not(li="RG_BerryCultivation")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>RG_BerryCultivation</li>
+		</value>
+	</Operation>
+</Patch>

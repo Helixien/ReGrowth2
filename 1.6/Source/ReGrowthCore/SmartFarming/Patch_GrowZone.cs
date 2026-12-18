@@ -207,7 +207,7 @@ namespace ReGrowthCore
 
 			var map = pawn.Map;
 			var zone = map.zoneManager.ZoneAt(c);
-			if (zone != null && zone is IPlantToGrowSettable && ReGrowthCore_SmartFarming.compCache.TryGetValue(map.uniqueID, out MapComponent_SmartFarming comp) && comp.growZoneRegistry.TryGetValue(zone.ID, out ZoneData zoneData))
+			if (zone is not null && zone is IPlantToGrowSettable && ReGrowthCore_SmartFarming.ModSettings.enabled && ReGrowthCore_SmartFarming.compCache.TryGetValue(map.uniqueID, out var comp) && comp.growZoneRegistry.TryGetValue(zone.ID, out var zoneData))
 			{
 				if (ReGrowthCore_SmartFarming.ModSettings.autoCutBlighted)
 				{
@@ -260,6 +260,10 @@ namespace ReGrowthCore
 		{
 			if (__result == null)
 			{
+				if (!ReGrowthCore_SmartFarming.ModSettings.enabled)
+				{
+					return __result;
+				}
 				var map = pawn.Map;
 				var zone = map.zoneManager.ZoneAt(c);
 				if (zone != null && zone is IPlantToGrowSettable && ReGrowthCore_SmartFarming.compCache.TryGetValue(map.uniqueID, out MapComponent_SmartFarming comp) && comp.growZoneRegistry.TryGetValue(zone.ID, out ZoneData zoneData))
@@ -441,33 +445,31 @@ namespace ReGrowthCore
 				.Select(t => AccessTools.DeclaredMethod(t, "GetInspectString"))
 				.Where(m => m != null);
 		}
-		static float totalHungerRate = 0f;
-		static int lastRecalculateTick = 0;
+
+		static readonly Dictionary<int, (float rate, int tick)> hungerCache = [];
 		static string Postfix(string __result, Zone __instance)
 		{
+			if (!ReGrowthCore_SmartFarming.ModSettings.enabled)
+			{
+				return __result;
+			}
 			Map map = __instance.Map;
 			if (ReGrowthCore_SmartFarming.compCache.TryGetValue(map.uniqueID, out MapComponent_SmartFarming mapComp) && mapComp.growZoneRegistry.TryGetValue(__instance.ID, out ZoneData zoneData))
 			{
-				// Update the hunger cache only when it's being viewed.
-				// Since this code is tied to FPS, rather that tick speed, we can't use "Find.TickManager.TicksGame % 480 == 0",
-				// as this code may be called on ticks 479 and 481, but not 480. Likewise, we may just pause on tick 480, causing
-				// constant recalculations. As an alternative, we keep track of when last we recalculated the hunger rate, and
-				// do it again if 480 ticks have passed. And as a precaution against reloading the game, we do it if last recalculation
-				// tick happened in the future, instead of the past.
-				if (totalHungerRate == 0f || Find.TickManager.TicksGame >= lastRecalculateTick + 480 || Find.TickManager.TicksGame < lastRecalculateTick)
+				var tick = Find.TickManager.TicksGame;
+				if (!hungerCache.TryGetValue(map.uniqueID, out var cached) || cached.rate == 0f || tick >= cached.tick + 480 || tick < cached.tick)
 				{
 					try
 					{
-						totalHungerRate = mapComp.CalculateTotalHungerRate();
+						hungerCache[map.uniqueID] = (mapComp.CalculateTotalHungerRate(), tick);
 					}
 					catch (Exception ex)
 					{
 						Log.Warning("[Smart Farming] Error calculating hunger rate" + ex);
-						totalHungerRate = 1f;
+						hungerCache[map.uniqueID] = (1f, tick);
 					}
-
-					lastRecalculateTick = Find.TickManager.TicksGame;
 				}
+				var totalHungerRate = hungerCache[map.uniqueID].rate;
 
 				StringBuilder builder = new StringBuilder(__result, 10);
 				if (zoneData.averageGrowth < (__instance as IPlantToGrowSettable).GetPlantDefToGrow()?.plant.harvestMinGrowth)
@@ -503,7 +505,7 @@ namespace ReGrowthCore
 		static void Postfix(Plant __instance)
 		{
 			Map map = __instance.Map;
-			if (ReGrowthCore_SmartFarming.ModSettings.autoCutBlighted && map.designationManager.DesignationOn(__instance, DesignationDefOf.CutPlant) == null)
+			if (ReGrowthCore_SmartFarming.ModSettings.enabled && ReGrowthCore_SmartFarming.ModSettings.autoCutBlighted && map.designationManager.DesignationOn(__instance, DesignationDefOf.CutPlant) is null)
 			{
 				map.designationManager.AddDesignation(new Designation(__instance, DesignationDefOf.CutPlant));
 			}
@@ -516,11 +518,15 @@ namespace ReGrowthCore
 	{
 		static bool Prepare()
 		{
-			return ReGrowthCore_SmartFarming.ModSettings.autoCutDying;
+			return ReGrowthCore_SmartFarming.ModSettings.enabled && ReGrowthCore_SmartFarming.ModSettings.autoCutDying;
 		}
 
 		static void Prefix(Plant __instance)
 		{
+			if (ReGrowthCore_SmartFarming.ModSettings.enabled is false)
+			{
+				return;
+			}
 			Map map = __instance.Map;
 			if (__instance.def.plant.dieIfLeafless && ReGrowthCore_SmartFarming.compCache.TryGetValue(map.uniqueID, out MapComponent_SmartFarming mapComp) &&
 				map.zoneManager.ZoneAt(__instance.Position) is Zone zone && zone is IPlantToGrowSettable)
@@ -542,6 +548,10 @@ namespace ReGrowthCore
 		}
 		static bool Prefix(Pawn pawn, IntVec3 c)
 		{
+			if (!ReGrowthCore_SmartFarming.ModSettings.enabled)
+			{
+				return true;
+			}
 			Map map = pawn?.Map;
 
 			//We don't check the zone type because it's faster for the collection lookup to return with nothing than it is to cast the zone
@@ -563,6 +573,10 @@ namespace ReGrowthCore
 	{
 		static bool Prefix(Zone __instance)
 		{
+			if (!ReGrowthCore_SmartFarming.ModSettings.enabled)
+			{
+				return true;
+			}
 			return !(__instance is IPlantToGrowSettable &&
 			ReGrowthCore_SmartFarming.compCache.TryGetValue(__instance.zoneManager.map.uniqueID, out MapComponent_SmartFarming mapComp) &&
 			mapComp.growZoneRegistry.TryGetValue(__instance.ID, out ZoneData zoneData) && zoneData.isMerged);

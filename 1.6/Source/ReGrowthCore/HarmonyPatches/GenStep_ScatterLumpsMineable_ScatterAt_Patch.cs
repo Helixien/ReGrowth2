@@ -27,10 +27,6 @@ namespace ReGrowthCore
                     }
                 }
             }
-            else
-            {
-                Log.Message("Not generating ores for asteroid step");
-            }
         }
     }
 }

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(AEXP_Badger) and /Defs/PawnKindDef[defName="AEXP_Badger"] and
+			not(/Defs/ThingDef[defName="AEXP_Badger"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<AEXP_Badger>0.2</AEXP_Badger>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(AEXP_Moose) and /Defs/PawnKindDef[defName="AEXP_Moose"] and
+			not(/Defs/ThingDef[defName="AEXP_Moose"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<AEXP_Moose>0.2</AEXP_Moose>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(AEXP_Muskox) and /Defs/PawnKindDef[defName="AEXP_Muskox"] and
+			not(/Defs/ThingDef[defName="AEXP_Muskox"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<AEXP_Muskox>0.3</AEXP_Muskox>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(AEXP_Otter) and /Defs/PawnKindDef[defName="AEXP_Otter"] and
+			not(/Defs/ThingDef[defName="AEXP_Otter"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<AEXP_Otter>0.1</AEXP_Otter>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]/wildAnimals[
+			not(AEXP_Porcupine) and /Defs/PawnKindDef[defName="AEXP_Porcupine"] and
+			not(/Defs/ThingDef[defName="AEXP_Porcupine"]/race/wildBiomes/RG_AspenForest)
+		]</xpath>
+		<success>Always</success>
+		<value>
+			<AEXP_Porcupine>0.2</AEXP_Porcupine>
+		</value>
+	</Operation>
+</Patch>

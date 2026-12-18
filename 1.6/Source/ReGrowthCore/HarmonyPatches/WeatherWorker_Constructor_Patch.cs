@@ -21,6 +21,10 @@ namespace ReGrowthCore
                             weatherDef = def
                         };
                     }
+                    else if (overlay?.GetType() == typeof(WeatherOverlay_FogMotes))
+                    {
+                        __instance.overlays[i] = new WeatherOverlay_FogMotes { weatherDef = def };
+                    }
                 }
             }
         }
