@@ -14,16 +14,26 @@ namespace ReGrowthCore
         {
             yield return AccessTools.Method(typeof(GenStep_Asteroid), nameof(GenStep_Asteroid.SpawnOres));
 
-            if (!ModLister.AnyModActiveNoSuffix(["vanillaexpanded.gravship"]))
+            bool gravship = ModLister.AnyModActiveNoSuffix(["vanillaexpanded.gravship"]);
+            bool anomalyAsteroid = ModLister.AnyModActiveNoSuffix(["zoarak.anomalyplat"]);
+            if (!gravship && !anomalyAsteroid)
                 yield break;
 
             var settings = ModSettingsFrameworkSettings.GetModSettingsContainer(ReGrowthMod.modPack.PackageIdPlayerFacing);
             if (settings?.patchOperationStates?.TryGetValue("RG_Alternative_Rock_Textures", out var enabled) == true && !enabled)
                 yield break;
 
-            var type = AccessTools.TypeByName("VanillaGravshipExpanded.GenStep_DenseAsteroid");
-            if (type != null && AccessTools.DeclaredMethod(type, "SpawnOresInternal", [typeof(Map), typeof(GenStepParams)]) is MethodInfo method)
-                yield return method;
+            if (gravship && FindOreSpawner("VanillaGravshipExpanded.GenStep_DenseAsteroid", "SpawnOresInternal") is MethodInfo denseOres)
+                yield return denseOres;
+
+            if (anomalyAsteroid && FindOreSpawner("AnomalySpace.GenStep_AnomalyAsteroid", "SpawnOres") is MethodInfo anomalyOres)
+                yield return anomalyOres;
+        }
+
+        private static MethodInfo FindOreSpawner(string typeName, string methodName)
+        {
+            var type = AccessTools.TypeByName(typeName);
+            return type == null ? null : AccessTools.DeclaredMethod(type, methodName, [typeof(Map), typeof(GenStepParams)]);
         }
 
         public static void Prefix()
