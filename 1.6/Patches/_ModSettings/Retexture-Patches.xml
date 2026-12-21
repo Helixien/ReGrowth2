@@ -3,11 +3,11 @@
 	<!-- ================ Biome Worldmap Texture Replacer================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Enable new worldmap textures</label>
+		<label>ReGrowth world map textures</label>
 		<tooltip>Enable new textures for world map biome tiles (Currently: Tundra, Arid).</tooltip>
 		<id>RG_WorldmapTextures</id>
-		<category>RG_RetexturesSettings</category>
-		<order>0</order>
+		<category>RG_WorldMapSettings</category>
+		<order>30</order>
 		<operations>
 			<li Class="PatchOperationReplace">
 				<xpath>/Defs/BiomeDef[defName = "Tundra"]/texture</xpath>
@@ -26,11 +26,11 @@
 	<!-- ================ New rock atlas texture ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Enable new rock texture</label>
+		<label>ReGrowth rock textures</label>
 		<tooltip>Enable our new textures for rocks. Includes support for DLCs, Vanilla Expanded, Expanded Materials and Jewelry.</tooltip>
 		<id>RG_Alternative_Rock_Textures</id>
 		<category>RG_RetexturesSettings</category>
-		<order>5</order>
+		<order>10</order>
 		<operations>
 			<li Class="PatchOperationReplace">
 				<xpath>/Defs/ThingDef[defName="CollapsedRocks"]/graphicData/texPath</xpath>
@@ -133,11 +133,11 @@
 	<!-- ================ Animal Texture Replacer================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Enable new animal textures</label>
+		<label>ReGrowth animal textures</label>
 		<tooltip>Enable new textures for animals, including colour variations.</tooltip>
 		<id>RG_NewAnimalTextures</id>
 		<category>RG_RetexturesSettings</category>
-		<order>900</order>
+		<order>0</order>
 		<operations>
 			<!-- ================================ Boomalope ====================== -->
 			<li Class="PatchOperationReplace">

@@ -23,6 +23,7 @@
 		<li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">1.6/LoadFolders/Vanilla Expanded Framework</li>
 		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/Vanilla Landmarks Expanded</li>
 		<li IfModActive="VanillaExpanded.VPlantsE">1.6/LoadFolders/Vanilla Plants Expanded</li>
+		<li IfModActive="VanillaExpanded.VPlantsEMore">1.6/LoadFolders/Vanilla Plants Expanded - More Plants</li>
 		<li IfModActive="DankPyon.Medieval.Overhaul">1.6/LoadFolders/Medieval Overhaul</li>
 		<li IfModActive="zal.berryexpanded">1.6/LoadFolders/Berry Expanded</li>
 		<li IfModActive="Van.Beasts">1.6/LoadFolders/Dark Ages - Beasts and Monsters</li>
@@ -39,6 +40,7 @@
 		<li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">1.6/LoadFolders/Vanilla Expanded Framework</li>
 		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/Vanilla Landmarks Expanded</li>
 		<li IfModActive="VanillaExpanded.VPlantsE">1.6/LoadFolders/Vanilla Plants Expanded</li>
+		<li IfModActive="VanillaExpanded.VPlantsEMore">1.6/LoadFolders/Vanilla Plants Expanded - More Plants</li>
 		<li IfModActive="DankPyon.Medieval.Overhaul">1.6/LoadFolders/Medieval Overhaul</li>
 		<li IfModActive="zal.berryexpanded">1.6/LoadFolders/Berry Expanded</li>
 		<li IfModActive="Van.Beasts">1.6/LoadFolders/Dark Ages - Beasts and Monsters</li>

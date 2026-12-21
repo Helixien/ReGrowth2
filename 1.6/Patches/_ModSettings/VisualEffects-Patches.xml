@@ -3,11 +3,11 @@
 	<!-- ================================ Leaf Spawner for Autumn leafs ====================== -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Enable autumn leaves spawners</label>
+		<label>Falling autumn leaves</label>
 		<tooltip>Enables autumn leaves spawners on trees. (Default: True)</tooltip>
 		<id>RG_EnableAutumnLeavesSpawners</id>
-		<category>RG_FXSettings</category>
-		<order>0</order>
+		<category>RG_SeasonalEffects</category>
+		<order>20</order>
 		<operations>
 			<li Class="PatchOperationAdd">
 				<xpath>/Defs/ThingDef[defName="Plant_TreeOak"]</xpath>
@@ -73,21 +73,21 @@
 	</Operation>
 	<!-- ================ Leaf beauty ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationSliderFloat">
-		<label>Leaf filth beauty value</label>
+		<label>Fallen leaves beauty (indoors)</label>
 		<tooltip>Adjust the base beauty value of fallen leaf filth. Default: -4</tooltip>
 		<id>RG_FallenLeafBeauty</id>
-		<category>RG_FXSettings</category>
-		<order>5</order>
+		<category>RG_SeasonalEffects</category>
+		<order>30</order>
 		<xpath>Defs/ThingDef[@Name="RG_BaseFilthLeaves"]/statBases/Beauty</xpath>
 		<range>-10~10</range>
 		<defaultValue>-4</defaultValue>
 	</Operation>
 	<Operation Class="ModSettingsFramework.PatchOperationSliderFloat">
-		<label>Leaf filth outdoor beauty value</label>
+		<label>Fallen leaves beauty (outdoors)</label>
 		<tooltip>Adjust the base outdoor beauty value of fallen leaf filth. Default: 0</tooltip>
 		<id>RG_FallenLeafBeautyOutdoor</id>
-		<category>RG_FXSettings</category>
-		<order>10</order>
+		<category>RG_SeasonalEffects</category>
+		<order>40</order>
 		<xpath>Defs/ThingDef[@Name="RG_BaseFilthLeaves"]/statBases/BeautyOutdoors</xpath>
 		<range>-10~10</range>
 		<defaultValue>0</defaultValue>
@@ -95,11 +95,11 @@
 	<!-- ================================ Toggle Perspective Trees ====================== -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Enable perspective trees</label>
+		<label>Perspective trees</label>
 		<tooltip>Enable the alterations to the tree draw layer so items/chunks/pawns are not drawn in front of it. It should work with most tree-adding mods. This does the same as the mod "Perspective: Trees" from Owlchemist. (Default: True)</tooltip>
 		<id>RG_DisablePerspectiveTrees</id>
-		<category>RG_FXSettings</category>
-		<order>15</order>
+		<category>RG_PlantsAndTrees</category>
+		<order>10</order>
 		<operations>
 			<li Class="PatchOperationReplace">
 				<xpath>Defs/ThingDef[@Name="TreeBase" or defName="Plant_TreeArchean" or defName="Plant_TreeSnagroot" or defName="Plant_MagmaCactus" or defName="Plant_Willowgill" or defName="Boomshroom"]/altitudeLayer</xpath>
@@ -118,8 +118,8 @@
 	<!-- ================================ Simple FX Settings ====================== -->
 	<Operation Class="ReGrowthCore.ReGrowthCore_SimpleFX">
 		<id>RG_ReGrowthCore_SimpleFX</id>
-		<category>RG_FXSettings</category>
-		<order>20</order>
+		<category>RG_RainAndVapor</category>
+		<order>0</order>
 		<operations>
 			<li Class="PatchOperationAddModExtension">
 				<xpath>Defs/TerrainDef[defName="BrokenAsphalt"]</xpath>
@@ -138,11 +138,11 @@
 	<!-- ================ Disable Snow on Plants ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Disable snow on plants</label>
+		<label>Hide snow on plants</label>
 		<tooltip>Allows for the player to disable the ability for snow to accumulate on plants. It's for people like me, who hate it. (Default: True)</tooltip>
 		<id>RG_DisableSnowOnPlants</id>
-		<category>RG_FXSettings</category>
-		<order>25</order>
+		<category>RG_SeasonalEffects</category>
+		<order>0</order>
 		<operations>
 			<li Class="PatchOperationRemove">
 				<xpath>/Defs/ThingDef[plant/leaflessSnowOverlayGraphicPath]/plant/leaflessSnowOverlayGraphicPath</xpath>
@@ -159,15 +159,15 @@
 	<!-- ================================ Snow On Walls ====================== -->
 	<Operation Class="ReGrowthCore.ReGrowthCore_SnowOnWalls">
 		<id>RG_ReGrowthCore_SnowOnWalls</id>
-		<category>RG_FXSettings</category>
-		<order>35</order>
-		<label>Enable snow on walls</label>
+		<category>RG_SeasonalEffects</category>
+		<order>10</order>
+		<label>Snow on walls</label>
 		<tooltip>Toggles the snow overlay on walls. (Default: True)</tooltip>
 	</Operation>
 	<!-- ================================ Puddles Settings ====================== -->
 	<Operation Class="ReGrowthCore.ReGrowthCore_Puddles">
 		<id>RG_ReGrowthCore_Puddles</id>
-		<category>RG_FXSettings</category>
-		<order>50</order>
+		<category>RG_Puddles</category>
+		<order>0</order>
 	</Operation>
 </Patch>

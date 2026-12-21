@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationSequence">
+		<operations>
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[
+					defName="Plant_DesertDandelion" or defName="RG_FlowerCactus" or
+					defName="RG_Plant_Deathbell" or defName="RG_Plant_RedMountainFlower" or
+					defName="RG_Plant_TigerLily" or defName="RG_Plant_Dervish" or
+					defName="RG_Plant_BlueDandelion" or defName="RG_Plant_RedDandelion" or
+					defName="RG_Plant_Cathedralis" or defName="RG_Plant_Oxalis" or
+					defName="RG_Plant_Plumeria" or defName="RG_Plant_LupineIceland"
+				]/plant/sowTags[li="Ground" and not(li="VCE_FlowerGarden")]</xpath>
+				<success>Always</success>
+				<value>
+					<li>VCE_FlowerGarden</li>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs/VanillaPlantsExpandedMorePlants.SandyGrowZoneTerrainsDef[defName="VCE_SandyGrowZoneTerrains"]/allowedTerrains[not(li="RG_HotSpringSand")]</xpath>
+				<success>Always</success>
+				<value>
+					<li>RG_HotSpringSand</li>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
+				<xpath>/Defs/ThingDef[defName="VCE_Tinctshroom" or defName="VCE_Healshroom"]/plant[not(sowResearchPrerequisites)]</xpath>
+				<success>Always</success>
+				<value>
+					<sowResearchPrerequisites/>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Ideology">
+				<xpath>/Defs/ThingDef[defName="VCE_Tinctshroom" or defName="VCE_Healshroom"]/plant/sowResearchPrerequisites[not(li="RG_MushroomCultivation")]</xpath>
+				<success>Always</success>
+				<value>
+					<li>RG_MushroomCultivation</li>
+				</value>
+			</li>
+		</operations>
+	</Operation>
+</Patch>

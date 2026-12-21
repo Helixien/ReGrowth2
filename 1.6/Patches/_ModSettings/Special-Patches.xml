@@ -12,8 +12,8 @@
 	</Operation>
 	<Operation Class="ReGrowthCore.ReGrowthCore_MakeCamp">
 		<id>RG_ReGrowthCore_MakeCamp</id>
-		<category>RG_MakeCamp</category>
-		<order>0</order>
+		<category>RG_GeneralSettings</category>
+		<order>20</order>
 	</Operation>
 	<Operation Class="ReGrowthCore.ReGrowthCore_WeatherStates">
 		<id>RG_ReGrowthCore_WeatherStates</id>

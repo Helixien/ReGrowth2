@@ -160,6 +160,7 @@
 						<RG_Plant_TemperateFern>0.6</RG_Plant_TemperateFern>
 						<RG_Plant_BlueDandelion>0.5</RG_Plant_BlueDandelion>
 						<RG_Plant_RedDandelion>0.5</RG_Plant_RedDandelion>
+						<RG_Plant_Cathedralis>0.2</RG_Plant_Cathedralis>
 						<RG_Plant_TreeCornish>0.6</RG_Plant_TreeCornish>
 						<RG_Cibarius>0.05</RG_Cibarius>
 					</wildPlants>
@@ -272,6 +273,7 @@
 						<Plant_LilyPad MayRequire="Ludeon.RimWorld.Odyssey">0.1</Plant_LilyPad>
 						<Plant_Lotus MayRequire="Ludeon.RimWorld.Odyssey">0.1</Plant_Lotus>
 						<!-- ================ New plants ================ -->
+						<RG_Plant_TropicalBrambles>0.8</RG_Plant_TropicalBrambles>
 						<RG_Plant_TropicalIvy>1.5</RG_Plant_TropicalIvy>
 						<RG_Plant_TropicalFern>0.8</RG_Plant_TropicalFern>
 						<RG_Plant_TropicalChokevine>1.5</RG_Plant_TropicalChokevine>
@@ -310,6 +312,7 @@
 						<Plant_LilyPad MayRequire="Ludeon.RimWorld.Odyssey">0.1</Plant_LilyPad>
 						<Plant_Lotus MayRequire="Ludeon.RimWorld.Odyssey">0.1</Plant_Lotus>
 						<!-- ================ New plants ================ -->
+						<RG_Plant_TropicalBrambles>0.5</RG_Plant_TropicalBrambles>
 						<RG_Plant_TropicalIvy>1.5</RG_Plant_TropicalIvy>
 						<RG_Plant_TropicalFern>0.8</RG_Plant_TropicalFern>
 						<RG_Plant_TropicalChokevine>1.5</RG_Plant_TropicalChokevine>

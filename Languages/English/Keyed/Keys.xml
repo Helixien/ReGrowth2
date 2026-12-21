@@ -35,7 +35,7 @@
 	<RG.PlantPollutionNoDeathDesc>When enabled, plants will no longer die as a result of pollution. They will still be polluted, but will not die.</RG.PlantPollutionNoDeathDesc>
 	<RG.ChunkContains>Contains ore: {0}</RG.ChunkContains>
 	<RG.ToggleWorldMapBeautification>Toggle world map beautification</RG.ToggleWorldMapBeautification>
-	<RG.Enable>Enable {0}</RG.Enable>
+	<RG.Enable>{0}</RG.Enable>
 	<SimpleFxSplashes.Settings.SizeMultiplier>Splash size (default: {0}): {3}</SimpleFxSplashes.Settings.SizeMultiplier>
 	<SimpleFxSplashes.Settings.SizeMultiplier.Desc>Adjust how big the splash particles are.</SimpleFxSplashes.Settings.SizeMultiplier.Desc>
 
@@ -45,7 +45,7 @@
 	<SimpleFxSplashes.Settings.FilterNature>Filter natural tiles (default: {0}): {3}</SimpleFxSplashes.Settings.FilterNature>
 	<SimpleFxSplashes.Settings.FilterNature.Desc>A reduction on natural cells (such as rough stone) allowed to splash rain. Only allow {0}% of natural tiles to splash rain. Increasing this impacts performance.</SimpleFxSplashes.Settings.FilterNature.Desc>
 
-	<SimpleFxVapor.Settings.ConsiderOutdoors>Consider outdoor temperature</SimpleFxVapor.Settings.ConsiderOutdoors>
+	<SimpleFxVapor.Settings.ConsiderOutdoors>Hide indoor vapor when it’s freezing outside</SimpleFxVapor.Settings.ConsiderOutdoors>
 	<SimpleFxVapor.Settings.ConsiderOutdoors.Desc>Do not show indoor vapors if it's freezing cold outside.</SimpleFxVapor.Settings.ConsiderOutdoors.Desc>
 
 	<SmartFarming.Icon.On>On</SmartFarming.Icon.On>
@@ -75,35 +75,35 @@
 
 	<SmartFarming.Icon.NoPettyJobs>No petty jobs</SmartFarming.Icon.NoPettyJobs>
 	<SmartFarming.Icon.NoPettyJobs.Desc>Pawns will not sow new plants to this zone unless there is enough work to do, configured in the settings.</SmartFarming.Icon.NoPettyJobs.Desc>
-	<SmartFarming.Settings.Enabled>Enable</SmartFarming.Settings.Enabled>
+	<SmartFarming.Settings.Enabled>Use Smart Farming</SmartFarming.Settings.Enabled>
 	<SmartFarming.Settings.Enabled.Desc>Enable or disable smart farming.</SmartFarming.Settings.Enabled.Desc>
 
 	<SmartFarming.Settings.ColdSowing>Allow cold sowing</SmartFarming.Settings.ColdSowing>
 	<SmartFarming.Settings.ColdSowing.Desc>Normally, the game does not allow sowing when the ground is frozen, even if the type of plant being sown tolerates freezing temperatures. Disable this to maintain vanilla rules.</SmartFarming.Settings.ColdSowing.Desc>
 
-	<SmartFarming.Settings.AllowHarvest>Allow harvest gizmo</SmartFarming.Settings.AllowHarvest>
+	<SmartFarming.Settings.AllowHarvest>Show “Allow harvest”</SmartFarming.Settings.AllowHarvest>
 	<SmartFarming.Settings.AllowHarvest.Desc>Show the "allow harvest" gizmo. Enabling this may have some performance impact for high population colonies with many crop workers. Changing this requires a game restart.</SmartFarming.Settings.AllowHarvest.Desc>
 
-	<SmartFarming.Settings.SmartSowLabel>Smart sow:</SmartFarming.Settings.SmartSowLabel>
-	<SmartFarming.Settings.ProcessedFoodLabel>Processed food factor:</SmartFarming.Settings.ProcessedFoodLabel>
+	<SmartFarming.Settings.SmartSowLabel>Smart sowing</SmartFarming.Settings.SmartSowLabel>
+	<SmartFarming.Settings.ProcessedFoodLabel>Processed food factor</SmartFarming.Settings.ProcessedFoodLabel>
 
 	<SmartFarming.Settings.UseAverageTemperature>Use average temperature prediction instead of low</SmartFarming.Settings.UseAverageTemperature>
 	<SmartFarming.Settings.UseAverageTemperature.Desc>When predicting the weather for the Smart Sow feature, use the average temperature for the day instead of the low. Using the average will extend the grow season at the risk of losing some crops.</SmartFarming.Settings.UseAverageTemperature.Desc>
 
-	<SmartFarming.Settings.UseAverageFertility>Use average zone fertility instead of weakest</SmartFarming.Settings.UseAverageFertility>
+	<SmartFarming.Settings.UseAverageFertility>Use average zone fertility</SmartFarming.Settings.UseAverageFertility>
 	<SmartFarming.Settings.UseAverageFertility.Desc>When predicting plant growth, use the average zone fertility instead of the zone's weakest fertility.</SmartFarming.Settings.UseAverageFertility.Desc>
 
-	<SmartFarming.Settings.AutoCutBlighted>Automatically designate blighted crops for disposal</SmartFarming.Settings.AutoCutBlighted>
+	<SmartFarming.Settings.AutoCutBlighted>Mark blighted crops for cutting</SmartFarming.Settings.AutoCutBlighted>
 	<SmartFarming.Settings.AutoCutBlighted.Desc>If a crop becomes blighted, a cut work order will automatically be designated.</SmartFarming.Settings.AutoCutBlighted.Desc>
 
 	<SmartFarming.Settings.AutoHarvestNow>Harvest early if threatened</SmartFarming.Settings.AutoHarvestNow>
 	<SmartFarming.Settings.AutoHarvestNow.Desc>If tonight's weather is going to be deadly cold, designate all plants for an immediate harvest.</SmartFarming.Settings.AutoHarvestNow.Desc>
 	<SmartFarming.Message.AutoHarvestNow>Plants designated for an early harvest due to tonight's forecast.</SmartFarming.Message.AutoHarvestNow>
 
-	<SmartFarming.Settings.OrchardAlignment>Alignment gizmo</SmartFarming.Settings.OrchardAlignment>
+	<SmartFarming.Settings.OrchardAlignment>Show “Align plants”</SmartFarming.Settings.OrchardAlignment>
 	<SmartFarming.Settings.OrchardAlignment.Desc>Enables a gizmo that prompts pawns to plant trees in careful rows.</SmartFarming.Settings.OrchardAlignment.Desc>
 
-	<SmartFarming.Settings.AutoCutDying>Automatically try to harvest dying crops</SmartFarming.Settings.AutoCutDying>
+	<SmartFarming.Settings.AutoCutDying>Try to harvest dying crops</SmartFarming.Settings.AutoCutDying>
 	<SmartFarming.Settings.AutoCutDying.Desc>If a crop dies to the cold, try to automatically harvest any surviving crops before it is too late. Changing this requires a game restart.</SmartFarming.Settings.AutoCutDying.Desc>
 
 	<SmartFarming.Settings.ProcessedFood.Desc>When grow zones give an estimated potential nutrition yield, it multiplies the raw food's nutrition by this value. For reference, a Simple Meal multiplies the value by 1.8, Fine Meals by 1.2, and Lavish Meals by 1.0.</SmartFarming.Settings.ProcessedFood.Desc>
@@ -125,15 +125,15 @@
 	<SmartFarming.Icon.ConfirmMergeZones>Are you sure you want to merge these zones? This action cannot be undone.</SmartFarming.Icon.ConfirmMergeZones>
 
 	<ScatteredFlames.Settings.DisableAll>Disable all these features if you just want high performance vanilla fire.</ScatteredFlames.Settings.DisableAll>
-	<ScatteredFlames.Settings.MultiFlames>Enable multi-flame graphics</ScatteredFlames.Settings.MultiFlames>
+	<ScatteredFlames.Settings.MultiFlames>Multiple flames per tile</ScatteredFlames.Settings.MultiFlames>
 	<ScatteredFlames.Settings.MultiFlames.Desc>Enabling this will allow multiple flames to inhabit the same tile. This is a cosmetic change, and mechanically it still works like one flame.</ScatteredFlames.Settings.MultiFlames.Desc>
-	<ScatteredFlames.Settings.SpecialFX>Enable particle effects</ScatteredFlames.Settings.SpecialFX>
+	<ScatteredFlames.Settings.SpecialFX>Fire particles</ScatteredFlames.Settings.SpecialFX>
 	<ScatteredFlames.Settings.SpecialFX.Desc>Allows wild fires to emit special effects such as sparks.</ScatteredFlames.Settings.SpecialFX.Desc>
-	<ScatteredFlames.Settings.Smoke>Enable smoke</ScatteredFlames.Settings.Smoke>
+	<ScatteredFlames.Settings.Smoke>Smoke from fires</ScatteredFlames.Settings.Smoke>
 	<ScatteredFlames.Settings.Smoke.Desc>If Simple FX: Smoke is installed, enabling this will cause wild fires to emit smoke, which will respect the current wind speed and direction.</ScatteredFlames.Settings.Smoke.Desc>
 	<ScatteredFlames.Settings.OptimizeShadows>Optimize shadows</ScatteredFlames.Settings.OptimizeShadows>
 	<ScatteredFlames.Settings.OptimizeShadows.Desc>When enabled, things that are currently on fire will not emit a shadow.</ScatteredFlames.Settings.OptimizeShadows.Desc>
-	<ScatteredFlames.Settings.FireWatcher>Disable fire watcher</ScatteredFlames.Settings.FireWatcher>
+	<ScatteredFlames.Settings.FireWatcher>Disable automatic rain during wildfires</ScatteredFlames.Settings.FireWatcher>
 	<ScatteredFlames.Settings.FireWatcher.Desc>Normally, if a wild fire spirals out of control long enough, the storyteller will summon rain. You can disable this feature here.</ScatteredFlames.Settings.FireWatcher.Desc>
 	<ScatteredFlames.ReloadRequired>These require reloading your save (you do not need to restart the entire game).</ScatteredFlames.ReloadRequired>
 	<ScatteredFlames.ReloadHeader>Reload required</ScatteredFlames.ReloadHeader>
@@ -142,15 +142,15 @@
 	<ScatteredFlames.Ignite.Label>Ignite</ScatteredFlames.Ignite.Label>
 	<ScatteredFlames.Ignite.Desc>Set something aflame.</ScatteredFlames.Ignite.Desc>
 	<ScatteredFlames.Ignite.Scared>This pawn is afraid of fire.</ScatteredFlames.Ignite.Scared>
-	<ScatteredFlames.Settings.IgniteGizmo>Enable ignite gizmo</ScatteredFlames.Settings.IgniteGizmo>
+	<ScatteredFlames.Settings.IgniteGizmo>Show “Ignite”</ScatteredFlames.Settings.IgniteGizmo>
 	<ScatteredFlames.Settings.IgniteGizmo.Desc>Adds an "Ignite" gizmo button to your colonists, allowing them to manually start fires, similar to how raiders can.</ScatteredFlames.Settings.IgniteGizmo.Desc>
 
-	<RG.EnableScatteredFlames>Enable scattered flames</RG.EnableScatteredFlames>
+	<RG.EnableScatteredFlames>Scattered Flames</RG.EnableScatteredFlames>
 	<RG.EnableScatteredFlames.Desc>Toggles the scattered flames visual effect. (Default: True)</RG.EnableScatteredFlames.Desc>
 
-	<RG.RainWaterPuddles>Enable water puddles</RG.RainWaterPuddles>
+	<RG.RainWaterPuddles>Rain puddles</RG.RainWaterPuddles>
 	<RG.RainWaterPuddles.Desc>Enable/disable formation of water puddles during rain.</RG.RainWaterPuddles.Desc>
-	<RG.RainCleanWaterPuddles>Clean water puddles</RG.RainCleanWaterPuddles>
+	<RG.RainCleanWaterPuddles>Clean puddles in the home area</RG.RainCleanWaterPuddles>
 	<RG.RainCleanWaterPuddles.Desc>Enable/disable cleaning of water puddles on home area.</RG.RainCleanWaterPuddles.Desc>
   <RG.PuddlesPerTickNormal>Puddles per tick (normal speed)</RG.PuddlesPerTickNormal>
   <RG.PuddlesPerTickNormal.Desc>Amount of puddles that will be spawned each tick during rain while playing on normal game speed. Having too many puddles spawn will cause stutters until reaching maximum amount of puddles, especially at higher game speed. (Default {0})</RG.PuddlesPerTickNormal.Desc>

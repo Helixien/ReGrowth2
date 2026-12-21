@@ -3,10 +3,10 @@
 	<!-- ================ Plant Density ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Increase vanilla plant density</label>
+		<label>Increased vegetation density</label>
 		<tooltip>Makes all biomes more lush. Does only affect performance on low end machines. All ReGrowth mods are built around having this setting enabled. (Default: True)</tooltip>
 		<id>RG_IncreaseVanillaPlantDensity</id>
-		<category>RG_GeneralSettings</category>
+		<category>RG_PlantsAndTrees</category>
 		<order>0</order>
 		<operations>
 			<!-- ================ Biome Boreal Forest ================ -->
@@ -137,7 +137,7 @@
 		<tooltip>Makes it so steel won't burn because it's steel. (Default: True)</tooltip>
 		<id>RG_SteelDoesNotBurn</id>
 		<category>RG_GeneralSettings</category>
-		<order>2</order>
+		<order>0</order>
 		<operations>
 			<li Class="PatchOperationReplace">
 				<xpath>/Defs/ThingDef[defName="Steel"]/stuffProps/statFactors/Flammability</xpath>
@@ -149,11 +149,11 @@
 	</Operation>
 	<!-- ================ Bathe joy activity chance ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationSliderFloat">
-		<label>Base chance of bathing</label>
+		<label>Bathing frequency</label>
 		<tooltip>Adjust the base chance of colonists bathing as a recreational activity. Default: 2.5</tooltip>
 		<id>RG_BaseChanceBathingActivity</id>
 		<category>RG_GeneralSettings</category>
-		<order>5</order>
+		<order>10</order>
 		<xpath>Defs/JoyGiverDef[defName="RG_BatheJoyGiver"]/baseChance</xpath>
 		<range>0~10</range>
 		<defaultValue>2.5</defaultValue>
@@ -161,11 +161,11 @@
 	<!-- ================ Replantable Anima Tree ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>False</defaultValue>
-		<label>Make anima tree replantable</label>
+		<label>Allow replanting anima trees</label>
 		<tooltip>Allows for the anima tree to be replanted. Might lead to errors if used with another mod that does the same thing. (Default: False)</tooltip>
 		<id>RG_AnimaTreeReplant</id>
-		<category>RG_GeneralSettings</category>
-		<order>10</order>
+		<category>RG_PlantsAndTrees</category>
+		<order>20</order>
 		<mods>
 			<li>Royalty</li>
 		</mods>
@@ -181,11 +181,11 @@
 	<!-- ================ Replantable Gauranlen Tree ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>False</defaultValue>
-		<label>Make gauranlen tree replantable</label>
+		<label>Allow replanting gauranlen trees</label>
 		<tooltip>Allows for the gauranlen tree to be replanted. Might lead to errors if used with another mod that does the same thing. (Default: False)</tooltip>
 		<id>RG_GauranlenTreeReplant</id>
-		<category>RG_GeneralSettings</category>
-		<order>15</order>
+		<category>RG_PlantsAndTrees</category>
+		<order>30</order>
 		<mods>
 			<li>Ideology</li>
 		</mods>
@@ -201,11 +201,11 @@
 	<!-- ================ Replantable Polux Tree ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>False</defaultValue>
-		<label>Make polux tree replantable</label>
+		<label>Allow replanting polux trees</label>
 		<tooltip>Allows for the polux tree to be replanted. Might lead to errors if used with another mod that does the same thing. (Default: False)</tooltip>
 		<id>RG_PoluxTreeReplant</id>
-		<category>RG_GeneralSettings</category>
-		<order>20</order>
+		<category>RG_PlantsAndTrees</category>
+		<order>40</order>
 		<mods>
 			<li>Biotech</li>
 		</mods>
@@ -221,11 +221,11 @@
 	<!-- ================ Replantable Harbinger Tree ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>False</defaultValue>
-		<label>Make harbinger tree replantable</label>
+		<label>Allow replanting harbinger trees</label>
 		<tooltip>Allows for the harbinger  tree to be replanted. Might lead to errors if used with another mod that does the same thing. (Default: False)</tooltip>
 		<id>RG_HarbingerTreeReplant</id>
-		<category>RG_GeneralSettings</category>
-		<order>25</order>
+		<category>RG_PlantsAndTrees</category>
+		<order>50</order>
 		<mods>
 			<li>Anomaly</li>
 		</mods>
@@ -241,11 +241,11 @@
 	<!-- ================ Replantable Archean Tree ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>False</defaultValue>
-		<label>Make archean tree replantable</label>
+		<label>Allow replanting archean trees</label>
 		<tooltip>Allows for the archean  tree to be replanted. Might lead to errors if used with another mod that does the same thing. (Default: False)</tooltip>
 		<id>RG_ArcheanTreeReplant</id>
-		<category>RG_GeneralSettings</category>
-		<order>30</order>
+		<category>RG_PlantsAndTrees</category>
+		<order>60</order>
 		<mods>
 			<li>Odyssey</li>
 		</mods>
@@ -261,11 +261,11 @@
 	<!-- ================ Realistic Faction Placement ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Enable realistic faction placement</label>
+		<label>Realistic faction placement</label>
 		<tooltip>Prevent factions from spawning in extreme biomes like sea ice or extreme deserts unless it makes logical sense for them. Might lead to issues on tiny world maps. (Default: True)</tooltip>
 		<id>RG_RealisticFactionPlacement</id>
-		<category>RG_GeneralSettings</category>
-		<order>35</order>
+		<category>RG_WorldMapSettings</category>
+		<order>0</order>
 		<mods>
 			<li>Vanilla Expanded Framework</li>
 		</mods>
@@ -654,11 +654,11 @@
 	<!-- ================ World Map Beautification Project ================ -->
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>True</defaultValue>
-		<label>Enable world map beautification</label>
+		<label>World map beautification</label>
 		<tooltip>Enable additional visual elements and better textures for the world map, making it look nicer and more detailed. Has no noticeable impact on performance and does not change game balancing. (Default: True)</tooltip>
 		<id>RG_WorldMapBeautificationProject</id>
-		<category>RG_GeneralSettings</category>
-		<order>35</order>
+		<category>RG_WorldMapSettings</category>
+		<order>10</order>
 		<operations>
 			<!-- Add the custom WorldGenStepDef -->
 			<li Class="PatchOperationAdd">
@@ -1132,10 +1132,10 @@
 	</Operation>
 	<Operation Class="ModSettingsFramework.PatchOperationModOption">
 		<defaultValue>False</defaultValue>
-		<label>WMBP - fallback to default textures</label>
+		<label>Use vanilla textures for unsupported biomes</label>
 		<tooltip>Display default textures if biome is not configured for world map beautification. (Default: False)</tooltip>
 		<id>RG_WMBPDefaultFallback</id>
-		<category>RG_GeneralSettings</category>
-		<order>40</order>
+		<category>RG_WorldMapSettings</category>
+		<order>20</order>
 	</Operation>
 </Patch>

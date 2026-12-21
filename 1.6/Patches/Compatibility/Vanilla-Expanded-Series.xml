@@ -1,61 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!--============================================== Vanilla Plants Expanded - Mushrooms ==============================================-->
 	<Operation Class="PatchOperationFindMod">
 		<mods>
 			<li>Vanilla Plants Expanded - Mushrooms</li>
 		</mods>
 		<match Class="PatchOperationSequence">
 			<operations>
-				<li Class="PatchOperationConditional">
-					<xpath>/Defs/ThingDef[defName="VPE_Plant_Timbercap" or defName="VPE_Plant_Healtruffle" or defName="VPE_Plant_Stinker" or defName="VPE_Plant_Blisscap" or defName="VPE_Plant_Lullabloom" or defName="VPE_Plant_Bileceps" or defName="VPE_Plant_Glowcap"  or defName="VPE_Plant_Redcap" or defName="VPE_Plant_Zapcap" or defName="VPE_Plant_Thermoregulus" or defName="VPE_Plant_MycothreadMushroom" or defName="VPE_Plant_Foampuffer"]/plant/sowResearchPrerequisites</xpath>
-					<match Class="PatchOperationSequence">
-						<operations>
-							<li Class="PatchOperationAdd">
-								<xpath>/Defs/ThingDef[defName="VPE_Plant_Timbercap" or defName="VPE_Plant_Healtruffle" or defName="VPE_Plant_Stinker" or defName="VPE_Plant_Blisscap" or defName="VPE_Plant_Lullabloom" or defName="VPE_Plant_Bileceps" or defName="VPE_Plant_Glowcap"  or defName="VPE_Plant_Redcap" or defName="VPE_Plant_Zapcap" or defName="VPE_Plant_Thermoregulus" or defName="VPE_Plant_MycothreadMushroom" or defName="VPE_Plant_Foampuffer"]/plant/sowResearchPrerequisites</xpath>
-								<value>
-									<li>RG_MushroomCultivation</li>
-								</value>
-							</li>
-						</operations>
-					</match>
-					<nomatch Class="PatchOperationSequence">
-						<operations>
-							<li Class="PatchOperationAdd">
-								<xpath>/Defs/ThingDef[defName="VPE_Plant_Timbercap" or defName="VPE_Plant_Healtruffle" or defName="VPE_Plant_Stinker" or defName="VPE_Plant_Blisscap" or defName="VPE_Plant_Lullabloom" or defName="VPE_Plant_Bileceps" or defName="VPE_Plant_Glowcap"  or defName="VPE_Plant_Redcap" or defName="VPE_Plant_Zapcap" or defName="VPE_Plant_Thermoregulus" or defName="VPE_Plant_MycothreadMushroom" or defName="VPE_Plant_Foampuffer"]/plant</xpath>
-								<value>
-									<sowResearchPrerequisites>
-										<li>RG_MushroomCultivation</li>
-									</sowResearchPrerequisites>
-								</value>
-							</li>
-						</operations>
-					</nomatch>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[
+						defName="VPE_Plant_Timbercap" or defName="VPE_Plant_Healtruffle" or
+						defName="VPE_Plant_Stinker" or defName="VPE_Plant_Blisscap" or
+						defName="VPE_Plant_Lullabloom" or defName="VPE_Plant_Bileceps" or
+						defName="VPE_Plant_Glowcap" or defName="VPE_Plant_Redcap" or
+						defName="VPE_Plant_Zapcap" or defName="VPE_Plant_Thermoregulus" or
+						defName="VPE_Plant_MycothreadMushroom" or defName="VPE_Plant_Foampuffer"
+					]/plant[not(sowResearchPrerequisites)]</xpath>
+					<success>Always</success>
+					<value>
+						<sowResearchPrerequisites/>
+					</value>
 				</li>
-				<li Class="PatchOperationConditional" MayRequire="Ludeon.RimWorld.Biotech">
-					<xpath>/Defs/ThingDef[defName="VPE_Plant_Toxpuff"]/plant/sowResearchPrerequisites</xpath>
-					<match Class="PatchOperationSequence">
-						<operations>
-							<li Class="PatchOperationAdd">
-								<xpath>/Defs/ThingDef[defName="VPE_Plant_Toxpuff"]/plant/sowResearchPrerequisites</xpath>
-								<value>
-									<li>RG_MushroomCultivation</li>
-								</value>
-							</li>
-						</operations>
-					</match>
-					<nomatch Class="PatchOperationSequence">
-						<operations>
-							<li Class="PatchOperationAdd">
-								<xpath>/Defs/ThingDef[defName="VPE_Plant_Toxpuff"]/plant</xpath>
-								<value>
-									<sowResearchPrerequisites>
-										<li>RG_MushroomCultivation</li>
-									</sowResearchPrerequisites>
-								</value>
-							</li>
-						</operations>
-					</nomatch>
+				<li Class="PatchOperationAdd">
+					<xpath>/Defs/ThingDef[
+						defName="VPE_Plant_Timbercap" or defName="VPE_Plant_Healtruffle" or
+						defName="VPE_Plant_Stinker" or defName="VPE_Plant_Blisscap" or
+						defName="VPE_Plant_Lullabloom" or defName="VPE_Plant_Bileceps" or
+						defName="VPE_Plant_Glowcap" or defName="VPE_Plant_Redcap" or
+						defName="VPE_Plant_Zapcap" or defName="VPE_Plant_Thermoregulus" or
+						defName="VPE_Plant_MycothreadMushroom" or defName="VPE_Plant_Foampuffer"
+					]/plant/sowResearchPrerequisites[not(li="RG_MushroomCultivation")]</xpath>
+					<success>Always</success>
+					<value>
+						<li>RG_MushroomCultivation</li>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Biotech">
+					<xpath>/Defs/ThingDef[defName="VPE_Plant_Toxpuff"]/plant[not(sowResearchPrerequisites)]</xpath>
+					<success>Always</success>
+					<value>
+						<sowResearchPrerequisites/>
+					</value>
+				</li>
+				<li Class="PatchOperationAdd" MayRequire="Ludeon.RimWorld.Biotech">
+					<xpath>/Defs/ThingDef[defName="VPE_Plant_Toxpuff"]/plant/sowResearchPrerequisites[not(li="RG_MushroomCultivation")]</xpath>
+					<success>Always</success>
+					<value>
+						<li>RG_MushroomCultivation</li>
+					</value>
 				</li>
 			</operations>
 		</match>
