@@ -6,7 +6,7 @@
 		<description>A fragile relative of the boomalope engineered to produce neutroamine. Ranchers can milk both males and females.</description>
 		<feratypeFamily>VRE_Boomalope</feratypeFamily>
 		<race>RG_Neutrolope</race>
-		<iconPath>Things/Pawn/Animal/Neutrolope/Neutrolope_east</iconPath>
+		<iconPath>UI/Icons/Feratypes/RG_Neutrolope</iconPath>
 		<animalGenes>
 			<li>VRE_AverageVitality</li>
 			<li>VRE_AverageSpeed</li>
@@ -26,7 +26,7 @@
 		<description>A short-lived relative of the boomalope bred for hemogen production. Both sexes grow a large sac of hemogen on their backs.</description>
 		<feratypeFamily>VRE_Boomalope</feratypeFamily>
 		<race>RG_Hemolope</race>
-		<iconPath>Things/Pawn/Animal/Hemolope/Hemolope_east</iconPath>
+		<iconPath>UI/Icons/Feratypes/RG_Hemolope</iconPath>
 		<animalGenes>
 			<li>VRE_AverageVitality</li>
 			<li>VRE_AverageSpeed</li>
@@ -46,7 +46,7 @@
 		<description>This slow-moving herbivore grows a thick coat beneath its bony plates. It can learn to defend its handler with its spiked tail.</description>
 		<feratypeFamily>RG_WoollyStegosaurs</feratypeFamily>
 		<race>RG_WoollyStegosaurus</race>
-		<iconPath>Things/Pawn/Animal/ReGrowth/WoollyStegosaurus/WoollyStegosaurus_east</iconPath>
+		<iconPath>UI/Icons/Feratypes/RG_WoollyStegosaurus</iconPath>
 		<animalGenes>
 			<li>VRE_AverageVitality</li>
 			<li>VRE_Slow</li>
@@ -67,7 +67,7 @@
 		<description>A round, flightless bird native to tropical forests. A hen typically lays a single egg at a time.</description>
 		<feratypeFamily>RG_Kiwis</feratypeFamily>
 		<race>RG_KiwiBird</race>
-		<iconPath>Things/Pawn/Animal/Kiwi/Kiwi_east</iconPath>
+		<iconPath>UI/Icons/Feratypes/RG_KiwiBird</iconPath>
 		<animalGenes>
 			<li>VRE_AverageVitality</li>
 			<li>VRE_AverageSpeed</li>
@@ -101,7 +101,7 @@
 		<label>rabbit</label>
 		<description>A quick, light-footed herbivore. Its kits mature quickly, allowing ranchers to select for larger litters over just a few seasons.</description>
 		<race>RG_Rabbit</race>
-		<iconPath>Things/Pawn/Animal/Rabbit/Rabbit_east</iconPath>
+		<iconPath>UI/Icons/Feratypes/RG_Rabbit</iconPath>
 	</VEF.AnimalGenes.FeratypeDef>
 
 	<VEF.AnimalGenes.FeratypeDef ParentName="RG_RabbitFeratypeBase">
@@ -109,7 +109,7 @@
 		<label>hare</label>
 		<description>A solitary grazer that relies on speed to escape predators. Its young, called leverets, mature in a few weeks.</description>
 		<race>Hare</race>
-		<iconPath>Things/Pawn/Animal/RG_Hare/Hare_east</iconPath>
+		<iconPath>UI/Icons/Feratypes/RG_Hare</iconPath>
 	</VEF.AnimalGenes.FeratypeDef>
 
 	<VEF.AnimalGenes.FeratypeDef ParentName="RG_RabbitFeratypeBase">
@@ -117,7 +117,7 @@
 		<label>snowhare</label>
 		<description>A hardy, pale-coated hare that digs through deep snow to reach the plants beneath it.</description>
 		<race>Snowhare</race>
-		<iconPath>Things/Pawn/Animal/RG_Hare/Hare_east</iconPath>
+		<iconPath>UI/Icons/Feratypes/RG_Snowhare</iconPath>
 	</VEF.AnimalGenes.FeratypeDef>
 
 	<VEF.AnimalGenes.FeratypeDef>
@@ -126,7 +126,7 @@
 		<description>A lean, swift predator with a voracious appetite. A skilled handler can teach a tame rimclaw complex tasks, but a failed taming attempt can turn deadly.</description>
 		<feratypeFamily>RG_Rimclaws</feratypeFamily>
 		<race>RG_Rimclaw</race>
-		<iconPath>Things/Pawn/Animal/ReGrowth/Rimclaw/Rimclaw_east</iconPath>
+		<iconPath>UI/Icons/Feratypes/RG_Rimclaw</iconPath>
 		<animalGenes>
 			<li>VRE_AverageVitality</li>
 			<li>VRE_AverageSpeed</li>
