@@ -3,6 +3,7 @@
 	<Operation Class="PatchOperationAdd">
 		<xpath>Defs/ThingDef[
 			defName="RG_Neutrolope" or defName="RG_Hemolope" or
+			defName="Bear_Grizzly" or defName="Bear_Polar" or
 			defName="RG_Rabbit" or defName="Hare" or defName="Snowhare"
 		]/race[not(canCrossBreedWith)]</xpath>
 		<success>Always</success>
@@ -13,6 +14,7 @@
 	<Operation Class="PatchOperationAddModExtension">
 		<xpath>Defs/ThingDef[
 			defName="RG_Neutrolope" or defName="RG_Hemolope" or
+			defName="Bear_Grizzly" or defName="Bear_Polar" or
 			defName="RG_Rabbit" or defName="Hare" or defName="Snowhare"
 		][not(modExtensions/li[@Class="VEF.AnimalBehaviours.AnimalCrossbreedExtension"])]</xpath>
 		<success>Always</success>
@@ -73,6 +75,21 @@
 		<success>Always</success>
 		<value>
 			<li>Snowhare</li>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Bear_Grizzly"]/race/canCrossBreedWith[not(li="Bear_Polar")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>Bear_Polar</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>Defs/ThingDef[defName="Bear_Polar"]/race/canCrossBreedWith[not(li="Bear_Grizzly")]</xpath>
+		<success>Always</success>
+		<value>
+			<li>Bear_Grizzly</li>
 		</value>
 	</Operation>
 </Patch>

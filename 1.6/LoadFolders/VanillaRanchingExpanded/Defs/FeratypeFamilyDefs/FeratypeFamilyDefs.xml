@@ -16,6 +16,11 @@
 		<description>Small grazing mammals with short pregnancies and frequent litters.</description>
 	</VEF.AnimalGenes.FeratypeFamilyDef>
 	<VEF.AnimalGenes.FeratypeFamilyDef>
+		<defName>RG_Bears</defName>
+		<label>bears</label>
+		<description>Powerful omnivores with thick fur and a keen sense of smell. Grizzly and polar bears can interbreed where their ranges overlap.</description>
+	</VEF.AnimalGenes.FeratypeFamilyDef>
+	<VEF.AnimalGenes.FeratypeFamilyDef>
 		<defName>RG_Rimclaws</defName>
 		<label>rimclaws</label>
 		<description>Large, intelligent predators descended from iguanas. They thrive in hot, polluted habitats.</description>

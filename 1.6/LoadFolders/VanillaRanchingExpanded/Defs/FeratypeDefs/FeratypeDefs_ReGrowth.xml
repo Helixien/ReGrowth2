@@ -120,6 +120,37 @@
 		<iconPath>UI/Icons/Feratypes/RG_Snowhare</iconPath>
 	</VEF.AnimalGenes.FeratypeDef>
 
+	<VEF.AnimalGenes.FeratypeDef Name="RG_BearFeratypeBase" Abstract="True">
+		<feratypeFamily>RG_Bears</feratypeFamily>
+		<animalGenes>
+			<li>VRE_AverageVitality</li>
+			<li>VRE_AverageSpeed</li>
+			<li>VRE_AverageSize</li>
+			<li>VRE_Filthy</li>
+			<li>VRE_AverageWildness</li>
+			<li>VRE_FastMetabolism</li>
+			<li>VRE_AverageBuild</li>
+			<li>VRE_AdvancedIntelligence</li>
+		</animalGenes>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef ParentName="RG_BearFeratypeBase">
+		<defName>RG_GrizzlyBear</defName>
+		<label>grizzly bear</label>
+		<description>A broad-shouldered bear that forages for berries and catches fish. A skilled handler can train a grizzly to haul supplies and rescue wounded allies.</description>
+		<race>Bear_Grizzly</race>
+		<iconPath>UI/Icons/Feratypes/RG_GrizzlyBear</iconPath>
+		<animalGenes/>
+	</VEF.AnimalGenes.FeratypeDef>
+
+	<VEF.AnimalGenes.FeratypeDef ParentName="RG_BearFeratypeBase">
+		<defName>RG_PolarBear</defName>
+		<label>polar bear</label>
+		<description>A white bear with a long muzzle and small, rounded ears. Its thick coat and layer of fat keep it warm in cold that even a grizzly struggles to endure.</description>
+		<race>Bear_Polar</race>
+		<iconPath>UI/Icons/Feratypes/RG_PolarBear</iconPath>
+	</VEF.AnimalGenes.FeratypeDef>
+
 	<VEF.AnimalGenes.FeratypeDef>
 		<defName>RG_Rimclaw</defName>
 		<label>rimclaw</label>

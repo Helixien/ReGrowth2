@@ -356,8 +356,16 @@
 			<!-- ================================ Bear Grizzly ====================== -->
 			<li Class="PatchOperationAdd">
 				<xpath>/Defs/ThingDef[defName="Bear_Grizzly"]/race[not(packAnimal)]</xpath>
+				<success>Always</success>
 				<value>
 					<packAnimal>true</packAnimal>
+				</value>
+			</li>
+			<li Class="PatchOperationAdd">
+				<xpath>/Defs[ThingDef[defName="Bear_Grizzly"]/race/packAnimal="true"]/VEF.AnimalGenes.FeratypeDef[defName="RG_GrizzlyBear"]/animalGenes[not(li="VRE_AveragePackCapacity")]</xpath>
+				<success>Always</success>
+				<value>
+					<li>VRE_AveragePackCapacity</li>
 				</value>
 			</li>
 			<li Class="PatchOperationAdd">
