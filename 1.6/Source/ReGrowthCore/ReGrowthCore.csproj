@@ -29,6 +29,10 @@
       <HintPath>..\..\Assemblies\0ModSettingsFramework.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="VEF">
+      <HintPath>..\..\..\..\VanillaExpandedFramework\1.6\Assemblies\VEF.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="BadHygiene">
       <HintPath>..\..\..\..\..\..\..\workshop\content\294100\836308268\1.6\Assemblies\BadHygiene.dll</HintPath>
       <Private>False</Private>

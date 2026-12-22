@@ -2,6 +2,7 @@ using Verse;
 using Verse.Sound;
 using RimWorld;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using System;
 
@@ -18,7 +19,8 @@ namespace ReGrowthCore
 			{SowMode.Force, ResourceBank.sowIconForce},
 			{SowMode.Smart, ResourceBank.sowIconSmart}
 		};
-		public float fertilityAverage, fertilityLow, averageGrowth, nutritionYield, nutritionCache;
+
+		public float fertilityAverage, fertilityLow, averageGrowth, nutritionYield, nutritionYieldHumanEdible, nutritionCache;
 		public long minHarvestDay, minHarvestDayForNewlySown;
 		public bool noPettyJobs, allowHarvest = true, alwaysSow = false, orchardAlignment, isMerged;
 		public Command_Action sowGizmo = default(Command_Action), priorityGizmo = default(Command_Action), harvestGizmo = default(Command_Action);
@@ -40,6 +42,7 @@ namespace ReGrowthCore
 			Scribe_Values.Look<long>(ref minHarvestDay, "minHarvestDay", 0);
 			Scribe_Values.Look<long>(ref minHarvestDayForNewlySown, "minHarvestDayForNewlySown", 0);
 			Scribe_Values.Look<float>(ref nutritionYield, "nutritionYield", 0);
+			Scribe_Values.Look<float>(ref nutritionYieldHumanEdible, "nutritionYieldHumanEdible");
 			Scribe_Values.Look<bool>(ref noPettyJobs, "pettyJobs");
 			Scribe_Values.Look<bool>(ref allowHarvest, "allowHarvest", true);
 			Scribe_Values.Look<bool>(ref orchardAlignment, "orchardAlignment");
@@ -184,23 +187,19 @@ namespace ReGrowthCore
 
 		public void MergeZones(Zone primaryZone, List<Zone> zonesToMerge)
 		{
+			var validZones = zonesToMerge.Where(zone => zone is not null && zone != primaryZone && zone.Map == primaryZone.Map && zone.GetType() == primaryZone.GetType()).ToList();
 			var cellsToMove = new HashSet<IntVec3>();
-			foreach (var zone in zonesToMerge)
+			foreach (var zone in validZones)
 			{
-				if (zone == primaryZone) continue;
 				foreach (var cell in zone.cells)
 				{
 					cellsToMove.Add(cell);
 				}
 			}
 
-			for (int i = zonesToMerge.Count - 1; i >= 0; i--)
+			for (int i = validZones.Count - 1; i >= 0; i--)
 			{
-				var zone = zonesToMerge[i];
-				if (zone != primaryZone)
-				{
-					zone.Delete();
-				}
+				validZones[i].Delete();
 			}
 
 			foreach (var cell in cellsToMove)

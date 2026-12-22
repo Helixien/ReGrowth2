@@ -5,6 +5,7 @@ using System.Linq;
 using System;
 using static ReGrowthCore.ZoneData;
 using RimWorld.Planet;
+using UnityEngine;
 
 namespace ReGrowthCore
 {
@@ -38,25 +39,25 @@ namespace ReGrowthCore
 				Log.Message("[Smart Farming] Tried to register a component on a map that already was registered. Did the cache not flush properly? " + ex);
 			}
 
-            if (Find.World != null && map.PocketMapParent is null)
-            {
-                tile = map.Parent is PocketMapParent parent ? parent.sourceMap.Tile : map.Tile;
+			if (Find.World != null && map.PocketMapParent is null)
+			{
+				tile = map.Parent is PocketMapParent parent ? parent.sourceMap.Tile : map.Tile;
 				if (tile.Valid)
-                {
-                    //Cache some frequently used getters that don't change
-                    latitude = Find.WorldGrid.LongLatOf(tile).x;
-                    world = Find.World;
-                    worldAverage = Season.Winter.GetMiddleTwelfth(0f).GetBeginningYearPct();
-                    float latitudeAb = System.Math.Abs(latitude);
-                    int tmp = (int)(30000f * (latitudeAb > 90f ? 90f / latitudeAb : latitudeAb / 90f));
-                    sunrise = 15000 + tmp;
-                    sunset = 47500 + tmp;
+				{
+					//Cache some frequently used getters that don't change
+					latitude = Find.WorldGrid.LongLatOf(tile).x;
+					world = Find.World;
+					worldAverage = Season.Winter.GetMiddleTwelfth(0f).GetBeginningYearPct();
+					float latitudeAb = System.Math.Abs(latitude);
+					int tmp = (int)(30000f * (latitudeAb > 90f ? 90f / latitudeAb : latitudeAb / 90f));
+					sunrise = 15000 + tmp;
+					sunset = 47500 + tmp;
 
-                    //Cache longitude tuning
-                    if (world.grid.LongLatOf(tile).y >= 0f) longitudeTuning = TemperatureTuning.SeasonalTempVariationCurve.Evaluate(world.grid.DistanceFromEquatorNormalized(tile));
-                    else longitudeTuning = -TemperatureTuning.SeasonalTempVariationCurve.Evaluate(world.grid.DistanceFromEquatorNormalized(tile));
-                }
-            }
+					//Cache longitude tuning
+					if (world.grid.LongLatOf(tile).y >= 0f) longitudeTuning = TemperatureTuning.SeasonalTempVariationCurve.Evaluate(world.grid.DistanceFromEquatorNormalized(tile));
+					else longitudeTuning = -TemperatureTuning.SeasonalTempVariationCurve.Evaluate(world.grid.DistanceFromEquatorNormalized(tile));
+				}
+			}
 
 			//Add placeholder registy if missing
 			if (growZoneRegistry == null) growZoneRegistry = new Dictionary<int, ZoneData>();
@@ -104,6 +105,7 @@ namespace ReGrowthCore
 		{
 			int numOfCells = zone.cells.Count, numOfPlants = 0, newPlants = 0;
 			float fertility = 0f, lowestFertility = 99f, growth = 0f;
+			var wantedPlant = ((IPlantToGrowSettable)zone).GetPlantDefToGrow();
 
 			for (int n = 0; n < numOfCells; ++n)
 			{
@@ -115,7 +117,7 @@ namespace ReGrowthCore
 
 				//Plant tally
 				Plant plant = map.thingGrid.ThingAt(index, ThingCategory.Plant) as Plant;
-				if (plant != null && plant.def.index == ((IPlantToGrowSettable)zone).GetPlantDefToGrow()?.index)
+				if (plant != null && (plant.def.index == wantedPlant?.index || VCECompat.IsVariantOf(plant.def, wantedPlant)))
 				{
 					growth += plant.growthInt;
 					++numOfPlants;
@@ -125,6 +127,7 @@ namespace ReGrowthCore
 
 			//Save fertility data
 			zoneData.fertilityAverage = fertility / numOfCells;
+			if (lowestFertility == 99f) lowestFertility = 0f;
 			zoneData.fertilityLow = lowestFertility;
 
 			//Save growth data
@@ -173,10 +176,11 @@ namespace ReGrowthCore
 			int simulatedGrowth = 0;
 			int numOfDays = 0;
 			var lifespanDays = plant.plant.LifespanDays;
+			var conditionFactor = ConditionFactor(zone, plant);
 
 			while (simulatedGrowth < growthNeeded && simulatedGrowth != -1)
 			{
-				simulatedGrowth = SimulateDay(numOfDays, simulatedGrowth, zone, plant, zoneData, simulationReport);
+				simulatedGrowth = SimulateDay(numOfDays, simulatedGrowth, zone, plant, zoneData, conditionFactor, simulationReport);
 
 				if (++numOfDays > 360)
 				{
@@ -196,7 +200,17 @@ namespace ReGrowthCore
 			return simulatedGrowth == -1 ? -1 : (numOfDays * 60000) + Find.TickManager.TicksAbs;
 		}
 
-		int SimulateDay(int numOfDays, int simulatedGrowth, Zone zone, ThingDef plant, ZoneData zoneData, List<string> simulationReport)
+		float ConditionFactor(Zone zone, ThingDef plant)
+		{
+			if (plant == VCECompat.Cabbage && map.gameConditionManager.ConditionIsActive(GameConditionDefOf.ToxicFallout)) return 0f;
+			int suitableCells;
+			if (plant == VCECompat.Healtruffle) suitableCells = zone.cells.Count(cell => cell.AnyGas(map, GasType.RotStink));
+			else if (plant == VCECompat.Bileceps) suitableCells = zone.cells.Count(cell => cell.GetThingList(map).Any(thing => thing.def == ThingDefOf.Filth_CorpseBile));
+			else return 1f;
+			return Mathf.Lerp(0.05f, 1f, suitableCells / (float)zone.cells.Count);
+		}
+
+		int SimulateDay(int numOfDays, int simulatedGrowth, Zone zone, ThingDef plant, ZoneData zoneData, float conditionFactor, List<string> simulationReport)
 		{
 			int ticksOfLight = 32500; // 32500 = 60,000 ticks * .54167, only the hours this plant is "awake"
 
@@ -218,17 +232,20 @@ namespace ReGrowthCore
 
 			//Fertility
 			float fertilityFactor = PlantUtility.GrowthRateFactorFor_Fertility(plant, ReGrowthCore_SmartFarming.ModSettings.useAverageFertility ? zoneData.fertilityAverage : zoneData.fertilityLow);
-			int growthToday = (int)(ticksOfLight * fertilityFactor);
 
 			//Temperature
 			int numOfDayTicks = (int)(dayToSimulate * 60000);
 			float low = baseTemperature + OffsetFromSeasonCycle((int)(dayToSimulate * 60000) + sunrise) + sunLow + tempOffsetCache;
 			float high = baseTemperature + OffsetFromSeasonCycle((int)(dayToSimulate * 60000) + sunset) + sunHigh + tempOffsetCache;
 			float average = (low + high) / 2f;
-			growthToday = (int)(growthToday * PlantUtility.GrowthRateFactorFor_Temperature(plant, average));
+			float temperatureFactor = PlantUtility.GrowthRateFactorFor_Temperature(plant, average);
+
+			if (plant == VCECompat.Beet) temperatureFactor = VCECompat.BeetTemperatureFactor(average);
+
+			int growthToday = (int)(ticksOfLight * fertilityFactor * temperatureFactor * conditionFactor);
 
 			//Results, use -1 if the plan will die/never grow
-			simulatedGrowth = (fertilityFactor == 0 || (plant.plant.dieIfLeafless && Math.Min(low, high) < ReGrowthCore_SmartFarming.ModSettings.minTempAllowed)) ? -1 : simulatedGrowth + growthToday;
+			simulatedGrowth = (fertilityFactor == 0 || conditionFactor == 0 || (plant.plant.dieIfLeafless && Math.Min(low, high) < ReGrowthCore_SmartFarming.ModSettings.minTempAllowed)) ? -1 : simulatedGrowth + growthToday;
 
 			//Special check for freezing ground
 			if (!ReGrowthCore_SmartFarming.ModSettings.coldSowing && numOfDays == 0 && low <= 0) simulatedGrowth = -1;
@@ -247,7 +264,7 @@ namespace ReGrowthCore
 					" | temperature: " + Math.Round(low, 2) + " to " + Math.Round(high, 2) +
 					" | growth: " + simulatedGrowth.ToString() +
 					" | fertility: " + fertilityFactor.ToStringPercent() +
-					" | temperature: " + PlantUtility.GrowthRateFactorFor_Temperature(plant, average).ToStringPercent());
+					" | temperature: " + temperatureFactor.ToStringPercent());
 			}
 
 			return simulatedGrowth;
@@ -263,15 +280,26 @@ namespace ReGrowthCore
 		{
 			//Reset
 			zoneData.nutritionYield = 0f;
+			zoneData.nutritionYieldHumanEdible = 0f;
 			var plantDefToGrow = ((IPlantToGrowSettable)zone).GetPlantDefToGrow();
 			if (plantDefToGrow == null) return;
 
 			//Fetch plant's produce
 			if (plantDefToGrow.plant.harvestedThingDef == null) return;
 
+			int numOfCells = zone.cells.Count;
+			if (plantDefToGrow.plant.blockAdjacentSow && zoneData.orchardAlignment)
+			{
+				var corner = zoneData.cornerCell;
+				numOfCells = zone.cells.Count(cell => (cell.x & 1) == (corner.x & 1) && (cell.z & 1) == (corner.z & 1));
+			}
+
 			//Calculate the yield
-			float num = plantDefToGrow.plant.harvestYield * Current.gameInt.storyteller.difficulty.cropYieldFactor * zone.cells.Count;
-			zoneData.nutritionYield = plantDefToGrow.plant.harvestedThingDef.GetStatValueAbstract(StatDefOf.Nutrition, null) * num;
+			float num = plantDefToGrow.plant.harvestYield * Current.gameInt.storyteller.difficulty.cropYieldFactor * numOfCells;
+			float nutrition = plantDefToGrow.plant.harvestedThingDef.GetStatValueAbstract(StatDefOf.Nutrition, null) * num;
+			zoneData.nutritionYield = nutrition;
+			if (plantDefToGrow.plant.harvestedThingDef.ingestible?.HumanEdible ?? false) zoneData.nutritionYieldHumanEdible = nutrition;
+			if (VCECompat.MorePlantsActive) VCECompat.AddDualCropYield(plantDefToGrow, numOfCells, zoneData);
 		}
 
 		public float CalculateTotalHungerRate()
@@ -282,10 +310,10 @@ namespace ReGrowthCore
 			{
 				// Base hunger rate per day, assuming pawn is fed
 				var hungerRate= (Need_Food.BaseHungerRate(pawn.ageTracker.CurLifeStage, pawn.def) * GenDate.TicksPerDay) * HungerCategory.Fed.HungerMultiplier() *
-				                // Include hunger rate from hediffs
-				                pawn.health.hediffSet.GetHungerRateFactor() *
-				                // Include hunger rate from traits, if a pawn has any traits
-				                (pawn.story?.traits?.HungerRateFactor ?? 1f);
+								// Include hunger rate from hediffs
+								pawn.health.hediffSet.GetHungerRateFactor() *
+								// Include hunger rate from traits, if a pawn has any traits
+								(pawn.story?.traits?.HungerRateFactor ?? 1f);
 
 				if (ModsConfig.BiotechActive)
 				{
@@ -334,8 +362,8 @@ namespace ReGrowthCore
 					var zone = map.zoneManager.AllZones.FirstOrDefault(x => x.ID == zoneID);
 					if (zone != null && zone is IPlantToGrowSettable && growZoneRegistry.ContainsKey(zoneID))
 					{
-						CalculateAll(zone, false);
 						if (growZoneRegistry.TryGetValue(zoneID, out ZoneData zoneData)) zoneData.CalculateCornerCell(zone);
+						CalculateAll(zone, false);
 					}
 				}
 				dirtyZoneIDs.Clear();
@@ -406,11 +434,11 @@ namespace ReGrowthCore
 			var roofGrid = map.roofGrid;
 			for (int i = cells.Count; i-- > 0;)
 			{
-				if (thingGrid.ThingAt<Plant>(zone.cells[i]) is Plant plant && plant.def == crop && //Is this the right plant?
-				plant.HarvestableNow && //Ready for harvest?
-				(!checkSensitivity || plant.def.plant.dieIfLeafless) && //Can die to the cold?
-				!designationManager.HasMapDesignationOn(plant) &&  //Is not already designatd?
-				(!roofCheck || !roofGrid.Roofed(plant.Position))) //Is not roofed?
+				if (thingGrid.ThingAt<Plant>(zone.cells[i]) is Plant plant && (plant.def == crop || VCECompat.IsVariantOf(plant.def, crop)) &&
+					plant.HarvestableNow &&
+					(checkSensitivity is false || plant.def.plant.dieIfLeafless) &&
+					!designationManager.HasMapDesignationOn(plant) &&
+					(roofCheck is false || !roofGrid.Roofed(plant.Position)))
 				{
 					++result;
 					designationManager.AddDesignation(new Designation(plant, DesignationDefOf.HarvestPlant));

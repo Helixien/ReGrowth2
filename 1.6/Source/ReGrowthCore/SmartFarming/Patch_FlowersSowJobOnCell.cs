@@ -1,93 +1,31 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Reflection.Emit;
 using HarmonyLib;
-using RimWorld;
 using Verse;
-using static ReGrowthCore.ZoneData;
+using Verse.AI;
 
 namespace ReGrowthCore
 {
-    [HarmonyPatch]
-    static class Patch_FlowersSowJobOnCell
-    {
-        private static int lastBlightCheckTick = -1;
-        private static readonly Dictionary<int, bool> zoneBlightCache = [];
+	[HarmonyPatch]
+	static class Patch_FlowersSowJobOnCell
+	{
+		private static readonly string[] SowWorkGiverTypes =
+		[
+			"VanillaPlantsExpandedFlowers.WorkGiver_GrowerFlowers_Sow",
+			"VanillaPlantsExpandedMorePlants.WorkGiver_GrowerSowAquatic",
+			"VanillaPlantsExpandedMorePlants.WorkGiver_GrowerSowSandy",
+			"VanillaPlantsExpandedMorePlants.WorkGiver_GrowerSowFlowerGarden",
+			"VanillaPlantsExpandedMushrooms.WorkGiver_GrowerSowMushroom"
+		];
 
-        public static bool Prepare() => ModLister.AnyModActiveNoSuffix(["VanillaExpanded.VPEFlowers"]);
+		public static bool Prepare() => ModLister.AnyModActiveNoSuffix(["VanillaExpanded.VPEFlowers", "VanillaExpanded.VPlantsEMore", "VanillaExpanded.VPlantsEMushrooms"]);
 
-        public static MethodBase TargetMethod() => AccessTools.Method(AccessTools.TypeByName("VanillaPlantsExpandedFlowers.WorkGiver_GrowerFlowers_Sow"), "JobOnCell");
+		public static IEnumerable<MethodBase> TargetMethods() => SmartFarmingUtility.ResolveTargets(SowWorkGiverTypes, "JobOnCell");
 
-        private static bool Prefix(Pawn pawn, IntVec3 c)
-        {
-            if (ReGrowthCore_SmartFarming.ModSettings.enabled is false) return true;
-            var map = pawn.Map;
-            var zone = map.zoneManager.ZoneAt(c);
-            if (zone is not IPlantToGrowSettable || !ReGrowthCore_SmartFarming.compCache.TryGetValue(map.uniqueID, out var comp) || !comp.growZoneRegistry.TryGetValue(zone.ID, out var zoneData))
-            {
-                return true;
-            }
-            switch (zoneData.sowMode)
-            {
-                case SowMode.Smart:
-                    {
-                        if (zoneData.alwaysSow || zoneData.minHarvestDayForNewlySown > -1) break;
-                        return false;
-                    }
-                case SowMode.Force:
-                    break;
-                case SowMode.On:
-                    break;
-                case SowMode.Off:
-                    return false;
-            }
-            if (ReGrowthCore_SmartFarming.ModSettings.autoCutBlighted && HasBlightedPlants(zone, map)) return false;
-            return true;
-        }
+		private static bool Prefix(Pawn pawn, IntVec3 c) => SmartFarmingUtility.SowPrefix(pawn, c);
 
-        private static bool HasBlightedPlants(Zone zone, Map map)
-        {
-            if (lastBlightCheckTick != Find.TickManager.TicksGame)
-            {
-                zoneBlightCache.Clear();
-                lastBlightCheckTick = Find.TickManager.TicksGame;
-            }
-            if (!zoneBlightCache.TryGetValue(zone.ID, out var hasBlight))
-            {
-                hasBlight = false;
-                if (zone.cells.Any(cell => cell.GetPlant(map) is Plant plant && plant.Blighted))
-                {
-                    hasBlight = true;
-                }
-                zoneBlightCache[zone.ID] = hasBlight;
-            }
-            return hasBlight;
-        }
+		private static Job Postfix(Job __result, IntVec3 c, Pawn pawn) => SmartFarmingUtility.ApplyOrchardAlignment(__result, c, pawn);
 
-        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
-        {
-            var growthSeasonNow = AccessTools.Method(typeof(PlantUtility), nameof(PlantUtility.GrowthSeasonNow), new Type[] { typeof(IntVec3), typeof(Map), typeof(ThingDef) });
-            var forceAware = AccessTools.Method(typeof(Patch_FlowersSowJobOnCell), nameof(GrowthSeasonNowForceAware));
-            foreach (var code in instructions)
-            {
-                if ((code.opcode == OpCodes.Call || code.opcode == OpCodes.Callvirt) && code.OperandIs(growthSeasonNow)) code.operand = forceAware;
-                yield return code;
-            }
-        }
-
-        private static bool GrowthSeasonNowForceAware(IntVec3 c, Map map, ThingDef plantDef)
-        {
-            if (ReGrowthCore_SmartFarming.ModSettings.enabled)
-            {
-                var zone = map.zoneManager.ZoneAt(c);
-                if (zone is IPlantToGrowSettable && ReGrowthCore_SmartFarming.compCache.TryGetValue(map.uniqueID, out var comp) && comp.growZoneRegistry.TryGetValue(zone.ID, out var zoneData) && zoneData.sowMode == SowMode.Force)
-                {
-                    return true;
-                }
-            }
-            return PlantUtility.GrowthSeasonNow(c, map, plantDef);
-        }
-    }
+		private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions) => SmartFarmingUtility.GrowthSeasonTranspiler(instructions);
+	}
 }

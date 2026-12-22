@@ -1,28 +1,26 @@
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using Verse;
-using static ReGrowthCore.ZoneData;
 
 namespace ReGrowthCore
 {
-    [HarmonyPatch]
-    static class Patch_FlowersHarvestHasJobOnCell
-    {
-        public static bool Prepare() => ModLister.AnyModActiveNoSuffix(["VanillaExpanded.VPEFlowers"]);
+	[HarmonyPatch]
+	static class Patch_FlowersHarvestHasJobOnCell
+	{
+		private static readonly string[] HarvestWorkGiverTypes =
+		[
+			"VanillaPlantsExpandedFlowers.WorkGiver_GrowerFlowers_Harvest",
+			"VanillaPlantsExpandedMorePlants.WorkGiver_GrowerHarvestAquatic",
+			"VanillaPlantsExpandedMorePlants.WorkGiver_GrowerHarvestSandy",
+			"VanillaPlantsExpandedMorePlants.WorkGiver_GrowerHarvestFlowerGarden",
+			"VanillaPlantsExpandedMushrooms.WorkGiver_GrowerHarvestMushroom"
+		];
 
-        public static MethodBase TargetMethod() => AccessTools.Method(AccessTools.TypeByName("VanillaPlantsExpandedFlowers.WorkGiver_GrowerFlowers_Harvest"), "HasJobOnCell");
+		public static bool Prepare() => ModLister.AnyModActiveNoSuffix(["VanillaExpanded.VPEFlowers", "VanillaExpanded.VPlantsEMore", "VanillaExpanded.VPlantsEMushrooms"]);
 
-        private static bool Prefix(Pawn pawn, IntVec3 c)
-        {
-            if (ReGrowthCore_SmartFarming.ModSettings.enabled is false || ReGrowthCore_SmartFarming.ModSettings.allowHarvestOption is false) return true;
-            var map = pawn.Map;
-            var zoneID = map.zoneManager.ZoneAt(c)?.ID ?? -1;
-            if (zoneID == -1) return true;
-            if (ReGrowthCore_SmartFarming.compCache.TryGetValue(map.uniqueID, out var mapComp) && mapComp.growZoneRegistry.TryGetValue(zoneID, out var zoneData))
-            {
-                return zoneData.allowHarvest;
-            }
-            return true;
-        }
-    }
+		public static IEnumerable<MethodBase> TargetMethods() => SmartFarmingUtility.ResolveTargets(HarvestWorkGiverTypes, "HasJobOnCell");
+
+		private static bool Prefix(Pawn pawn, IntVec3 c) => SmartFarmingUtility.HarvestAllowed(pawn, c);
+	}
 }

@@ -59,11 +59,11 @@ namespace ReGrowthCore
 
 				//Petty jobs gizmo
 				yield return zoneData.pettyJobsGizmo;
-				//Allow harvest gizmo
-				if (AllowHarvest.allowHarvestGizmoPatched) yield return zoneData.allowHarvestGizmo;
 
 				//Harvest now gizmo
 				ThingDef crop = (__instance as IPlantToGrowSettable).GetPlantDefToGrow();
+				//Allow harvest gizmo
+				if (AllowHarvest.allowHarvestGizmoPatched && crop?.plant.harvestedThingDef is not null) yield return zoneData.allowHarvestGizmo;
 				if (crop == null) yield break;
 
 				if (HarvestNowGizmo(__instance, map, crop)) yield return zoneData.harvestGizmo;
@@ -80,7 +80,7 @@ namespace ReGrowthCore
 			for (int i = cells.Count; i-- > 0;)
 			{
 				var cell = cells[i];
-				if (thingGrid.ThingAt(cell, ThingCategory.Plant) is Plant plant && plant.def == plantDefToGrow && plant.HarvestableNow)
+				if (thingGrid.ThingAt(cell, ThingCategory.Plant) is Plant plant && (plant.def == plantDefToGrow || VCECompat.IsVariantOf(plant.def, plantDefToGrow)) && plant.HarvestableNow)
 				{
 					return true;
 				}
@@ -166,7 +166,7 @@ namespace ReGrowthCore
 			}
 			yield return priorityGizmo;
 
-			if (Find.Selector.selected.Count > 1)
+			if (Find.Selector.SelectedObjects.OfType<Zone>().Where(z => z is IPlantToGrowSettable).Count(z => z.GetType() == thisZone.GetType() && z.Map == thisZone.Map) > 1)
 			{
 				yield return new Command_Action()
 				{
@@ -472,7 +472,8 @@ namespace ReGrowthCore
 				var totalHungerRate = hungerCache[map.uniqueID].rate;
 
 				StringBuilder builder = new StringBuilder(__result, 10);
-				if (zoneData.averageGrowth < (__instance as IPlantToGrowSettable).GetPlantDefToGrow()?.plant.harvestMinGrowth)
+				var plantDefToGrow = (__instance as IPlantToGrowSettable).GetPlantDefToGrow();
+				if (plantDefToGrow?.plant.harvestedThingDef is not null && zoneData.averageGrowth < plantDefToGrow.plant.harvestMinGrowth)
 				{
 					if (zoneData.minHarvestDay > 0)
 					{
@@ -489,8 +490,10 @@ namespace ReGrowthCore
 					builder.Append(ResourceBank.yield);
 					builder.Append(Math.Round(zoneData.nutritionYield, 2));
 				}
-				if ((__instance as IPlantToGrowSettable).GetPlantDefToGrow()?.plant.harvestedThingDef?.ingestible?.HumanEdible ?? false)
-					builder.Append("SmartFarming.Inspector.DaysWorth".Translate(Math.Round(zoneData.nutritionYield * ReGrowthCore_SmartFarming.ModSettings.processedFoodFactor / totalHungerRate, 2)));
+				if (zoneData.nutritionYieldHumanEdible > 0f)
+				{
+					builder.Append("SmartFarming.Inspector.DaysWorth".Translate(Math.Round(zoneData.nutritionYieldHumanEdible * ReGrowthCore_SmartFarming.ModSettings.processedFoodFactor / totalHungerRate, 2)));
+				}
 
 				return builder.ToString();
 			}
