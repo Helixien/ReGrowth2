@@ -60,32 +60,27 @@ namespace ReGrowthCore
             return match;
         }
 
-        // Vanilla manages only SunShadow. Clear both extra meshes even if the
-        // last rock in this section has been mined.
+        // Vanilla clears and finalizes only its own submesh. Clear our stencil
+        // even if the last rock in this section has been mined.
         public static void Prefix(SectionLayer __instance)
         {
-            FindMesh(__instance, rockShadowStencil)?.Clear(MeshParts.All);
-            FindMesh(__instance, MatBases.SunShadowFade)?.Clear(MeshParts.All);
+            GetStencilMesh(__instance)?.Clear(MeshParts.All);
         }
 
         public static void Postfix(SectionLayer __instance)
         {
-            var stencil = FindMesh(__instance, rockShadowStencil);
-            if (stencil != null && stencil.verts.Count > 0)
-                stencil.FinalizeMesh(MeshParts.Verts | MeshParts.Tris);
-
-            var fade = FindMesh(__instance, MatBases.SunShadowFade);
-            if (fade != null && fade.verts.Count > 0)
-                fade.FinalizeMesh(MeshParts.Verts | MeshParts.Tris | MeshParts.Colors);
+            var mesh = GetStencilMesh(__instance);
+            if (mesh != null && mesh.verts.Count > 0)
+                mesh.FinalizeMesh(MeshParts.Verts | MeshParts.Tris);
         }
 
-        private static LayerSubMesh FindMesh(SectionLayer layer, Material material)
+        private static LayerSubMesh GetStencilMesh(SectionLayer layer)
         {
-            if (material != null)
+            if (rockShadowStencil != null)
             {
                 foreach (var mesh in layer.subMeshes)
                 {
-                    if (mesh.material == material)
+                    if (mesh.material == rockShadowStencil)
                         return mesh;
                 }
             }
@@ -110,14 +105,9 @@ namespace ReGrowthCore
             if (outline == null)
                 return height;
 
-            // A solid interior tile has no exposed sides to fade.
-            byte coveredSides = RockShadowOutline.GetCoveredSides(cell, map, height);
-            if (outline == RockShadowOutline.FullCell && coveredSides == RockShadowOutline.AllSides)
-                return height;
-
             // Let the sun reach exposed terrain through the sprite's cutouts.
             layer.relevantChangeTypes |= MapMeshFlagDefOf.Terrain;
-            if (outline != RockShadowOutline.FullCell && !cell.GetTerrain(map).dontRender)
+            if (!cell.GetTerrain(map).dontRender)
             {
                 rockShadowStencil ??= RockShadowDefOf.RG_RockShadowStencil?.Material;
                 if (rockShadowStencil == null)
@@ -127,9 +117,7 @@ namespace ReGrowthCore
                     Vector2.one, rockShadowStencil, topVerticesAltitudeBias: 0f);
             }
 
-            var fade = MatBases.SunShadowFade;
-            var fadeMesh = fade?.shader?.isSupported == true ? layer.GetSubMesh(fade) : null;
-            outline.Print(layer.GetSubMesh(MatBases.SunShadow), fadeMesh, cell, height, coveredSides);
+            outline.Print(layer.GetSubMesh(MatBases.SunShadow), cell, height);
             return 0f;
         }
     }
