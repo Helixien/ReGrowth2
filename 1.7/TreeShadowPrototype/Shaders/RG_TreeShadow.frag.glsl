@@ -6,13 +6,16 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
 {
     // A material default would override the global color supplied by SkyManager.
     vec4 _RGTreeShadowColor;
+    vec4 _MainTex_ST; // @default = vec4(0.0, 0.0, 1.0, 1.0)
+    float _SwayHead; // Read by the vertex shader. Keep both layouts identical.
 } uMaterial;
 layout(set = 2, binding = 1) uniform sampler2D _MainTex;
 
 void main()
 {
-    // Match CutoutPlant, including the thin edges of leaves and branches.
-    if (texture(_MainTex, vUv).a < 0.35)
+    // Apply the same texture orientation as CutoutPlant before sampling the atlas.
+    vec2 uv = vUv * uMaterial._MainTex_ST.zw + uMaterial._MainTex_ST.xy;
+    if (texture(_MainTex, uv).a < 0.35)
         discard;
     outColor = uMaterial._RGTreeShadowColor;
 }

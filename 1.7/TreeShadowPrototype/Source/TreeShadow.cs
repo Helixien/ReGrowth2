@@ -1,4 +1,5 @@
 using RimWorld;
+using System.Collections.Generic;
 using UnityEngine;
 using Verse;
 
@@ -8,13 +9,20 @@ namespace ReGrowthCore
     {
         // TreeBase uses 0.35 as the cast height before growth scaling.
         private const float DefaultHeight = 0.35f;
+        private static readonly HashSet<Material> windMaterials = new();
 
         public static bool TryPrint(MapDrawLayer layer, Plant plant, Vector3 center, Vector2 size,
-            Material sprite, bool flip, Vector2[] uvs)
+            Material sprite, bool flip)
         {
             var shader = TreeShadowDefOf.RG_TreeShadow?.Shader;
             if (shader?.isSupported != true || sprite.mainTexture is not Texture2D texture
-                || size.x <= 0f || size.y <= 0f || (uvs != null && uvs.Length < 4))
+                || size.x <= 0f || size.y <= 0f)
+                return false;
+
+            // PrintPlane just appended the four corners of the selected tree variant.
+            var plane = layer.GetSubMesh(sprite);
+            int first = plane.verts.Count - 4;
+            if (first < 0 || plane.uvs.Count != plane.verts.Count || plane.colors.Count != plane.verts.Count)
                 return false;
 
             var data = plant.def.graphicData.shadowData;
@@ -26,6 +34,15 @@ namespace ReGrowthCore
             var material = MaterialPool.MatFrom(texture, shader, Color.white);
             if (material == null || material.shader != shader)
                 return false;
+
+            // WindManager updates the shared material once per tick. Copy the
+            // current phase immediately so newly printed trees also match on pause.
+            bool sways = sprite.HasProperty(ShaderPropertyIDs.SwayHead);
+            if (sways && windMaterials.Add(material))
+            {
+                material.SetFloat(ShaderPropertyIDs.SwayHead, sprite.GetFloat(ShaderPropertyIDs.SwayHead));
+                WindManager.Notify_PlantMaterialCreated(material);
+            }
 
             // The game's tree offsets locate the trunk inside the padded sprite.
             // Mirror the horizontal offset along with the actual plant variant.
@@ -41,17 +58,19 @@ namespace ReGrowthCore
             var offset = sprite.mainTextureOffset;
             var tiling = sprite.mainTextureScale;
 
-            // Packed UVs already include flipping. For unpacked sprites use the
-            // same bottom-left, top-left, top-right, bottom-right order as PrintPlane.
             for (int i = 0; i < 4; i++)
             {
-                bool right = i >= 2;
                 bool top = i == 1 || i == 2;
-                var uv = uvs != null ? uvs[i] : new Vector2(right != flip ? 1f : 0f, top ? 1f : 0f);
-                float across = (right ? halfWidth : -halfWidth) - rootX;
+                var vertex = plane.verts[first + i];
+                var uv = plane.uvs[first + i];
+                float across = (i >= 2 ? halfWidth : -halfWidth) - rootX;
                 // Position.y stores signed cast height and UV.z stores distance across the trunk.
                 mesh.verts.Add(new Vector3(center.x + rootX, top ? height : bottom, rootZ));
                 mesh.uvs.Add(new Vector3(offset.x + uv.x * tiling.x, offset.y + uv.y * tiling.y, across));
+
+                // PlantWindSway uses the original sprite position and vertex alpha.
+                float exposure = sways ? plane.colors[first + i].a / 255f : 0f;
+                mesh.uvsChannelTwo.Add(new Vector3(vertex.x, vertex.z, exposure));
             }
 
             mesh.tris.Add(start);
