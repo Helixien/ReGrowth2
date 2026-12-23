@@ -61,14 +61,22 @@ namespace ReGrowthCore
             var offset = sprite.mainTextureOffset;
             var tiling = sprite.mainTextureScale;
 
+            // The mask needs the full printed sprite, including the part below a
+            // calibrated trunk. Plant.Print uses a square quad and equal wind
+            // exposure at both upper corners. Keep the signed span for mirroring.
+            var span = plane.uvs[first + 2] - plane.uvs[first];
+            var spriteInfo = new Vector3(span.x * tiling.x, span.y * tiling.y, size.x);
+            byte topExposure = sways ? plane.colors[first + 2].a : (byte)0;
+
             for (int i = 0; i < 4; i++)
             {
                 bool top = i == 1 || i == 2;
+                bool cropped = !top && boreal.HasValue;
                 var vertex = plane.verts[first + i];
                 var uv = plane.uvs[first + i];
                 float across = vertex.x - rootX;
                 float exposure = sways ? plane.colors[first + i].a / 255f : 0f;
-                if (!top && boreal.HasValue)
+                if (cropped)
                 {
                     // Start the cast at the chosen row. Projecting the lower rows
                     // at negative height would put a tail on the sunlit side.
@@ -83,6 +91,11 @@ namespace ReGrowthCore
                 mesh.verts.Add(new Vector3(rootX, top ? height : bottom, rootZ));
                 mesh.uvs.Add(new Vector3(offset.x + uv.x * tiling.x, offset.y + uv.y * tiling.y, across));
                 mesh.uvsChannelTwo.Add(new Vector3(vertex.x, vertex.z, exposure));
+                // This unlit mesh uses its normal stream for sprite dimensions.
+                // Colour carries the original corner, crop flag and canopy sway.
+                mesh.normals.Add(spriteInfo);
+                mesh.colors.Add(new Color32(i >= 2 ? (byte)255 : (byte)0, top ? (byte)255 : (byte)0,
+                    cropped ? (byte)255 : (byte)0, topExposure));
             }
 
             mesh.tris.Add(start);

@@ -7,6 +7,8 @@
 			<fragmentShaderFileName>RG_BoulderShadow.frag.glsl</fragmentShaderFileName>
 			<useTexture>true</useTexture>
 			<blendMode>MultiplyDestination</blendMode>
+			<!-- Shade already drawn sprites. The fragment shader excludes this boulder. -->
+			<depthTest>false</depthTest>
 			<depthWrite>false</depthWrite>
 			<cullMode>None</cullMode>
 			<!-- Share the sun shadow stencil so overlapping casts darken the ground once. -->

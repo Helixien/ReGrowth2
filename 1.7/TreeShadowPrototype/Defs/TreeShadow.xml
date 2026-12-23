@@ -7,6 +7,8 @@
 			<fragmentShaderFileName>RG_TreeShadow.frag.glsl</fragmentShaderFileName>
 			<useTexture>true</useTexture>
 			<blendMode>MultiplyDestination</blendMode>
+			<!-- Shade already drawn sprites. The fragment shader excludes this tree. -->
+			<depthTest>false</depthTest>
 			<depthWrite>false</depthWrite>
 			<cullMode>None</cullMode>
 			<!-- Use the plant sun shadow stencil so overlapping trees only darken the ground once. -->

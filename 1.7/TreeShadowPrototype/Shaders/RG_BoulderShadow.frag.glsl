@@ -17,6 +17,16 @@ void main()
     vec2 dx = dFdx(vLocal) * vTile.zw;
     vec2 dy = dFdy(vLocal) * vTile.zw;
     vec2 pixel = fwidth(vLocal);
+
+    // At zero projection vLocal is the original, rotated boulder. Reject its
+    // opaque pixels only. Another boulder's cast can still shade this one.
+    if (all(lessThanEqual(abs(vLocal), vec2(0.5))))
+    {
+        vec2 source = vTile.xy + vLocal * vTile.zw;
+        if (textureGrad(_MainTex, source, dx, dy).a >= 0.5)
+            discard;
+    }
+
     vec2 dir = mix(vCast, vec2(0.000001), lessThan(abs(vCast), vec2(0.000001)));
     vec2 a = (vLocal - 0.5) / dir;
     vec2 b = (vLocal + 0.5) / dir;
