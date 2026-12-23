@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>ReGrowthCore</RootNamespace>
     <RimWorldDir Condition="'$(RimWorldDir)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\RimWorld</RimWorldDir>
     <HarmonyDir Condition="'$(HarmonyDir)' == ''">$(RimWorldDir)/../../workshop/content/294100/2009463077/1.7/Assemblies</HarmonyDir>
     <OutputPath>../Assemblies/</OutputPath>
