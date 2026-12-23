@@ -6,14 +6,18 @@ namespace ReGrowthCore
 {
     internal sealed class RockShadowOutline
     {
-        // Two vertices per point must fit in a 16-bit mesh for a 17x17 section.
+        // Each of the two meshes needs two vertices per point in a 16-bit 17x17 section.
         private const int MaxPointsPerCell = 96;
+        // SunShadowFade mixes the current shadow color toward white using red.
+        private const byte TipFade = 204; // 80% white leaves 20% of the original darkness.
         private const float InitialTolerance = 0.8f;
         private const byte North = 1;
         private const byte East = 2;
         private const byte South = 4;
         private const byte West = 8;
+        public const byte AllSides = North | East | South | West;
 
+        public static readonly RockShadowOutline FullCell = new([[new(0, 0), new(0, 1), new(1, 1), new(1, 0)]]);
         private readonly Vector2[][] contours;
 
         private RockShadowOutline(Vector2[][] contours)
@@ -23,8 +27,9 @@ namespace ReGrowthCore
 
         public static RockShadowOutline Trace(bool[] solid, int size)
         {
-            // Keep the cheaper vanilla mesh for full cells and degenerate masks.
-            if (System.Array.IndexOf(solid, false) < 0 || System.Array.IndexOf(solid, true) < 0)
+            if (System.Array.IndexOf(solid, false) < 0)
+                return FullCell;
+            if (System.Array.IndexOf(solid, true) < 0)
                 return null;
 
             // Coarsen detailed outlines before falling back to vanilla.
@@ -148,12 +153,51 @@ namespace ReGrowthCore
                 && TrySimplify(path, split, last, toleranceSquared, points, limit);
         }
 
-        public void Print(LayerSubMesh mesh, IntVec3 cell, float height)
+        public static byte GetCoveredSides(IntVec3 cell, Map map, float height)
         {
-            // SunShadow.vert projects one vertex of each pair along the sun vector.
-            // The zero-alpha vertex stays on the rock outline.
+            bool Covered(IntVec3 offset)
+            {
+                var def = (cell + offset).GetEdificeSafe(map)?.def;
+                return def?.building?.isNaturalRock == true && def.staticSunShadowHeight >= height;
+            }
+
+            byte sides = 0;
+            if (Covered(IntVec3.North)) sides |= North;
+            if (Covered(IntVec3.East)) sides |= East;
+            if (Covered(IntVec3.South)) sides |= South;
+            if (Covered(IntVec3.West)) sides |= West;
+            return sides;
+        }
+
+        private static bool IsCoveredEdge(Vector2 a, Vector2 b, byte sides)
+        {
+            return ((sides & West) != 0 && a.x == 0f && b.x == 0f)
+                || ((sides & East) != 0 && a.x == 1f && b.x == 1f)
+                || ((sides & South) != 0 && a.y == 0f && b.y == 0f)
+                || ((sides & North) != 0 && a.y == 1f && b.y == 1f);
+        }
+
+        public void Print(LayerSubMesh shadow, LayerSubMesh fade, IntVec3 cell, float height, byte coveredSides)
+        {
+            // Both shaders project along the sun vector by vertex alpha. Share the
+            // exact same midpoint so the two strips meet at every sun angle.
+            byte tip = (byte)(255f * Mathf.Clamp01(height));
+            if (fade == null || tip < 2)
+            {
+                PrintStrip(shadow, cell, default, new Color32(0, 0, 0, tip));
+                return;
+            }
+
+            var midpoint = new Color32(0, 0, 0, (byte)((tip + 1) / 2));
+            PrintStrip(shadow, cell, default, midpoint);
+            // The first shadow wins the stencil test. Avoid a lighter tail from
+            // an internal tile edge masking the fade from the exposed rock face.
+            PrintStrip(fade, cell, midpoint, new Color32(TipFade, 0, 0, tip), coveredSides);
+        }
+
+        private void PrintStrip(LayerSubMesh mesh, IntVec3 cell, Color32 near, Color32 far, byte coveredSides = 0)
+        {
             float altitude = AltitudeLayer.Shadows.AltitudeFor();
-            var projectedColor = new Color32(0, 0, 0, (byte)(255f * Mathf.Clamp01(height)));
             foreach (var contour in contours)
             {
                 int start = mesh.verts.Count;
@@ -162,20 +206,24 @@ namespace ReGrowthCore
                     var vertex = new Vector3(cell.x + point.x, altitude, cell.z + point.y);
                     mesh.verts.Add(vertex);
                     mesh.verts.Add(vertex);
-                    mesh.colors.Add(default);
-                    mesh.colors.Add(projectedColor);
+                    mesh.colors.Add(near);
+                    mesh.colors.Add(far);
                 }
 
-                int previous = mesh.verts.Count - 2;
-                for (int next = start; next < mesh.verts.Count; next += 2)
+                for (int i = 0; i < contour.Length; i++)
                 {
+                    int from = i == 0 ? contour.Length - 1 : i - 1;
+                    if (coveredSides != 0 && IsCoveredEdge(contour[from], contour[i], coveredSides))
+                        continue;
+
+                    int previous = start + 2 * from;
+                    int next = start + 2 * i;
                     mesh.tris.Add(next);
                     mesh.tris.Add(previous);
                     mesh.tris.Add(previous + 1);
                     mesh.tris.Add(previous + 1);
                     mesh.tris.Add(next + 1);
                     mesh.tris.Add(next);
-                    previous = next;
                 }
             }
         }
