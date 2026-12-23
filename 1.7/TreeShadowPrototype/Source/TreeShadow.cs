@@ -12,7 +12,7 @@ namespace ReGrowthCore
         private static readonly HashSet<Material> windMaterials = new();
 
         public static bool TryPrint(MapDrawLayer layer, Plant plant, Vector3 center, Vector2 size,
-            Material sprite, bool flip)
+            Material sprite, bool flip, Material source)
         {
             var shader = TreeShadowDefOf.RG_TreeShadow?.Shader;
             if (shader?.isSupported != true || sprite.mainTexture is not Texture2D texture
@@ -44,13 +44,16 @@ namespace ReGrowthCore
                 WindManager.Notify_PlantMaterialCreated(material);
             }
 
-            // The game's tree offsets locate the trunk inside the padded sprite.
-            // Mirror the horizontal offset along with the actual plant variant.
+            // Project around the visible foot of this sprite. The original shadow
+            // offset is only an approximation for textures we cannot read.
             float halfWidth = size.x * 0.5f;
-            float rootX = (data?.offset.x ?? 0f) * scale * (flip ? -1f : 1f);
-            float rootV = data != null && data.offset.z < 0f
+            var anchor = TreeShadowAnchor.Get(source);
+            float rootX = anchor.HasValue ? (anchor.Value.x - 0.5f) * size.x : (data?.offset.x ?? 0f) * scale;
+            float rootV = anchor?.y ?? (data?.offset.z < 0f
                 ? Mathf.Clamp(0.5f + data.offset.z * scale / size.y, 0f, 0.25f)
-                : 0f;
+                : 0f);
+            if (flip)
+                rootX = -rootX;
             float rootZ = center.z + (rootV - 0.5f) * size.y;
             float bottom = -height * rootV / (1f - rootV);
             var mesh = layer.GetSubMesh(material);

@@ -13,10 +13,12 @@ namespace ReGrowthCore
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
         {
             var codes = new List<CodeInstruction>(instructions);
+            var atlas = AccessTools.Method(typeof(Graphic), nameof(Graphic.TryGetTextureAtlasReplacementInfo));
             var plane = AccessTools.Method(typeof(Printer_Plane), nameof(Printer_Plane.PrintPlane));
             var shadow = AccessTools.Method(typeof(Printer_Shadow), nameof(Printer_Shadow.PrintShadow),
                 [typeof(SectionLayer), typeof(Vector3), typeof(Vector3), typeof(Rot4)]);
             var planes = codes.FindAll(code => code.Calls(plane));
+            int atlasIndex = codes.FindIndex(code => code.Calls(atlas));
             int shadowIndex = codes.FindIndex(code => code.Calls(shadow));
 
             // Plant.Print draws the selected plant sprite, then an optional snow
@@ -30,6 +32,7 @@ namespace ReGrowthCore
 
             // Keep the result local to this Plant.Print call, including multi-sprite trees.
             var printed = generator.DeclareLocal(typeof(bool));
+            var source = generator.DeclareLocal(typeof(Material));
             int planeIndex = codes.IndexOf(planes[0]);
             codes[shadowIndex].opcode = OpCodes.Ldloc;
             codes[shadowIndex].operand = printed;
@@ -38,17 +41,35 @@ namespace ReGrowthCore
             codes[planeIndex].opcode = OpCodes.Ldarg_0;
             codes[planeIndex].operand = null;
             codes.Insert(planeIndex + 1, new CodeInstruction(OpCodes.Ldloca, printed));
-            codes.Insert(planeIndex + 2, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintPlant)));
+            codes.Insert(planeIndex + 2, new CodeInstruction(OpCodes.Ldloc, source));
+            codes.Insert(planeIndex + 3, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintPlant)));
+
+            // Hold on to the chosen variant before the game replaces it with a
+            // shared atlas. Only intercept the base sprite, never the snow overlay.
+            if (atlasIndex >= 0 && atlasIndex < planeIndex)
+            {
+                codes[atlasIndex].opcode = OpCodes.Ldloca;
+                codes[atlasIndex].operand = source;
+                codes.Insert(atlasIndex + 1, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(GetAtlasInfo)));
+            }
             return codes;
+        }
+
+        private static bool GetAtlasInfo(Material original, TextureAtlasGroup group, bool flip, bool vertexColors,
+            out Material replacement, out Vector2[] uvs, out Color32 color, out Material source)
+        {
+            source = original;
+            return Graphic.TryGetTextureAtlasReplacementInfo(original, group, flip, vertexColors,
+                out replacement, out uvs, out color);
         }
 
         private static void PrintPlant(MapDrawLayer layer, Vector3 center, Vector2 size, Material material,
             float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed,
-            Plant plant, ref bool printed)
+            Plant plant, ref bool printed, Material source)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
             if (plant.def.plant.IsTree && DebugViewSettings.drawShadows && rotation == 0f)
-                printed |= TreeShadow.TryPrint(layer, plant, center, size, material, flip);
+                printed |= TreeShadow.TryPrint(layer, plant, center, size, material, flip, source);
         }
 
         private static void PrintFallbackShadow(SectionLayer layer, Vector3 center, Vector3 volume, Rot4 rotation, bool printed)
