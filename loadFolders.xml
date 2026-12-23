@@ -32,6 +32,7 @@
 		<li>/</li>
 		<li>1.6</li>
 		<li>1.7</li>
+		<li>1.7/TreeShadowPrototype</li>
 		<li IfModActive="Ludeon.RimWorld.Royalty">1.6/LoadFolders/Royalty</li>
 		<li IfModActive="Ludeon.RimWorld.Ideology">1.6/LoadFolders/Ideology</li>
 		<li IfModActive="Ludeon.RimWorld.Biotech">1.6/LoadFolders/Biotech</li>

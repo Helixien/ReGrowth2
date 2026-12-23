@@ -1,0 +1,60 @@
+using HarmonyLib;
+using RimWorld;
+using System.Collections.Generic;
+using System.Reflection.Emit;
+using UnityEngine;
+using Verse;
+
+namespace ReGrowthCore
+{
+    [HarmonyPatch(typeof(Plant), nameof(Plant.Print))]
+    public static class Plant_Print_Patch
+    {
+        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
+        {
+            var codes = new List<CodeInstruction>(instructions);
+            var plane = AccessTools.Method(typeof(Printer_Plane), nameof(Printer_Plane.PrintPlane));
+            var shadow = AccessTools.Method(typeof(Printer_Shadow), nameof(Printer_Shadow.PrintShadow),
+                [typeof(SectionLayer), typeof(Vector3), typeof(Vector3), typeof(Rot4)]);
+            var planes = codes.FindAll(code => code.Calls(plane));
+            int shadowIndex = codes.FindIndex(code => code.Calls(shadow));
+
+            // Plant.Print draws the selected plant sprite, then an optional snow
+            // overlay. Only the base sprite should cast a shadow.
+            if (planes.Count != 2 || shadowIndex <= codes.IndexOf(planes[1])
+                || shadowIndex != codes.FindLastIndex(code => code.Calls(shadow)))
+            {
+                Log.Warning("[ReGrowth] Could not identify the tree and shadow calls in Plant.Print. Keeping vanilla shadows.");
+                return codes;
+            }
+
+            // Keep the result local to this Plant.Print call, including multi-sprite trees.
+            var printed = generator.DeclareLocal(typeof(bool));
+            int planeIndex = codes.IndexOf(planes[0]);
+            codes[shadowIndex].opcode = OpCodes.Ldloc;
+            codes[shadowIndex].operand = printed;
+            codes.Insert(shadowIndex + 1, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintFallbackShadow)));
+
+            codes[planeIndex].opcode = OpCodes.Ldarg_0;
+            codes[planeIndex].operand = null;
+            codes.Insert(planeIndex + 1, new CodeInstruction(OpCodes.Ldloca, printed));
+            codes.Insert(planeIndex + 2, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintPlant)));
+            return codes;
+        }
+
+        private static void PrintPlant(MapDrawLayer layer, Vector3 center, Vector2 size, Material material,
+            float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed,
+            Plant plant, ref bool printed)
+        {
+            Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
+            if (plant.def.plant.IsTree && DebugViewSettings.drawShadows && rotation == 0f)
+                printed |= TreeShadow.TryPrint(layer, plant, center, size, material, flip, uvs);
+        }
+
+        private static void PrintFallbackShadow(SectionLayer layer, Vector3 center, Vector3 volume, Rot4 rotation, bool printed)
+        {
+            if (!printed)
+                Printer_Shadow.PrintShadow(layer, center, volume, rotation);
+        }
+    }
+}
