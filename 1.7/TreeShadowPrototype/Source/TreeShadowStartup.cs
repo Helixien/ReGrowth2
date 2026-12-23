@@ -1,5 +1,6 @@
 using HarmonyLib;
 using RimWorld;
+using System.Diagnostics;
 using UnityEngine;
 using Verse;
 
@@ -10,7 +11,9 @@ namespace ReGrowthCore
     {
         static TreeShadowStartup()
         {
+            long start = Stopwatch.GetTimestamp();
             new Harmony("ReGrowthCore.TreeShadows").PatchAll(typeof(TreeShadowStartup).Assembly);
+            TreeShadowProfiler.PatchMilliseconds = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
         }
     }
 
@@ -28,7 +31,8 @@ namespace ReGrowthCore
         public static void Postfix()
         {
             // Share the current sky's shadow strength across every tree material.
-            Shader.SetGlobalVector(shadowColor, MatBases.SunShadow.color);
+            if (TreeShadowProfiler.UsePrototype)
+                Shader.SetGlobalVector(shadowColor, MatBases.SunShadow.color);
         }
     }
 }

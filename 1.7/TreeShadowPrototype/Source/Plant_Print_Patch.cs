@@ -1,6 +1,7 @@
 using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Reflection.Emit;
 using UnityEngine;
 using Verse;
@@ -36,7 +37,8 @@ namespace ReGrowthCore
             int planeIndex = codes.IndexOf(planes[0]);
             codes[shadowIndex].opcode = OpCodes.Ldloc;
             codes[shadowIndex].operand = printed;
-            codes.Insert(shadowIndex + 1, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintFallbackShadow)));
+            codes.Insert(shadowIndex + 1, new CodeInstruction(OpCodes.Ldarg_0));
+            codes.Insert(shadowIndex + 2, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintFallbackShadow)));
 
             codes[planeIndex].opcode = OpCodes.Ldarg_0;
             codes[planeIndex].operand = null;
@@ -68,14 +70,28 @@ namespace ReGrowthCore
             Plant plant, ref bool printed, Material source)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (plant.def.plant.IsTree && DebugViewSettings.drawShadows && rotation == 0f)
-                printed |= TreeShadow.TryPrint(layer, plant, size, material, source);
+            if (!TreeShadowProfiler.UsePrototype || !plant.def.plant.IsTree || !DebugViewSettings.drawShadows || rotation != 0f)
+                return;
+
+            var sample = TreeShadowProfiler.Recording;
+            long start = sample == null ? 0 : Stopwatch.GetTimestamp();
+            bool cast = TreeShadow.TryPrint(layer, plant, size, material, source);
+            sample?.RecordShadow(start, cast);
+            printed |= cast;
         }
 
-        private static void PrintFallbackShadow(SectionLayer layer, Vector3 center, Vector3 volume, Rot4 rotation, bool printed)
+        private static void PrintFallbackShadow(SectionLayer layer, Vector3 center, Vector3 volume, Rot4 rotation,
+            bool printed, Plant plant)
         {
-            if (!printed)
-                Printer_Shadow.PrintShadow(layer, center, volume, rotation);
+            if (printed)
+                return;
+
+            var sample = TreeShadowProfiler.Recording;
+            bool measure = sample != null && plant.def.plant.IsTree && DebugViewSettings.drawShadows;
+            long start = measure ? Stopwatch.GetTimestamp() : 0;
+            Printer_Shadow.PrintShadow(layer, center, volume, rotation);
+            if (measure)
+                sample.RecordShadow(start, true);
         }
     }
 }
