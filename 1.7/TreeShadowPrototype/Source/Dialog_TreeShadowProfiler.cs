@@ -12,7 +12,7 @@ namespace ReGrowthCore
         private string notice;
         private bool stopRequested;
 
-        public override Vector2 InitialSize => new(670f, 602f);
+        public override Vector2 InitialSize => new(670f, 642f);
         public override bool IsDebug => true;
 
         internal Dialog_TreeShadowProfiler()
@@ -45,7 +45,7 @@ namespace ReGrowthCore
             catch (Exception ex)
             {
                 StopBenchmark("Comparison failed. See the log for details.");
-                Log.Error("[ReGrowth] Tree shadow comparison failed. " + ex);
+                Log.Error("[ReGrowth] Shadow comparison failed. " + ex);
             }
         }
 
@@ -68,7 +68,7 @@ namespace ReGrowthCore
         {
             float w = rect.width;
             Text.Font = GameFont.Medium;
-            Widgets.Label(new Rect(0, 0, w, 36), "ReGrowth   /   Tree shadow profiler");
+            Widgets.Label(new Rect(0, 0, w, 36), "ReGrowth   /   Tree and boulder shadow profiler");
             Text.Font = GameFont.Small;
 
             if (benchmark != null)
@@ -104,43 +104,48 @@ namespace ReGrowthCore
             if (copy)
             {
                 report = new StringBuilder();
-                report.AppendLine($"ReGrowth tree shadows | {mode} active | Map {map.uniqueID} | {map.Size.x} x {map.Size.z}");
+                report.AppendLine($"ReGrowth tree and boulder shadows | {mode} active | Map {map.uniqueID} | {map.Size.x} x {map.Size.z}");
                 report.AppendLine($"Patch setup {TreeShadowProfiler.PatchMilliseconds:F2} ms");
                 report.AppendLine("Metric\tVanilla\tPrototype\tPrototype minus vanilla");
             }
 
             string warning = null;
             if (results?[1]?.FailedCasts > 0 || loads[1]?.FailedCasts > 0)
-                warning = "Some prototype shadows failed. The totals include fallback work.";
-            else if (results?[1]?.Shadows == 0)
-                warning = "No tree shadows were printed. Try a forested map with shadows enabled.";
+                warning = "Some prototype shadows failed. Check the game log and shadow settings.";
+            else if (results?[1]?.Shadows == 0 && results[1].Boulders == 0)
+                warning = "No shadows were printed. Try a map with trees or ReGrowth boulders.";
             if (warning != null)
                 report?.AppendLine(warning);
             Widgets.Label(new Rect(0, 113, w, 28), warning ?? notice ?? "The comparison pauses the game and holds the camera still.");
             Widgets.DrawHighlight(new Rect(0, 147, w, 27));
             Row(148, "Last comparison", "Vanilla", "Prototype", "Difference");
-            Metric(180, "Frames / second", results, s => 1000 / s.FrameMilliseconds, 1);
-            Metric(205, "Mean frame (ms)", results, s => s.FrameMilliseconds);
-            Metric(230, "95th percentile frame (ms)", results, s => s.SlowFrameMilliseconds);
-            Metric(255, "Things layer rebuild (ms)", results, s => s.BuildMilliseconds);
-            Metric(280, "Tree shadows in rebuild (ms)", results, s => s.ShadowMilliseconds);
-            Metric(305, "Shadow prints per rebuild", results, s => s.Shadows, 0);
+            Metric(177, "Frames / second", results, s => 1000 / s.FrameMilliseconds, 1);
+            Metric(200, "Mean frame (ms)", results, s => s.FrameMilliseconds);
+            Metric(223, "95th percentile frame (ms)", results, s => s.SlowFrameMilliseconds);
+            Metric(246, "Things layer rebuild (ms)", results, s => s.BuildMilliseconds);
+            ShadowMetrics(269, results);
 
-            Widgets.DrawHighlight(new Rect(0, 340, w, 27));
-            Row(341, "Load / " + loadName, "Vanilla", "Prototype", "Difference");
+            Widgets.DrawHighlight(new Rect(0, 367, w, 27));
+            Row(368, "Load / " + loadName, "Vanilla", "Prototype", "Difference");
             report?.AppendLine("Load / " + loadName);
-            Metric(373, "Load through map meshes (s)", loads, s => s.BuildMilliseconds / 1000);
-            Metric(398, "Tree shadows in load (ms)", loads, s => s.ShadowMilliseconds);
-            Metric(423, "Shadow prints in load", loads, s => s.Shadows, 0);
-            Widgets.DrawLineHorizontal(0, 455, w);
-            Widgets.Label(new Rect(0, 465, w, 95),
-                "For load times, switch modes and load the same save once in each mode with Dev Mode on. " +
-                "The difference is prototype minus vanilla. Shadow time is included in each total. " +
-                "Frame times include waiting for the frame cap.");
+            Metric(397, "Load through map meshes (s)", loads, s => s.BuildMilliseconds / 1000);
+            ShadowMetrics(420, loads);
+            Widgets.DrawLineHorizontal(0, 520, w);
+            Widgets.Label(new Rect(0, 530, w, 74),
+                "With Dev Mode on, load the same save in both modes. Differences show prototype minus vanilla. " +
+                "Totals include shadow setup. Frame times include waiting for the frame cap.");
             if (copy)
             {
                 GUIUtility.systemCopyBuffer = report.ToString();
                 notice = "Report copied to clipboard.";
+            }
+
+            void ShadowMetrics(float y, TreeShadowSample[] samples)
+            {
+                Metric(y, "Tree shadows (ms)", samples, s => s.ShadowMilliseconds);
+                Metric(y + 23, "Tree shadow prints", samples, s => s.Shadows, 0);
+                Metric(y + 46, "Boulder shadows (ms)", samples, s => s.BoulderMilliseconds);
+                Metric(y + 69, "Boulder shadow prints", samples, s => s.Boulders, 0);
             }
 
             void Metric(float y, string label, TreeShadowSample[] samples, Func<TreeShadowSample, double> read, int digits = 2)

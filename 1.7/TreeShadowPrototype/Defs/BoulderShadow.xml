@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ShaderDef>
+		<defName>RG_BoulderShadow</defName>
+		<shaderProgram>
+			<vertexShaderFileName>RG_BoulderShadow.vert.glsl</vertexShaderFileName>
+			<fragmentShaderFileName>RG_BoulderShadow.frag.glsl</fragmentShaderFileName>
+			<useTexture>true</useTexture>
+			<blendMode>MultiplyDestination</blendMode>
+			<depthWrite>false</depthWrite>
+			<cullMode>None</cullMode>
+			<!-- Share the sun shadow stencil so overlapping casts darken the ground once. -->
+			<stencilEnabled>true</stencilEnabled>
+			<stencilCompare>Greater</stencilCompare>
+			<stencilPassOp>Replace</stencilPassOp>
+			<stencilRef>4</stencilRef>
+			<stencilReadMask>4</stencilReadMask>
+			<stencilWriteMask>4</stencilWriteMask>
+			<renderQueue>3174</renderQueue>
+		</shaderProgram>
+	</ShaderDef>
+</Defs>

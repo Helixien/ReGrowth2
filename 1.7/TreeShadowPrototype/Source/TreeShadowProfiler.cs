@@ -20,7 +20,7 @@ namespace ReGrowthCore
         internal static TreeShadowSample[] Results;
         internal static int ResultsMap;
 
-        [DebugAction("ReGrowth", "Tree shadow profiler", allowedGameStates = AllowedGameStates.PlayingOnMap)]
+        [DebugAction("ReGrowth", "ReGrowth - Tree shadow profiler + boulders", allowedGameStates = AllowedGameStates.PlayingOnMap)]
         private static void Open()
         {
             Find.WindowStack.Add(new Dialog_TreeShadowProfiler());
@@ -97,14 +97,18 @@ namespace ReGrowthCore
     {
         private long started = Stopwatch.GetTimestamp();
         private long shadowTicks;
+        private long boulderTicks;
         private int builds;
         private int shadows;
+        private int boulders;
         private double buildTotal;
         private readonly List<double> frames = new();
 
         internal double BuildMilliseconds => buildTotal / builds;
         internal double ShadowMilliseconds => shadowTicks * 1000d / Stopwatch.Frequency / builds;
         internal double Shadows => (double)shadows / builds;
+        internal double BoulderMilliseconds => boulderTicks * 1000d / Stopwatch.Frequency / builds;
+        internal double Boulders => (double)boulders / builds;
         internal double FrameMilliseconds { get; private set; }
         internal double SlowFrameMilliseconds { get; private set; }
         internal int FailedCasts { get; private set; }
@@ -114,6 +118,15 @@ namespace ReGrowthCore
             shadowTicks += Stopwatch.GetTimestamp() - start;
             if (cast)
                 shadows++;
+            else
+                FailedCasts++;
+        }
+
+        internal void RecordBoulder(long start, bool cast)
+        {
+            boulderTicks += Stopwatch.GetTimestamp() - start;
+            if (cast)
+                boulders++;
             else
                 FailedCasts++;
         }
