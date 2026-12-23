@@ -56,7 +56,8 @@ namespace ReGrowthCore
                 // GetPixels returns rows starting at the bottom of the source sprite.
                 pixels = texture.GetPixels(x, y, width, height / 2, mip);
             }
-            catch (InvalidOperationException)
+            // A released CPU mip can leave an empty level array in the 1.7 texture reader.
+            catch (Exception ex) when (ex is InvalidOperationException or IndexOutOfRangeException)
             {
                 return null;
             }

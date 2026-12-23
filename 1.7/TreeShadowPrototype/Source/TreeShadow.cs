@@ -11,8 +11,7 @@ namespace ReGrowthCore
         private const float DefaultHeight = 0.35f;
         private static readonly HashSet<Material> windMaterials = new();
 
-        public static bool TryPrint(MapDrawLayer layer, Plant plant, Vector3 center, Vector2 size,
-            Material sprite, bool flip, Material source)
+        public static bool TryPrint(MapDrawLayer layer, Plant plant, Vector2 size, Material sprite, Material source)
         {
             var shader = TreeShadowDefOf.RG_TreeShadow?.Shader;
             if (shader?.isSupported != true || sprite.mainTexture is not Texture2D texture
@@ -44,18 +43,19 @@ namespace ReGrowthCore
                 WindManager.Notify_PlantMaterialCreated(material);
             }
 
-            // Project around the visible foot of this sprite. The original shadow
-            // offset is only an approximation for textures we cannot read.
-            float halfWidth = size.x * 0.5f;
-            var anchor = TreeShadowAnchor.Get(source);
-            float rootX = anchor.HasValue ? (anchor.Value.x - 0.5f) * size.x : (data?.offset.x ?? 0f) * scale;
+            // Use the actual printed corners and UV order, including mirrored atlas tiles.
+            var boreal = BorealTreeShadowAnchor.Get(plant.def, source);
+            var anchor = boreal ?? TreeShadowAnchor.Get(source);
+            float rootU = anchor?.x ?? (0.5f + (data?.offset.x ?? 0f) * scale / size.x);
             float rootV = anchor?.y ?? (data?.offset.z < 0f
                 ? Mathf.Clamp(0.5f + data.offset.z * scale / size.y, 0f, 0.25f)
                 : 0f);
-            if (flip)
-                rootX = -rootX;
-            float rootZ = center.z + (rootV - 0.5f) * size.y;
-            float bottom = -height * rootV / (1f - rootV);
+            if (plane.uvs[first].x > plane.uvs[first + 3].x)
+                rootU = 1f - rootU;
+            var origin = plane.verts[first];
+            float rootX = origin.x + rootU * (plane.verts[first + 3].x - origin.x);
+            float rootZ = origin.z + rootV * (plane.verts[first + 1].z - origin.z);
+            float bottom = boreal.HasValue ? 0f : -height * rootV / (1f - rootV);
             var mesh = layer.GetSubMesh(material);
             int start = mesh.verts.Count;
             var offset = sprite.mainTextureOffset;
@@ -66,13 +66,22 @@ namespace ReGrowthCore
                 bool top = i == 1 || i == 2;
                 var vertex = plane.verts[first + i];
                 var uv = plane.uvs[first + i];
-                float across = (i >= 2 ? halfWidth : -halfWidth) - rootX;
-                // Position.y stores signed cast height and UV.z stores distance across the trunk.
-                mesh.verts.Add(new Vector3(center.x + rootX, top ? height : bottom, rootZ));
-                mesh.uvs.Add(new Vector3(offset.x + uv.x * tiling.x, offset.y + uv.y * tiling.y, across));
-
-                // PlantWindSway uses the original sprite position and vertex alpha.
+                float across = vertex.x - rootX;
                 float exposure = sways ? plane.colors[first + i].a / 255f : 0f;
+                if (!top && boreal.HasValue)
+                {
+                    // Start the cast at the chosen row. Projecting the lower rows
+                    // at negative height would put a tail on the sunlit side.
+                    uv = Vector3.Lerp(uv, plane.uvs[first + (i == 0 ? 1 : 2)], rootV);
+
+                    // At the foot, the sprite's 0-2-3 triangle gets all its wind
+                    // from corner 2, weighted by the height of the chosen row.
+                    vertex = plane.verts[first + 2];
+                    exposure = sways ? rootV * plane.colors[first + 2].a / 255f : 0f;
+                }
+
+                mesh.verts.Add(new Vector3(rootX, top ? height : bottom, rootZ));
+                mesh.uvs.Add(new Vector3(offset.x + uv.x * tiling.x, offset.y + uv.y * tiling.y, across));
                 mesh.uvsChannelTwo.Add(new Vector3(vertex.x, vertex.z, exposure));
             }
 

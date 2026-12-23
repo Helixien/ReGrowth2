@@ -31,8 +31,8 @@ void main()
     vec2 across = vec2(-castDir.y, castDir.x) / max(length(castDir), 0.00001);
     vec2 ground = inPosition.xz + inPosition.y * castDir + inUv0.z * across;
 
-    // Match PlantWindSway.vert.glsl in world space. The tree's bottom corners
-    // have zero wind exposure, so the trunk stays attached to the ground.
+    // Match PlantWindSway.vert.glsl in world space, including the small
+    // displacement at a trunk contact point above the bottom of the sprite.
     vec2 wind = sin(uMaterial._SwayHead * 0.15 + inUv1.xy * 4.0) * 0.1;
     ground += wind * inUv1.z;
     gl_Position = uVertex.ViewProj * push.modelMatrix * vec4(ground.x, 0.0, ground.y, 1.0);

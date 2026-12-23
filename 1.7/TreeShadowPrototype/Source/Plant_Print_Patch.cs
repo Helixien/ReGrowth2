@@ -69,7 +69,7 @@ namespace ReGrowthCore
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
             if (plant.def.plant.IsTree && DebugViewSettings.drawShadows && rotation == 0f)
-                printed |= TreeShadow.TryPrint(layer, plant, center, size, material, flip, source);
+                printed |= TreeShadow.TryPrint(layer, plant, size, material, source);
         }
 
         private static void PrintFallbackShadow(SectionLayer layer, Vector3 center, Vector3 volume, Rot4 rotation, bool printed)
