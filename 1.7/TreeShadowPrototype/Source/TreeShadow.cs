@@ -11,11 +11,10 @@ namespace ReGrowthCore
         private const float DefaultHeight = 0.35f;
         private static readonly HashSet<Material> windMaterials = new();
 
-        public static bool TryPrint(MapDrawLayer layer, Plant plant, Vector2 size, Material sprite, Material source)
+        public static bool TryPrint(MapDrawLayer layer, Plant plant, Vector2 size, Material sprite, Material source,
+            bool maskOnly)
         {
-            var shader = TreeShadowDefOf.RG_TreeShadow?.Shader;
-            if (shader?.isSupported != true || sprite.mainTexture is not Texture2D texture
-                || size.x <= 0f || size.y <= 0f)
+            if (sprite.mainTexture is not Texture2D texture || size.x <= 0f || size.y <= 0f)
                 return false;
 
             // PrintPlane just appended the four corners of the selected tree variant.
@@ -24,24 +23,35 @@ namespace ReGrowthCore
             if (first < 0 || plane.uvs.Count != plane.verts.Count || plane.colors.Count != plane.verts.Count)
                 return false;
 
+            // Protect the full sprite, even for snow overlays and trees with no cast height.
+            // Depth testing keeps foreground objects eligible to receive shadows.
+            bool sways = sprite.HasProperty(ShaderPropertyIDs.SwayHead);
+            var mask = GetMaterial(TreeShadowDefOf.RG_TreeShadowMask, texture, sprite, sways);
+            if (mask == null)
+                return false;
+            var offset = sprite.mainTextureOffset;
+            var tiling = sprite.mainTextureScale;
+            var silhouette = layer.GetSubMesh(mask);
+            for (int i = first; i < first + 4; i++)
+            {
+                var uv = plane.uvs[i];
+                silhouette.verts.Add(plane.verts[i]);
+                silhouette.uvs.Add(new Vector3(offset.x + uv.x * tiling.x, offset.y + uv.y * tiling.y, uv.z));
+                silhouette.colors.Add(sways ? plane.colors[i] : default);
+            }
+            AddQuad(silhouette);
+            if (maskOnly)
+                return false;
+
             var data = plant.def.graphicData.shadowData;
             float scale = plant.def.plant.visualSizeRange.LerpThroughRange(plant.Growth);
             float height = Mathf.Clamp01((data?.volume.y ?? DefaultHeight) * scale);
             if (height <= 0f)
                 return false;
 
-            var material = MaterialPool.MatFrom(texture, shader, Color.white);
-            if (material == null || material.shader != shader)
+            var material = GetMaterial(TreeShadowDefOf.RG_TreeShadow, texture, sprite, sways);
+            if (material == null)
                 return false;
-
-            // WindManager updates the shared material once per tick. Copy the
-            // current phase immediately so newly printed trees also match on pause.
-            bool sways = sprite.HasProperty(ShaderPropertyIDs.SwayHead);
-            if (sways && windMaterials.Add(material))
-            {
-                material.SetFloat(ShaderPropertyIDs.SwayHead, sprite.GetFloat(ShaderPropertyIDs.SwayHead));
-                WindManager.Notify_PlantMaterialCreated(material);
-            }
 
             // Use the actual printed corners and UV order, including mirrored atlas tiles.
             var boreal = BorealTreeShadowAnchor.Get(plant.def, source);
@@ -57,16 +67,6 @@ namespace ReGrowthCore
             float rootZ = origin.z + rootV * (plane.verts[first + 1].z - origin.z);
             float bottom = boreal.HasValue ? 0f : -height * rootV / (1f - rootV);
             var mesh = layer.GetSubMesh(material);
-            int start = mesh.verts.Count;
-            var offset = sprite.mainTextureOffset;
-            var tiling = sprite.mainTextureScale;
-
-            // The mask needs the full printed sprite, including the part below a
-            // calibrated trunk. Plant.Print uses a square quad and equal wind
-            // exposure at both upper corners. Keep the signed span for mirroring.
-            var span = plane.uvs[first + 2] - plane.uvs[first];
-            var spriteInfo = new Vector3(span.x * tiling.x, span.y * tiling.y, size.x);
-            byte topExposure = sways ? plane.colors[first + 2].a : (byte)0;
 
             for (int i = 0; i < 4; i++)
             {
@@ -91,20 +91,39 @@ namespace ReGrowthCore
                 mesh.verts.Add(new Vector3(rootX, top ? height : bottom, rootZ));
                 mesh.uvs.Add(new Vector3(offset.x + uv.x * tiling.x, offset.y + uv.y * tiling.y, across));
                 mesh.uvsChannelTwo.Add(new Vector3(vertex.x, vertex.z, exposure));
-                // This unlit mesh uses its normal stream for sprite dimensions.
-                // Colour carries the original corner, crop flag and canopy sway.
-                mesh.normals.Add(spriteInfo);
-                mesh.colors.Add(new Color32(i >= 2 ? (byte)255 : (byte)0, top ? (byte)255 : (byte)0,
-                    cropped ? (byte)255 : (byte)0, topExposure));
             }
+            AddQuad(mesh);
+            return true;
+        }
 
+        private static Material GetMaterial(ShaderDef def, Texture2D texture, Material sprite, bool sways)
+        {
+            var shader = def?.Shader;
+            if (shader?.isSupported != true)
+                return null;
+            var material = MaterialPool.MatFrom(texture, shader, Color.white);
+            if (material == null || material.shader != shader)
+                return null;
+
+            // Copy the current phase even on pause, then let WindManager update
+            // each shared atlas material once per tick.
+            if (sways && windMaterials.Add(material))
+            {
+                material.SetFloat(ShaderPropertyIDs.SwayHead, sprite.GetFloat(ShaderPropertyIDs.SwayHead));
+                WindManager.Notify_PlantMaterialCreated(material);
+            }
+            return material;
+        }
+
+        private static void AddQuad(LayerSubMesh mesh)
+        {
+            int start = mesh.verts.Count - 4;
             mesh.tris.Add(start);
             mesh.tris.Add(start + 1);
             mesh.tris.Add(start + 2);
             mesh.tris.Add(start);
             mesh.tris.Add(start + 2);
             mesh.tris.Add(start + 3);
-            return true;
         }
     }
 }

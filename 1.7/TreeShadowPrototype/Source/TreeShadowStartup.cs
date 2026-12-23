@@ -21,6 +21,7 @@ namespace ReGrowthCore
     public static class TreeShadowDefOf
     {
         public static ShaderDef RG_TreeShadow;
+        public static ShaderDef RG_TreeShadowMask;
         public static ShaderDef RG_BoulderShadow;
     }
 

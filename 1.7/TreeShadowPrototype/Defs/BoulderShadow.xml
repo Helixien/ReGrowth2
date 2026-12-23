@@ -11,12 +11,12 @@
 			<depthTest>false</depthTest>
 			<depthWrite>false</depthWrite>
 			<cullMode>None</cullMode>
-			<!-- Share the sun shadow stencil so overlapping casts darken the ground once. -->
+			<!-- Skip tree pixels (32) and existing sun shadows (4). Only write the shadow bit. -->
 			<stencilEnabled>true</stencilEnabled>
 			<stencilCompare>Greater</stencilCompare>
 			<stencilPassOp>Replace</stencilPassOp>
 			<stencilRef>4</stencilRef>
-			<stencilReadMask>4</stencilReadMask>
+			<stencilReadMask>36</stencilReadMask>
 			<stencilWriteMask>4</stencilWriteMask>
 			<renderQueue>3174</renderQueue>
 		</shaderProgram>

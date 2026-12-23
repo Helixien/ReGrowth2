@@ -40,14 +40,20 @@ namespace ReGrowthCore
             codes.Insert(shadowIndex + 1, new CodeInstruction(OpCodes.Ldarg_0));
             codes.Insert(shadowIndex + 2, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintFallbackShadow)));
 
-            codes[planeIndex].opcode = OpCodes.Ldarg_0;
-            codes[planeIndex].operand = null;
-            codes.Insert(planeIndex + 1, new CodeInstruction(OpCodes.Ldloca, printed));
-            codes.Insert(planeIndex + 2, new CodeInstruction(OpCodes.Ldloc, source));
-            codes.Insert(planeIndex + 3, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintPlant)));
+            // Both layers protect the tree at their own depth. Only the base casts.
+            for (int i = planes.Count - 1; i >= 0; i--)
+            {
+                int index = codes.IndexOf(planes[i]);
+                codes[index].opcode = OpCodes.Ldarg_0;
+                codes[index].operand = null;
+                codes.Insert(index + 1, new CodeInstruction(OpCodes.Ldloca, printed));
+                codes.Insert(index + 2, new CodeInstruction(OpCodes.Ldloc, source));
+                codes.Insert(index + 3, new CodeInstruction(i == 0 ? OpCodes.Ldc_I4_1 : OpCodes.Ldc_I4_0));
+                codes.Insert(index + 4, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintPlant)));
+            }
 
             // Hold on to the chosen variant before the game replaces it with a
-            // shared atlas. Only intercept the base sprite, never the snow overlay.
+            // shared atlas. Only the base sprite determines the trunk position.
             if (atlasIndex >= 0 && atlasIndex < planeIndex)
             {
                 codes[atlasIndex].opcode = OpCodes.Ldloca;
@@ -67,16 +73,17 @@ namespace ReGrowthCore
 
         private static void PrintPlant(MapDrawLayer layer, Vector3 center, Vector2 size, Material material,
             float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed,
-            Plant plant, ref bool printed, Material source)
+            Plant plant, ref bool printed, Material source, bool baseSprite)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (!TreeShadowProfiler.UsePrototype || !plant.def.plant.IsTree || !DebugViewSettings.drawShadows || rotation != 0f)
+            if (!TreeShadowProfiler.UsePrototype || !plant.def.plant.IsTree || !DebugViewSettings.drawShadows)
                 return;
 
+            bool maskOnly = !baseSprite || rotation != 0f;
             var sample = TreeShadowProfiler.Recording;
             long start = sample == null ? 0 : Stopwatch.GetTimestamp();
-            bool cast = TreeShadow.TryPrint(layer, plant, size, material, source);
-            sample?.RecordShadow(start, cast);
+            bool cast = TreeShadow.TryPrint(layer, plant, size, material, source, maskOnly);
+            sample?.RecordShadow(start, cast, maskOnly);
             printed |= cast;
         }
 

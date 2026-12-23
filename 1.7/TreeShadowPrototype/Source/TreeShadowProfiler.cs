@@ -113,9 +113,11 @@ namespace ReGrowthCore
         internal double SlowFrameMilliseconds { get; private set; }
         internal int FailedCasts { get; private set; }
 
-        internal void RecordShadow(long start, bool cast)
+        internal void RecordShadow(long start, bool cast, bool maskOnly = false)
         {
             shadowTicks += Stopwatch.GetTimestamp() - start;
+            if (maskOnly)
+                return;
             if (cast)
                 shadows++;
             else

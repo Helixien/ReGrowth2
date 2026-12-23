@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ShaderDef>
+		<defName>RG_TreeShadowMask</defName>
+		<shaderProgram>
+			<!-- Use the game's plant sway and alpha cutout at the original sprite depth. -->
+			<vertexShaderFileName>PlantWindSway.vert.glsl</vertexShaderFileName>
+			<fragmentShaderFileName>CutoutPlant.frag.glsl</fragmentShaderFileName>
+			<useTexture>true</useTexture>
+			<depthTest>true</depthTest>
+			<depthWrite>false</depthWrite>
+			<colorWrite>false</colorWrite>
+			<cullMode>None</cullMode>
+			<!-- Mark visible tree pixels just before the two prototype shadow passes.
+			     Bit 32 is separate from the game's sun shadow bit (4). -->
+			<stencilEnabled>true</stencilEnabled>
+			<stencilCompare>Always</stencilCompare>
+			<stencilPassOp>Replace</stencilPassOp>
+			<stencilRef>32</stencilRef>
+			<stencilWriteMask>32</stencilWriteMask>
+			<renderQueue>3173</renderQueue>
+		</shaderProgram>
+	</ShaderDef>
+</Defs>
