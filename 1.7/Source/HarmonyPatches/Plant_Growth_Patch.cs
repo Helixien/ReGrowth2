@@ -21,12 +21,13 @@ namespace ReGrowthCore
 
         private static void Postfix(Plant __instance, float __state)
         {
-            if (!ShadowRenderer.Enabled(ShadowSystem.Trees) || __state == __instance.Growth || !__instance.Spawned)
+            if (!ShadowRenderer.Enabled(ShadowSystem.Trees) || __state == __instance.Growth || !__instance.Spawned
+                || __instance.def.drawerType == DrawerType.RealtimeOnly)
                 return;
 
             var settings = __instance.def.GetModExtension<ShadowExtensionPlants>();
             if (settings?.minimumGrowth is not { } threshold || (__state < threshold) == (__instance.Growth < threshold)
-                || !ShadowEligibility.Casts(__instance.def.plant.IsTree, settings))
+                || !ShadowEligibility.Casts(__instance.def, settings, out _))
                 return;
 
             __instance.Map.mapDrawer?.MapMeshDirty(__instance.Position, MapMeshFlagDefOf.Things);

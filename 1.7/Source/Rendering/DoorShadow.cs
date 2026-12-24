@@ -13,6 +13,12 @@ namespace ReGrowthCore
         internal static bool MoversPatched;
         internal static bool StaticShadowsPatched;
 
+        // VGE draws its translucent field separately from the solid supports.
+        // Some field textures contain bright flecks above the cutout threshold.
+        internal static bool IsBarrierField(Building_Door door, Graphic part) =>
+            door is Building_VacBarrier && part == door.Graphic
+            && door.GetType().FullName == "VanillaGravshipExpanded.Building_VacBarrier_Recolorable";
+
         public static bool CanDraw(Building_Door door)
         {
             if (!MoversPatched || !StaticShadowsPatched)
@@ -26,7 +32,9 @@ namespace ReGrowthCore
                 var renderer = AccessTools.Method(type, "DrawAt", [typeof(Vector3), typeof(bool)])?.DeclaringType;
                 known = renderer == typeof(Building_Door) || renderer == typeof(Building_SupportedDoor)
                     || renderer == typeof(Building_MultiTileDoor) || renderer == typeof(Building_JammedDoor)
-                    || renderer == typeof(Building_VacBarrier);
+                    || renderer == typeof(Building_VacBarrier)
+                    // This override still calls DrawMovers for each panel and the base renderer for the frame.
+                    || renderer?.FullName == "VanillaGravshipExpanded2.Building_MultiTileAirlock";
                 knownRenderers.Add(type, known);
             }
             // The vacuum barrier has an invisible field in some orientations.

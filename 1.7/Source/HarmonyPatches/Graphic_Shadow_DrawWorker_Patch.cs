@@ -9,8 +9,11 @@ namespace ReGrowthCore
     [HarmonyPatch(typeof(Graphic_Shadow), nameof(Graphic_Shadow.DrawWorker))]
     internal static class Graphic_Shadow_DrawWorker_Patch
     {
+        internal static bool Installed { get; private set; }
+
         private static List<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
+            Installed = false;
             // Replace only the draw call after the game's roof, biome and visibility checks.
             var codes = new List<CodeInstruction>(instructions);
             var draw = AccessTools.Method(typeof(Graphics), nameof(Graphics.DrawMesh),
@@ -35,12 +38,16 @@ namespace ReGrowthCore
                 new CodeInstruction(OpCodes.Ldarg_S, (byte)5),
                 CodeInstruction.Call(typeof(Graphic_Shadow_DrawWorker_Patch), nameof(DrawShadow))
             ]);
+            Installed = true;
             return codes;
         }
 
         private static void DrawShadow(Mesh mesh, Vector3 position, Quaternion rotation, Material material,
             int layer, Thing thing, Graphic_Shadow current, ShadowData data, Vector3 origin, Rot4 facing, float angle)
         {
+            if (thing is RimWorld.Plant && thing == Thing_DrawAt_Patch.ReplacedPlant)
+                return;
+
             if (thing is Building && ShadowRenderer.TryReplaceStructure(thing, current, data, facing, angle, null, origin))
                 return;
 

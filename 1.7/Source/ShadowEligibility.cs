@@ -40,8 +40,14 @@ namespace ReGrowthCore
                 ? Extension?.contactShadowScale ?? 1f : 0f;
         }
 
-        internal static bool Casts(bool tree, ShadowExtensionPlants extension) =>
-            extension?.castRealisticShadow ?? tree;
+        internal static bool IsShadowTree(ThingDef def, ShadowExtensionPlants extension) =>
+            def.plant.IsTree || extension?.treatAsTree == true;
+
+        internal static bool Casts(ThingDef def, ShadowExtensionPlants extension, out bool tree)
+        {
+            tree = IsShadowTree(def, extension);
+            return extension?.castRealisticShadow ?? tree;
+        }
 
         // Decide once for all quads of a plant, including its snow overlay.
         internal static PlantSelection ForPlant(Plant plant)
@@ -50,16 +56,23 @@ namespace ReGrowthCore
             if (enabled == ShadowSystem.None || !DebugViewSettings.drawShadows)
                 return default;
 
-            bool tree = plant.def.plant.IsTree;
             var extension = plant.def.GetModExtension<ShadowExtensionPlants>();
+            if (plant.def.drawerType == DrawerType.RealtimeOnly && extension == null)
+                return default;
+            bool cast = Casts(plant.def, extension, out bool tree) && (enabled & ShadowSystem.Trees) != 0;
             bool low = extension?.isLowPlant ?? !tree;
             var system = low ? ShadowSystem.None : enabled & ShadowSystem.TreeMask;
-            bool cast = (enabled & ShadowSystem.Trees) != 0 && Casts(tree, extension);
             bool immature = cast && extension?.minimumGrowth is float minimum && plant.Growth < minimum;
             if (cast && !immature)
                 system |= ShadowSystem.Trees;
             return new PlantSelection(system, extension, immature, tree);
         }
+
+        internal static bool RealtimePlantVisible(Plant plant) =>
+            plant.def.drawerType == DrawerType.RealtimeOnly && ShadowRenderer.Enabled(ShadowSystem.TreePair)
+            && DebugViewSettings.drawShadows && plant.Spawned && plant.Map == Find.CurrentMap
+            && plant.Map.Biome?.disableShadows != true && !plant.Position.Fogged(plant.Map)
+            && !plant.Position.Roofed(plant.Map);
 
         // Extra casts are only needed when the definition has no shadow of its own.
         private static bool NeedsShadow(ThingDef def) =>
@@ -73,6 +86,17 @@ namespace ReGrowthCore
             thing is Building && thing.def.defName == "AncientRazorWire" && DebugViewSettings.drawShadows
             && ForBuilding(thing, ShadowSystem.Ancients) != ShadowSystem.None && NeedsShadow(thing.def)
             && graphic.ShadowGraphic == null && thing.Graphic == graphic;
+
+        internal static float AncientShadowHeight(Thing thing)
+        {
+            if (thing is not Building || !ShadowRenderer.Enabled(ShadowSystem.Ancients)
+                || !DebugViewSettings.drawShadows || thing.def.dontPrint || !NeedsShadow(thing.def))
+                return 0f;
+
+            var extension = thing.def.GetModExtension<ShadowExtensionAncients>();
+            return extension is { shadowHeight: > 0f and <= 1f } && thing.Graphic?.ShadowGraphic == null
+                ? extension.shadowHeight : 0f;
+        }
 
         internal static bool DoorVisible(Building_Door door) =>
             ShadowRenderer.Enabled(ShadowSystem.Doors) && DebugViewSettings.drawShadows
@@ -115,7 +139,8 @@ namespace ReGrowthCore
 
             if (Contains(def.defName, "Exostrider"))
                 return enabled & ShadowSystem.Exostriders;
-            return Contains(def.defName, "Ancient")
+            return (ShadowExtensionAncients.HasHeights && def.GetModExtension<ShadowExtensionAncients>() != null)
+                || Contains(def.defName, "Ancient")
                 || Contains(def.defName, "Wreck") || Contains(data?.texPath, "/Ruins/")
                 || Contains(data?.texPath, "/Ancient/") ? enabled & ShadowSystem.Ancients : ShadowSystem.None;
         }

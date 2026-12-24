@@ -614,6 +614,21 @@
 							<TreeGauranlenmmature>(63.5, 5.5)</TreeGauranlenmmature>
 						</positions>
 					</li>
+					<li MayRequire="VanillaExpanded.VIEAT">
+						<texPath>Things/Plant/GauranlenTree</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<GauranlenTreeA>(135.5, 9.5)</GauranlenTreeA>
+							<GauranlenTreeB>(139, 9.5)</GauranlenTreeB>
+						</positions>
+					</li>
+					<li MayRequire="VanillaExpanded.VIEAT">
+						<texPath>Things/Plant/GauranlenTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeGauranlenmmature>(63.5, 5.5)</TreeGauranlenmmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>

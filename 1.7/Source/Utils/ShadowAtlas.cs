@@ -70,6 +70,14 @@ namespace ReGrowthCore
             if (!ShadowPixels.ValidRegion(uv))
                 return null;
 
+            return ForRegion(texture, uv, thing, graphic);
+        }
+
+        public static ShadowOutline ForTexture(Texture2D texture) =>
+            ForRegion(texture, new Rect(0f, 0f, 1f, 1f), null, null);
+
+        private static ShadowOutline ForRegion(Texture2D texture, Rect uv, Thing thing, Graphic_Linked graphic)
+        {
             var atlas = atlasCache.GetValue(texture, static key => new ShadowAtlas(key));
             if (atlas.opaquePixels == null)
                 return null;

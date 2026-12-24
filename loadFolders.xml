@@ -41,7 +41,11 @@
 		<li IfModActive="OskarPotocki.VanillaFactionsExpanded.Core">1.6/LoadFolders/Vanilla Expanded Framework</li>
 		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/Vanilla Landmarks Expanded</li>
 		<li IfModActive="VanillaExpanded.VPlantsE">1.6/LoadFolders/Vanilla Plants Expanded</li>
+		<li IfModActive="VanillaExpanded.VPlantsE">1.7/LoadFolders/Vanilla Plants Expanded</li>
+		<li IfModActive="vanillaexpanded.gravship">1.7/LoadFolders/Vanilla Gravship Expanded</li>
+		<li IfModActive="vanillaexpanded.gravship2">1.7/LoadFolders/Vanilla Gravship Expanded 2</li>
 		<li IfModActive="DankPyon.Medieval.Overhaul">1.6/LoadFolders/Medieval Overhaul</li>
+		<li IfModActive="DankPyon.Medieval.Overhaul">1.7/LoadFolders/Medieval Overhaul</li>
 		<li IfModActive="zal.berryexpanded">1.6/LoadFolders/Berry Expanded</li>
 		<li IfModActive="Van.Beasts">1.6/LoadFolders/Dark Ages - Beasts and Monsters</li>
 		<li IfModActive="VanillaExpanded.VanillaAnimalsExpanded" IfModNotActive="Ludeon.RimWorld.Odyssey">1.6/LoadFolders/Vanilla Animals Expanded - No Odyssey</li>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="DankPyon_GreatOak" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<castRealisticShadow>true</castRealisticShadow>
+				<useFirstGraphicForShadow>true</useFirstGraphicForShadow>
+				<shadowHeight>0.33</shadowHeight>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plants/FullGrown/GreatOak</texPath>
+						<size>(1024, 1024)</size>
+						<positions>
+							<GreatOak_a>(538, 41.5)</GreatOak_a>
+							<GreatOak__LeaflessA>(538, 41.5)</GreatOak__LeaflessA>
+							<GreatOak__LeaflessA_b>(538, 41.5)</GreatOak__LeaflessA_b>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plants/FullGrown/GreatOak</texPath>
+						<size>(512, 512)</size>
+						<positions>
+							<GreatOak_b>(269, 20.75)</GreatOak_b>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="DankPyon_GreatIter" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<castRealisticShadow>true</castRealisticShadow>
+				<useFirstGraphicForShadow>true</useFirstGraphicForShadow>
+				<shadowHeight>0.31</shadowHeight>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plants/FullGrown/GreatIter</texPath>
+						<size>(1024, 1024)</size>
+						<positions>
+							<GreatIter_a>(526, 43.5)</GreatIter_a>
+							<GreatIter_Leafless>(526, 43.5)</GreatIter_Leafless>
+							<GreatIter_Leafless_b>(526, 43.5)</GreatIter_Leafless_b>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plants/FullGrown/GreatIter</texPath>
+						<size>(512, 512)</size>
+						<positions>
+							<GreatIter_b>(263, 21.75)</GreatIter_b>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="DankPyon_GreatFir" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<castRealisticShadow>true</castRealisticShadow>
+				<useFirstGraphicForShadow>true</useFirstGraphicForShadow>
+				<shadowHeight>0.31</shadowHeight>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plants/FullGrown/GreatFir</texPath>
+						<size>(1024, 1024)</size>
+						<positions>
+							<GreatFir_a>(528.5, 43.5)</GreatFir_a>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plants/FullGrown/GreatFir</texPath>
+						<size>(512, 512)</size>
+						<positions>
+							<GreatFir_b>(264.25, 21.75)</GreatFir_b>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="DankPyon_GreatWillow" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<castRealisticShadow>true</castRealisticShadow>
+				<useFirstGraphicForShadow>true</useFirstGraphicForShadow>
+				<shadowHeight>0.33</shadowHeight>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plants/FullGrown/GreatWillow</texPath>
+						<size>(512, 512)</size>
+						<positions>
+							<GreatWillow>(251, 27.5)</GreatWillow>
+							<GreatWillow_b>(251, 27.5)</GreatWillow_b>
+							<GreatWillow_Leafless>(251, 27.5)</GreatWillow_Leafless>
+							<GreatWillow_Leafless_b>(251, 27.5)</GreatWillow_Leafless_b>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="DankPyon_Tree_Apple" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plants/FullGrown/TreeApple</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeApple_Immature>(64.5, 0.5)</TreeApple_Immature>
+							<TreeApple_Mature>(61.5, 0.5)</TreeApple_Mature>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="DankPyon_Tree_Lemon" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plants/FullGrown/TreeLemon</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeLemon_Immature>(65, 3.5)</TreeLemon_Immature>
+							<TreeLemon_Mature>(65, 3.5)</TreeLemon_Mature>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="DankPyon_Tree_Mulberry" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plants/FullGrown/TreeMulberry</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeMulberry_Immature>(124, 8.5)</TreeMulberry_Immature>
+							<TreeMulberry_Mature>(124, 8.5)</TreeMulberry_Mature>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="DankPyon_Tree_GriffonBerry" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plants/FullGrown/TreeGriffonBerry</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeGriffonBerry_Immature>(132, 10.5)</TreeGriffonBerry_Immature>
+							<TreeGriffonBerry>(132, 10.5)</TreeGriffonBerry>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+</Patch>

@@ -98,7 +98,7 @@ namespace ReGrowthCore
         {
             graphic.Draw(position, facing, thing, angle);
             if (thing is Building_Door door && door.def.staticSunShadowHeight > 0f
-                && ShadowEligibility.DoorVisible(door) && DoorShadow.CanDraw(door)
+                && ShadowEligibility.DoorVisible(door) && !DoorShadow.IsBarrierField(door, graphic) && DoorShadow.CanDraw(door)
                 && StructureShadow.TryGet(door, graphic, facing, angle, out var shadow))
             {
                 shadow.Draw(position, door.def.staticSunShadowHeight, false, true);

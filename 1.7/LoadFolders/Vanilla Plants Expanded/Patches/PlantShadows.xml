@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VCE_AppleTree" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/Trees/VCE_TreeApple</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<VCE_TreeAppleA>(132.5, 12.5)</VCE_TreeAppleA>
+							<VCE_TreeAppleB>(127, 22.5)</VCE_TreeAppleB>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VCE_PeachTree" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/Trees/VCE_TreePeach</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<VCE_TreePeachA>(121.5, 21.5)</VCE_TreePeachA>
+							<VCE_TreePeachB>(134, 25.5)</VCE_TreePeachB>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VCE_CherryTree" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/Trees/VCE_TreeCherry</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<VCE_TreeCherryA>(135, 10.5)</VCE_TreeCherryA>
+							<VCE_TreeCherryB>(133.5, 13.5)</VCE_TreeCherryB>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VCE_PlumTree" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/Trees/VCE_TreePlum</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<VCE_TreePlumA>(130, 32.5)</VCE_TreePlumA>
+							<VCE_TreePlumB>(132, 32.5)</VCE_TreePlumB>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VCE_PearTree" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/Trees/VCE_TreePear</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<VCE_TreePearA>(63.5, 13.5)</VCE_TreePearA>
+							<VCE_TreePearB>(67, 11.5)</VCE_TreePearB>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VCE_BananaTree" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/Trees/VCE_TreeBanana</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<VCE_TreeBananaA>(121, 19.5)</VCE_TreeBananaA>
+							<VCE_TreeBananaB>(121.5, 18.5)</VCE_TreeBananaB>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VCE_OrangeTree" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/Trees/VCE_TreeOrange</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<VCE_TreeOrangeA>(128, 31.5)</VCE_TreeOrangeA>
+							<VCE_TreeOrangeB>(133, 31.5)</VCE_TreeOrangeB>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+</Patch>

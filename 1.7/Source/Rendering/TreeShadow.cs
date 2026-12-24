@@ -22,6 +22,9 @@ namespace ReGrowthCore
         private int castFirst;
         private float cropHeight;
 
+        internal static float Height(ThingDef def, ShadowExtensionPlants extension, float scale) =>
+            (extension?.shadowHeight ?? def.graphicData?.shadowData?.volume.y ?? DefaultHeight) * scale;
+
         internal void Print(MapDrawLayer layer, Material material, Plant plant, Vector2 size, Material source,
             bool snow, float rotation)
         {
@@ -51,7 +54,6 @@ namespace ReGrowthCore
             bool maskOnly, ref long start)
         {
             var plane = quad.Mesh;
-            int first = quad.First;
             if (size.x <= 0f || size.y <= 0f || plane.colors.Count != plane.verts.Count)
                 return false;
 
@@ -65,14 +67,7 @@ namespace ReGrowthCore
                 if (mask == null)
                     return false;
                 var silhouette = quad.Layer.GetSubMesh(mask);
-                for (int i = first; i < first + 4; i++)
-                {
-                    var uv = plane.uvs[i];
-                    silhouette.verts.Add(plane.verts[i]);
-                    silhouette.uvs.Add(quad.MapUV(uv, uv.z));
-                    silhouette.colors.Add(sways ? plane.colors[i] : default);
-                }
-                ShadowPlane.AddQuad(silhouette);
+                PrintMask(quad, silhouette, sways);
                 // Charge shared sprite setup once, to the first operation.
                 if (ShadowProfiler.Building is { } sample)
                 {
@@ -86,10 +81,8 @@ namespace ReGrowthCore
             if (cast != null)
                 return PrintSnow(quad);
 
-            var extension = selection.Extension;
-            var data = plant.def.graphicData.shadowData;
             float scale = plant.def.plant.visualSizeRange.LerpThroughRange(plant.Growth);
-            float height = Mathf.Clamp01((extension?.shadowHeight ?? data?.volume.y ?? DefaultHeight) * scale);
+            float height = Mathf.Clamp01(Height(plant.def, selection.Extension, scale));
             if (height <= 0f)
                 return false;
 
@@ -97,9 +90,38 @@ namespace ReGrowthCore
             if (material == null)
                 return false;
 
+            cast = quad.Layer.GetSubMesh(material);
+            castFirst = cast.verts.Count;
+            cropHeight = PrintCast(quad, cast, plant.def, selection, size, source, sways, scale, height);
+            SkipVanilla = true;
+            return true;
+        }
+
+        internal static void PrintMask(in ShadowPlane quad, LayerSubMesh silhouette, bool sways)
+        {
+            var plane = quad.Mesh;
+            int first = quad.First;
+            for (int i = first; i < first + 4; i++)
+            {
+                var uv = plane.uvs[i];
+                silhouette.verts.Add(plane.verts[i]);
+                silhouette.uvs.Add(quad.MapUV(uv, uv.z));
+                silhouette.colors.Add(sways ? plane.colors[i] : default);
+            }
+            ShadowPlane.AddQuad(silhouette);
+        }
+
+        // Section plants supply world coordinates, real-time plants supply local
+        // coordinates. The same projection and anchor math applies to both.
+        internal static float PrintCast(in ShadowPlane quad, LayerSubMesh mesh, ThingDef def,
+            ShadowEligibility.PlantSelection selection, Vector2 size, Material source, bool sways, float scale, float height)
+        {
+            var plane = quad.Mesh;
+            int first = quad.First;
+            var data = def.graphicData?.shadowData;
             // Use the actual printed corners and UV order, including mirrored atlas tiles.
             float contactScale = selection.ContactScale;
-            var anchor = TreeShadowAnchor.Resolve(extension, plant.def.graphicData.texPath, source,
+            var anchor = TreeShadowAnchor.Resolve(selection.Extension, def.graphicData?.texPath, source,
                 contactScale > 0f, out bool crop, out float trunkWidth);
             float rootU = anchor?.x ?? (0.5f + (data?.offset.x ?? 0f) * scale / size.x);
             float rootV = anchor?.y ?? (data?.offset.z < 0f
@@ -111,10 +133,7 @@ namespace ReGrowthCore
             float rootX = origin.x + rootU * (plane.verts[first + 3].x - origin.x);
             float rootZ = origin.z + rootV * (plane.verts[first + 1].z - origin.z);
             float bottom = crop ? 0f : -height * rootV / (1f - rootV);
-            var mesh = quad.Layer.GetSubMesh(material);
-            cast = mesh;
-            castFirst = mesh.verts.Count;
-            cropHeight = crop ? rootV : 0f;
+            float cropHeight = crop ? rootV : 0f;
 
             for (int i = 0; i < 4; i++)
             {
@@ -122,7 +141,7 @@ namespace ReGrowthCore
                 var vertex = plane.verts[first + i];
                 float across = vertex.x - rootX;
                 float exposure = sways ? plane.colors[first + i].a / 255f : 0f;
-                if (!top && crop)
+                if (!top && crop && plane.colors[first + i].a == 0)
                 {
                     // At the foot, the sprite's 0-2-3 triangle gets all its wind
                     // from corner 2, weighted by the height of the chosen row.
@@ -137,8 +156,7 @@ namespace ReGrowthCore
             AddCastQuad(mesh, selection.IsTree);
             if (contactScale > 0f && trunkWidth > 0f)
                 PrintContact(mesh, rootX, rootZ, size.x * trunkWidth * contactScale);
-            SkipVanilla = true;
-            return true;
+            return cropHeight;
         }
 
         // Match SunShadowFade's red channel. Base, snow and contact can share
@@ -203,12 +221,18 @@ namespace ReGrowthCore
             return quad.MapUV(uv, across);
         }
 
-        private static Material GetMaterial(ShaderDef def, in ShadowPlane quad, Material windSource)
+        internal static Material GetMaterial(ShaderDef def, in ShadowPlane quad, Material windSource)
         {
             var material = quad.MaterialFor(def);
             if (material == null)
                 return null;
 
+            TrackWind(material, windSource);
+            return material;
+        }
+
+        internal static void TrackWind(Material material, Material windSource)
+        {
             // Copy the current phase even on pause, then let WindManager update
             // each shared atlas material once per tick.
             if (windSource != null && windMaterials.Add(material))
@@ -216,7 +240,6 @@ namespace ReGrowthCore
                 material.SetFloat(ShaderPropertyIDs.SwayHead, windSource.GetFloat(ShaderPropertyIDs.SwayHead));
                 WindManager.Notify_PlantMaterialCreated(material);
             }
-            return material;
         }
 
         internal static void StopWind()

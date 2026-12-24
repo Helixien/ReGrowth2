@@ -9,19 +9,26 @@ namespace ReGrowthCore
         // Omitted flags preserve the plant's normal tree or ground-cover behavior.
         public bool? castRealisticShadow;
         public bool? isLowPlant;
+        // Give fruit crops the tree shadow defaults without changing their harvest or gameplay rules.
+        public bool treatAsTree;
         public List<TreeShadowAnchor> ShadowAnchor;
         public float? shadowHeight;
         public float? minimumGrowth;
         public bool contactShadow = true;
         public float contactShadowScale = 1f;
 
+        // RealtimeOnly plants opt in by adding this extension. Enable this
+        // flag only when the collection's first sprite is its opaque variant.
+        public bool useFirstGraphicForShadow;
+
         internal static bool HasGrowthThresholds { get; private set; }
+        internal static bool HasRealtimePlants { get; private set; }
         private Dictionary<(string sprite, Vector2 size), Vector2> positions;
         private string resolvedPath;
 
         public override void ResolveReferences(Def parentDef)
         {
-            if (parentDef is not ThingDef { plant: { } plant })
+            if (parentDef is not ThingDef { plant: not null } def)
             {
                 Log.Error($"Config error in {parentDef.defName}: ShadowExtensionPlants requires a plant.");
                 return;
@@ -43,7 +50,9 @@ namespace ReGrowthCore
                 Log.Error($"Config error in {parentDef.defName}: contactShadowScale must be a positive, finite number.");
                 contactShadowScale = 1f;
             }
-            if (minimumGrowth > 0f && ShadowEligibility.Casts(plant.IsTree, this))
+            if (def.drawerType == DrawerType.RealtimeOnly)
+                HasRealtimePlants = true;
+            else if (minimumGrowth > 0f && ShadowEligibility.Casts(def, this, out _))
                 HasGrowthThresholds = true;
 
             if (ShadowAnchor == null)

@@ -86,7 +86,8 @@ namespace ReGrowthCore
                 return;
 
             var sample = ShadowProfiler.Building;
-            bool measure = sample != null && plant.def.plant.IsTree && DebugViewSettings.drawShadows;
+            bool measure = sample != null && DebugViewSettings.drawShadows
+                && ShadowEligibility.IsShadowTree(plant.def, plant.def.GetModExtension<ShadowExtensionPlants>());
             long start = measure ? Stopwatch.GetTimestamp() : 0;
             Printer_Shadow.PrintShadow(layer, center, volume, rotation);
             if (measure)

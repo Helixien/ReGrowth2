@@ -34,20 +34,21 @@ namespace ReGrowthCore
         {
             fadeTreeShadows &= (selected & ShadowSystem.Trees) != 0;
             bool fadeChanged = fadeTreeShadows != FadeTreeShadows;
-            if (selected == Configured && !fadeChanged)
+            long start = Stopwatch.GetTimestamp();
+            bool patchesChanged = ShadowPatches.Apply(selected);
+            if (patchesChanged)
+                ShadowProfiler.PatchMs = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            if (selected == Configured && !fadeChanged && !patchesChanged)
                 return;
 
             ShadowSystem previous = Active;
             ShadowProfiler.Reset(selected);
-            if (selected != Configured)
-            {
-                long start = Stopwatch.GetTimestamp();
-                ShadowPatches.Apply(Configured, selected);
-                ShadowProfiler.PatchMs = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
-            }
 
             if ((Configured & ShadowSystem.SunLayer) != 0 && (selected & ShadowSystem.SunLayer) == 0)
                 SectionShadow.ClearStencils();
+
+            if (fadeChanged || ((Configured ^ selected) & ShadowSystem.TreePair) != 0)
+                RealtimeTreeShadow.Clear();
 
             Configured = selected;
             FadeTreeShadows = fadeTreeShadows;

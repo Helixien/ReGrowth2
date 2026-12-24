@@ -86,10 +86,16 @@ namespace ReGrowthCore
 
             long start = ShadowProfiler.StartBuild();
             var cell = new IntVec3(x, 0, z);
+            bool corner = false;
+            if (system == ShadowSystem.Walls && cell == root && thing.def.defName == "VGE_GravshipArmor")
+            {
+                Require(layer, MapMeshFlagDefOf.Terrain);
+                corner = GravshipArmorShadow.Print(thing, layer);
+            }
             float result = PrintCell(thing, layer, cell, map, height, out bool moving);
             // Each occupied cell can need a stencil, but only the root prints
             // an outline. Sliding panels are counted during frame sampling.
-            ShadowProfiler.Building?.RecordBuild(system, start, result == 0f && cell == root && !moving);
+            ShadowProfiler.Building?.RecordBuild(system, start, corner || (result == 0f && cell == root && !moving));
             return result;
         }
 
