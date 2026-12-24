@@ -22,7 +22,7 @@ namespace ReGrowthCore
                     continue;
 
                 var cell = source.Position;
-                float radius = Mathf.Min(glower.GlowRadius, GenRadial.MaxRadialPatternRadius);
+                float radius = Mathf.Min(glower.GlowRadius, GlowGrid.MaxLightRadius);
                 if (!(radius > 0f) || !view.ExpandedBy(Mathf.CeilToInt(radius)).Contains(cell) || cell.Fogged(map))
                     continue;
 
@@ -30,25 +30,34 @@ namespace ReGrowthCore
                 if (strength < 0.02f)
                     continue;
 
-                var origin = cell.ToVector3Shifted();
+                var fire = source.def.GetCompProperties<CompProperties_FireOverlay>();
+                var offset = fire?.DrawOffsetForRot(source.Rotation) ?? Vector3.zero;
+                // Keep the flame in the source tile, including on retextures.
+                var origin = cell.ToVector3Shifted() + new Vector3(
+                    Mathf.Clamp(offset.x, -0.49f, 0.49f), 0f, Mathf.Clamp(offset.z, -0.49f, 0.49f));
                 light.SetVector(lightId, new Vector4(origin.x, origin.z, 1f / radius, 0.42f * strength));
-                DrawNearby(map, cell, origin, radius, material);
+                DrawNearby(map, source, origin, radius, material);
             }
         }
 
-        private static void DrawNearby(Map map, IntVec3 source, Vector3 origin, float radius, Material material)
+        private static void DrawNearby(Map map, Thing torch, Vector3 origin, float radius, Material material)
         {
+            var source = torch.Position;
+            var occlusion = TorchOcclusion.For(torch, radius, origin - source.ToVector3Shifted());
             // The first cell is the torch itself. Only visit a multi-cell object at its root.
             int count = GenRadial.NumCellsInRadius(radius);
             for (int i = 1; i < count; i++)
             {
-                var cell = source + GenRadial.RadialPattern[i];
-                if (!cell.InBounds(map))
+                var delta = GenRadial.RadialPattern[i];
+                var cell = source + delta;
+                bool visible = cell.InBounds(map) && !cell.Fogged(map);
+                var building = visible ? map.edificeGrid[cell] : null;
+                bool blocked = building is Building_Door door ? !door.Open : building?.def.blockLight == true;
+                occlusion.SetCell(delta, visible, blocked);
+                if (!visible || blocked)
                     continue;
 
                 var things = map.thingGrid.ThingsListAtFast(cell);
-                if (things.Count == 0 || cell.Fogged(map))
-                    continue;
 
                 foreach (var thing in things)
                 {
@@ -73,6 +82,9 @@ namespace ReGrowthCore
                     }
                 }
             }
+
+            if (occlusion.Draw(origin, material, light))
+                ShadowProfiler.Drawing?.RecordDraw(ShadowSystem.Torches);
         }
 
         private static float Height(Thing thing)
@@ -80,8 +92,7 @@ namespace ReGrowthCore
             var def = thing.def;
             if (thing is Building)
             {
-                // Full light blockers already stop the game's glow. Projecting
-                // them again would shade the room on the other side of a wall.
+                // The occlusion mesh handles wall and doorway edges at full height.
                 if (def.blockLight || thing is Building_Door || def == ThingDefOf.TorchLamp)
                     return 0f;
                 return def.graphicData?.shadowData?.volume.y

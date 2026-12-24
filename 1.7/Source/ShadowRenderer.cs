@@ -47,6 +47,8 @@ namespace ReGrowthCore
                 var next = Configured & value;
                 if (Enabled(ShadowSystem.TreePair) && (next & ShadowSystem.TreePair) == 0)
                     TreeShadow.StopWind();
+                if (Enabled(ShadowSystem.Torches) && (next & ShadowSystem.Torches) == 0)
+                    TorchOcclusion.Clear();
                 mode = value;
                 Active = next;
             }
@@ -181,14 +183,18 @@ namespace ReGrowthCore
             long start = ShadowProfiler.StartBuild();
             if (!StructureShadow.TryGet(thing, graphic, facing, angle, out var shadow))
                 return false;
+
+            // Thin rails and wire lose their outer edges when faded to white.
+            bool fade = thing.def.defName is not ("Fence" or "AncientRazorWire");
             if (layer != null)
             {
-                shadow.Print(layer.GetSubMesh(MatBases.SunShadowFade), thing, height, true);
+                var material = fade ? MatBases.SunShadowFade : MatBases.SunShadow;
+                shadow.Print(layer.GetSubMesh(material), thing, height, fade);
                 ShadowProfiler.Building?.RecordBuild(system, start, true);
             }
             else
             {
-                shadow.Draw(origin, height, true, false);
+                shadow.Draw(origin, height, fade, false);
                 ShadowProfiler.Drawing?.RecordDraw(system);
             }
             return true;
