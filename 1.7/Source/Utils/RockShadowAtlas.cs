@@ -56,7 +56,13 @@ namespace ReGrowthCore
         public static RockShadowOutline GetOutline(Thing rock, Graphic_Linked graphic)
         {
             // MatSingleFor includes the current neighbor links and atlas padding.
-            var material = graphic.MatSingleFor(rock);
+            var outline = ForMaterial(graphic.MatSingleFor(rock), rock, graphic);
+            // Interior wall and rock tiles can keep the cheaper built-in cell shadow.
+            return outline == RockShadowOutline.Rectangle ? null : outline;
+        }
+
+        public static RockShadowOutline ForMaterial(Material material, Thing rock = null, Graphic_Linked graphic = null)
+        {
             if (material?.mainTexture is not Texture2D texture)
                 return null;
 
@@ -88,14 +94,34 @@ namespace ReGrowthCore
             {
                 return texture.GetPixels32();
             }
-            catch (InvalidOperationException)
+            catch (Exception ex) when (ex is InvalidOperationException or IndexOutOfRangeException)
             {
+                // Packed buildings can lose their original CPU mip levels. Read
+                // just the selected tile from the page the game actually draws.
+                var group = TextureAtlasHelper.ToAtlasGroup(ThingCategory.Building);
+                if (GlobalTextureAtlasManager.TryGetStaticTile(group, texture, out var tile, false))
+                {
+                    var page = tile.atlas.ColorTexture;
+                    int x = Mathf.RoundToInt(tile.uvRect.x * page.width);
+                    int y = Mathf.RoundToInt(tile.uvRect.y * page.height);
+                    try
+                    {
+                        var pixels = page.GetPixels(x, y, texture.width, texture.height);
+                        return Array.ConvertAll(pixels, static pixel => (Color32)pixel);
+                    }
+                    catch (Exception readError) when (readError is InvalidOperationException or IndexOutOfRangeException)
+                    {
+                        return ReadRenderTexture(page, x, y, texture.width, texture.height);
+                    }
+                }
                 return ReadRenderTexture(texture);
             }
         }
 
-        private static Color32[] ReadRenderTexture(Texture2D texture)
+        private static Color32[] ReadRenderTexture(Texture2D texture, int x = 0, int y = 0, int width = 0, int height = 0)
         {
+            if (width == 0) width = texture.width;
+            if (height == 0) height = texture.height;
             var previous = RenderTexture.active;
             var target = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
             Texture2D copy = null;
@@ -103,8 +129,8 @@ namespace ReGrowthCore
             {
                 Graphics.Blit(texture, target);
                 RenderTexture.active = target;
-                copy = new Texture2D(texture.width, texture.height, TextureFormat.RGBA32, false);
-                copy.ReadPixels(new Rect(0, 0, texture.width, texture.height), 0, 0, false);
+                copy = new Texture2D(width, height, TextureFormat.RGBA32, false);
+                copy.ReadPixels(new Rect(x, y, width, height), 0, 0, false);
                 return copy.GetPixels32();
             }
             finally

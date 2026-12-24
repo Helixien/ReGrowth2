@@ -17,7 +17,12 @@ namespace ReGrowthCore
         {
             var codes = new List<CodeInstruction>(instructions);
             int index = FindShadowHeightCheck(codes);
-            if (index < 0)
+            // Read the same cell coordinates as the edifice lookup. Multi-cell
+            // structures must contribute their outline only at the root cell.
+            var cellIndex = AccessTools.Method(typeof(CellIndices), nameof(CellIndices.CellToIndex),
+                [typeof(int), typeof(int)]);
+            int lookup = index < 0 ? -1 : codes.FindLastIndex(index, c => c.Calls(cellIndex));
+            if (lookup < 2 || !codes[lookup - 2].IsLdloc() || !codes[lookup - 1].IsLdloc())
             {
                 Log.Warning("[ReGrowth] Could not identify the rock shadow height check. Keeping vanilla sun shadows.");
                 return codes;
@@ -28,7 +33,10 @@ namespace ReGrowthCore
             codes[index].opcode = OpCodes.Ldarg_0;
             codes[index].operand = null;
             codes[index + 1].opcode = OpCodes.Call;
-            codes[index + 1].operand = AccessTools.Method(typeof(SectionLayer_SunShadows_Regenerate_Patch), nameof(PrintRockShadowOrGetHeight));
+            codes[index + 1].operand = AccessTools.Method(typeof(SectionLayer_SunShadows_Regenerate_Patch), nameof(PrintShadowOrGetHeight));
+            codes.Insert(index + 1, codes[lookup - 1].Clone());
+            codes.Insert(index + 1, codes[lookup - 2].Clone());
+            DoorShadow.StaticShadowsPatched = true;
             return codes;
         }
 
@@ -87,26 +95,43 @@ namespace ReGrowthCore
             return null;
         }
 
-        private static float PrintRockShadowOrGetHeight(Thing thing, SectionLayer layer)
+        private static float PrintShadowOrGetHeight(Thing thing, SectionLayer layer, int x, int z)
         {
             var def = thing.def;
             float height = def.staticSunShadowHeight;
-            if (height <= 0f || def.building?.isNaturalRock != true || def.size.x != 1 || def.size.z != 1)
+            if (height <= 0f)
                 return height;
 
-            // A fogged rock needs another pass when it becomes visible.
-            layer.relevantChangeTypes |= MapMeshFlagDefOf.FogOfWar;
-            var cell = thing.Position;
+            bool rock = def.building?.isNaturalRock == true && def.size.x == 1 && def.size.z == 1;
+            var door = thing as Building_Door;
+            if (!rock && door == null && !StructureShadow.AppliesTo(def))
+                return height;
+
             var map = thing.Map;
-            if (map == null || cell.Fogged(map) || thing.Graphic is not Graphic_Linked graphic)
+            var root = thing.Position;
+            layer.relevantChangeTypes |= MapMeshFlagDefOf.FogOfWar;
+            if (map == null || root.Fogged(map))
                 return height;
 
-            var outline = RockShadowAtlas.GetOutline(thing, graphic);
-            if (outline == null)
+            // Doors draw their moving panels in real time. Only remove the
+            // stationary box when the replacement can draw the current art.
+            bool moving = door != null && DoorShadow.CanDraw(door);
+            RockShadowOutline rockOutline = null;
+            StructureShadow shadow = default;
+            if (rock)
+            {
+                if (thing.Graphic is not Graphic_Linked linked)
+                    return height;
+                rockOutline = RockShadowAtlas.GetOutline(thing, linked);
+                if (rockOutline == null)
+                    return height;
+            }
+            else if (!moving && !StructureShadow.TryGet(thing, thing.Graphic, thing.Rotation, 0f, out shadow))
                 return height;
 
             // Let the sun reach exposed terrain through the sprite's cutouts.
             layer.relevantChangeTypes |= MapMeshFlagDefOf.Terrain;
+            var cell = new IntVec3(x, 0, z);
             if (!cell.GetTerrain(map).dontRender)
             {
                 rockShadowStencil ??= RockShadowDefOf.RG_RockShadowStencil?.Material;
@@ -117,7 +142,10 @@ namespace ReGrowthCore
                     Vector2.one, rockShadowStencil, topVerticesAltitudeBias: 0f);
             }
 
-            outline.Print(layer.GetSubMesh(MatBases.SunShadow), cell, height);
+            if (rockOutline != null)
+                rockOutline.Print(layer.GetSubMesh(MatBases.SunShadow), cell, height);
+            else if (!moving && cell == root)
+                shadow.Print(layer.GetSubMesh(MatBases.SunShadow), thing, height, false);
             return 0f;
         }
     }

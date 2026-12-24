@@ -15,6 +15,9 @@ namespace ReGrowthCore
         private const byte West = 8;
 
         private readonly Vector2[][] contours;
+        private Dictionary<(byte height, bool fade, bool flip), Mesh> meshes;
+        public static readonly RockShadowOutline Rectangle = new(
+            [[Vector2.zero, Vector2.up, Vector2.one, Vector2.right]]);
 
         private RockShadowOutline(Vector2[][] contours)
         {
@@ -23,8 +26,10 @@ namespace ReGrowthCore
 
         public static RockShadowOutline Trace(bool[] solid, int size)
         {
-            // Keep the cheaper vanilla mesh for full cells and degenerate masks.
-            if (System.Array.IndexOf(solid, false) < 0 || System.Array.IndexOf(solid, true) < 0)
+            // A fully opaque sprite can still be larger than its vanilla shadow box.
+            if (System.Array.IndexOf(solid, false) < 0)
+                return Rectangle;
+            if (System.Array.IndexOf(solid, true) < 0)
                 return null;
 
             // Coarsen detailed outlines before falling back to vanilla.
@@ -150,16 +155,57 @@ namespace ReGrowthCore
 
         public void Print(LayerSubMesh mesh, IntVec3 cell, float height)
         {
-            // SunShadow.vert projects one vertex of each pair along the sun vector.
-            // The zero-alpha vertex stays on the rock outline.
-            float altitude = AltitudeLayer.Shadows.AltitudeFor();
-            var projectedColor = new Color32(0, 0, 0, (byte)(255f * Mathf.Clamp01(height)));
+            var origin = new Vector3(cell.x, AltitudeLayer.Shadows.AltitudeFor(), cell.z);
+            Append(mesh, origin, Vector3.right, Vector3.forward, ProjectedColor(height, false), false);
+        }
+
+        private static Color32 ProjectedColor(float height, bool fade)
+        {
+            // Both vanilla shaders project alpha along the sun vector. SunShadowFade
+            // also interpolates from shadow colour to white using the red channel.
+            return new Color32(fade ? (byte)255 : (byte)0, 0, 0, (byte)(255f * Mathf.Clamp01(height)));
+        }
+
+        public void PrintSprite(LayerSubMesh mesh, Vector3 center, Quaternion rotation, Vector2 size,
+            bool flip, float height, bool fade)
+        {
+            var right = rotation * Vector3.right * (flip ? -size.x : size.x);
+            var up = rotation * Vector3.forward * size.y;
+            center.y = AltitudeLayer.Shadows.AltitudeFor();
+            Append(mesh, center - (right + up) * 0.5f, right, up, ProjectedColor(height, fade), flip);
+        }
+
+        // Moving panels and realtime buildings reuse a unit mesh. Their draw
+        // matrix supplies position, size and rotation without rebuilding it.
+        public Mesh GetMesh(float height, bool fade, bool flip)
+        {
+            var color = ProjectedColor(height, fade);
+            var key = (color.a, fade, flip);
+            meshes ??= new();
+            if (!meshes.TryGetValue(key, out var result))
+            {
+                result = new Mesh { name = "ReGrowth structure shadow" };
+                var mesh = new LayerSubMesh(result, null, null);
+                var right = flip ? Vector3.left : Vector3.right;
+                Append(mesh, (right + Vector3.forward) * -0.5f, right, Vector3.forward, color, flip);
+                mesh.FinalizeMesh(MeshParts.Verts | MeshParts.Tris | MeshParts.Colors);
+                result.bounds = new Bounds(Vector3.zero, Vector3.one * 1000f);
+                meshes.Add(key, result);
+            }
+            return result;
+        }
+
+        private void Append(LayerSubMesh mesh, Vector3 origin, Vector3 right, Vector3 up,
+            Color32 projectedColor, bool flip)
+        {
             foreach (var contour in contours)
             {
                 int start = mesh.verts.Count;
-                foreach (var point in contour)
+                // Reverse mirrored contours so back-face culling keeps the outward faces.
+                for (int i = 0; i < contour.Length; i++)
                 {
-                    var vertex = new Vector3(cell.x + point.x, altitude, cell.z + point.y);
+                    var point = contour[flip ? contour.Length - 1 - i : i];
+                    var vertex = origin + right * point.x + up * point.y;
                     mesh.verts.Add(vertex);
                     mesh.verts.Add(vertex);
                     mesh.colors.Add(default);
