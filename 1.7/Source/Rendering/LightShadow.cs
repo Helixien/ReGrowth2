@@ -53,7 +53,7 @@ namespace ReGrowthCore
                 LightMix.Begin(map);
                 foreach (var source in visible)
                     LightMix.Add(map, source.Id, source.Position, source.Occlusion, source.Intensity);
-                LightMix.AddOtherLights(map);
+                LightMix.AddGlow(map);
                 foreach (var source in visible)
                     source.Occlusion.UpdateShares(map, source.Position, source.Intensity);
             }

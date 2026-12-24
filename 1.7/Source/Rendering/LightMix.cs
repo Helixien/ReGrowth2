@@ -15,11 +15,12 @@ namespace ReGrowthCore
         private struct Cell
         {
             public float Total;
+            public int IndoorGlow;
             public bool Drawn;
         }
 
         private static Cell[] cells;
-        private static readonly HashSet<int> casters = new();
+        private static readonly Dictionary<int, LightOcclusion> casters = new();
         private static CellRect bounds;
         private static int mapId;
         private static int registeredCount;
@@ -61,13 +62,19 @@ namespace ReGrowthCore
         {
             var rect = CellRect.CenteredOn(position, occlusion.Width / 2);
             bounds = casters.Count == 0 ? rect : bounds.Encapsulate(rect);
-            casters.Add(id);
+            casters.Add(id, occlusion);
+            occlusion.ClearGlow();
             foreach (var tile in occlusion.Floor)
             {
                 int index = map.cellIndices.CellToIndex(position + tile.Delta);
                 cells[index].Total += intensity * tile.Falloff;
             }
         }
+
+        // Subtract before clamping. The emitting light must never wash out
+        // its own shadow, even if the combined room light is saturated.
+        internal static byte OtherGlow(int index, byte own) =>
+            (byte)Math.Clamp(cells[index].IndoorGlow - own, 0, 255);
 
         internal static float Share(int index, float own, ref bool overlaps)
         {
@@ -79,7 +86,7 @@ namespace ReGrowthCore
 
         // RimWorld 1.7's public VisualGlowAt has already combined and clamped
         // every light. Read the same per-source buffers as GlowGrid's combine
-        // job to exclude our casters, including when a tile is saturated.
+        // job for actual illumination, separate from the potential shadow shares.
         private static readonly AccessTools.FieldRef<GlowGrid, NativeList<GlowLight>> lights =
             AccessTools.FieldRefAccess<GlowGrid, NativeList<GlowLight>>("lights");
         private static readonly AccessTools.FieldRef<GlowGrid, object> glowPool =
@@ -87,7 +94,7 @@ namespace ReGrowthCore
         private static readonly AccessTools.FieldRef<object, NativeList<LocalGlowArea>> areas =
             AccessTools.FieldRefAccess<NativeList<LocalGlowArea>>(AccessTools.Field(typeof(GlowGrid), "glowPool").FieldType, "pool");
 
-        internal static void AddOtherLights(Map map)
+        internal static void AddGlow(Map map)
         {
             var grid = map.glowGrid;
             if (grid == null || !lights(grid).IsCreated)
@@ -101,7 +108,7 @@ namespace ReGrowthCore
             for (int i = 0; i < active.Length; i++)
             {
                 var lamp = active[i];
-                if (lamp.dirty || (!lamp.isTerrain && !lamp.isCustom && casters.Contains(lamp.id)))
+                if (lamp.dirty)
                     continue;
 
                 var rect = lamp.AffectedRect;
@@ -111,7 +118,12 @@ namespace ReGrowthCore
                 var area = pool[lamp.localGlowPoolIndex];
                 if (!area.inUse)
                     continue;
+                LightOcclusion caster = null;
+                if (!lamp.isTerrain && !lamp.isCustom)
+                    casters.TryGetValue(lamp.id, out caster);
                 bool roofed = map.roofGrid.Roofed(lamp.position);
+                if (!roofed && caster != null)
+                    continue;
                 foreach (var tile in rect.ClipInsideRect(bounds))
                 {
                     int index = map.cellIndices.CellToIndex(tile);
@@ -119,7 +131,14 @@ namespace ReGrowthCore
                         continue;
 
                     var color = area.colors[lamp.WorldToLocalIndex(tile)];
-                    cells[index].Total += Math.Max(color.r, Math.Max(color.g, color.b));
+                    byte glow = Math.Max(color.r, Math.Max(color.g, color.b));
+                    if (roofed)
+                    {
+                        cells[index].IndoorGlow += glow;
+                        caster?.SetGlow(tile - lamp.position, glow);
+                    }
+                    if (caster == null)
+                        cells[index].Total += glow;
                 }
             }
         }

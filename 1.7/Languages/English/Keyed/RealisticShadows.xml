@@ -13,5 +13,5 @@
 	<RG_RealisticShadows.Buildings>Enable building shadows</RG_RealisticShadows.Buildings>
 	<RG_RealisticShadows.Buildings.Desc>Match shadows to walls, wooden fences and doors. Shadows follow connected rails and moving door panels.</RG_RealisticShadows.Buildings.Desc>
 	<RG_RealisticShadows.Torches>Enable light source shadows (experimental)</RG_RealisticShadows.Torches>
-	<RG_RealisticShadows.Torches.Desc>Torches and other supported lights cast shadows from walls, objects and standing humanlike pawns. Other lights soften shadows where their light reaches. Open flames can flicker and move with outdoor wind. Shadows stop at roof edges and do not affect gameplay lighting.</RG_RealisticShadows.Torches.Desc>
+	<RG_RealisticShadows.Torches.Desc>Torches and other supported lights cast shadows from walls, objects and standing humanlike pawns. Other lights soften shadows and can wash them out completely indoors. Indoor shadows can extend outside through open doors and gaps in walls. Open flames can flicker and move with outdoor wind. Gameplay lighting is unchanged.</RG_RealisticShadows.Torches.Desc>
 </LanguageData>
