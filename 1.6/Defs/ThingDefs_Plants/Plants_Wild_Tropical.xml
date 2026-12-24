@@ -284,6 +284,12 @@
 			<topWindExposure>0.15</topWindExposure>
 		</plant>
 		<ingestible/>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<castRealisticShadow>false</castRealisticShadow>
+				<isLowPlant>true</isLowPlant>
+			</li>
+		</modExtensions>
 	</ThingDef>
 	<!--=============== Tall Palm Tree ==============-->
 	<ThingDef ParentName="TreeBase">
@@ -309,5 +315,14 @@
 			<harvestYield>32</harvestYield>
 			<immatureGraphicPath>Things/Plant/_Immature/RG_TreePalm_Immature</immatureGraphicPath>
 		</plant>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeTallPalm</texPath><sprite>TreeTallPalmA</sprite><size>(256, 256)</size><position>(143, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTallPalm</texPath><sprite>TreeTallPalmB</sprite><size>(256, 256)</size><position>(113.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTallPalm</texPath><sprite>TreePalm_Immature</sprite><size>(256, 256)</size><position>(126, 15.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</modExtensions>
 	</ThingDef>
 </Defs>

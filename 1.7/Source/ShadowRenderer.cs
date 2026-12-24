@@ -19,13 +19,15 @@ namespace ReGrowthCore
         Exostriders = 64,
         Walls = 128,
         Doors = 256,
+        Animals = 512,
+        PawnShadows = Pawns | Animals,
         TreePair = Trees | TreeMask,
         AncientStructures = Ancients | Exostriders,
         Buildings = Walls | Doors,
         Structures = AncientStructures | Buildings,
         SunLayer = Rocks | Structures,
         Sprites = TreePair | Boulders,
-        All = SunLayer | Sprites | Pawns
+        All = SunLayer | Sprites | PawnShadows
     }
 
     internal static class ShadowRenderer
@@ -85,24 +87,22 @@ namespace ReGrowthCore
                     map.mapDrawer?.WholeMapChanged(flags);
         }
 
-        // Every printer and realtime draw goes through this selection before
-        // looking up artwork or creating meshes. Restrict it to the systems
-        // handled by the calling game layer so a sprite cannot cast twice.
+        // Restrict selection to the systems handled by the calling layer.
+        // Plant.Print selects its cast and mask together in TreeShadow.Select.
         internal static ShadowSystem SystemFor(Thing thing, ShadowSystem eligible)
         {
             var enabled = Active & eligible;
             if (enabled == ShadowSystem.None || thing == null)
                 return ShadowSystem.None;
 
-            if (thing is Pawn)
-                return enabled & ShadowSystem.Pawns;
-            if (thing is Plant tree)
+            if (thing is Pawn pawn)
             {
-                // Leave the dwarf palm's vanilla shadow in place. Omitting its
-                // protection mask lets nearby shadows fall across the palm.
-                if (!tree.def.plant.IsTree || tree.def.defName == "RG_Plant_TreeDwarfPalm")
+                if ((enabled & ShadowSystem.PawnShadows) == 0)
                     return ShadowSystem.None;
-                return enabled & ShadowSystem.TreePair;
+                if (pawn.RaceProps.Humanlike)
+                    return enabled & ShadowSystem.Pawns;
+                return (enabled & ShadowSystem.Animals) != 0 && pawn.RaceProps.Animal
+                    ? ShadowSystem.Animals : ShadowSystem.None;
             }
             if (thing is Building_Door)
                 return enabled & ShadowSystem.Doors;
@@ -129,14 +129,10 @@ namespace ReGrowthCore
 
         // Both sprite hooks use the four corners that the game just printed.
         // Eligibility is checked before looking up materials or touching the mesh.
-        internal static bool TryGetSprite(Thing thing, MapDrawLayer layer, Material material, out ShadowPlane plane)
+        internal static bool TryGetSprite(ShadowSystem system, MapDrawLayer layer, Material material, out ShadowPlane plane)
         {
             plane = default;
-            if (!DebugViewSettings.drawShadows)
-                return false;
-
-            var system = SystemFor(thing, ShadowSystem.Sprites);
-            if (system == ShadowSystem.None)
+            if (system == ShadowSystem.None || !DebugViewSettings.drawShadows)
                 return false;
 
             long start = ShadowProfiler.StartBuild();

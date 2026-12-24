@@ -1,0 +1,607 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_SaguaroCactus" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactusA</sprite><size>(256, 256)</size><position>(123.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactusB</sprite><size>(256, 256)</size><position>(127, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactusC</sprite><size>(256, 256)</size><position>(124.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactusD</sprite><size>(256, 256)</size><position>(124.5, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactus_LeaflessA</sprite><size>(256, 256)</size><position>(123.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactus_LeaflessB</sprite><size>(256, 256)</size><position>(127, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactus_LeaflessC</sprite><size>(256, 256)</size><position>(124.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactus_LeaflessD</sprite><size>(256, 256)</size><position>(124.5, 8.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_Timbershroom" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>TimbershroomA</sprite><size>(256, 256)</size><position>(129.5, 2.5)</position></li>
+					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>TimbershroomB</sprite><size>(256, 256)</size><position>(123, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>TimbershroomC</sprite><size>(256, 256)</size><position>(129.5, 2.5)</position></li>
+					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>Timbershroom_Immature</sprite><size>(256, 256)</size><position>(125, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>Timbershroom_PollutedA</sprite><size>(256, 256)</size><position>(126.5, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>Timbershroom_PollutedB</sprite><size>(256, 256)</size><position>(127, 4.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeBamboo" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeBamboo</texPath><sprite>TreeBambooA</sprite><size>(256, 256)</size><position>(125, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBamboo</texPath><sprite>TreeBambooB</sprite><size>(256, 256)</size><position>(124, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBamboo</texPath><sprite>TreeBamboo_Immature</sprite><size>(256, 256)</size><position>(126.5, 17.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBamboo</texPath><sprite>TreeBamboo_Leafless</sprite><size>(256, 256)</size><position>(132.5, 3.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeBirch" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchA</sprite><size>(256, 256)</size><position>(128, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchB</sprite><size>(256, 256)</size><position>(125.5, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchC</sprite><size>(256, 256)</size><position>(123.5, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirch_Immature</sprite><size>(256, 256)</size><position>(130, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirch_LeaflessA</sprite><size>(256, 256)</size><position>(128, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirch_LeaflessB</sprite><size>(256, 256)</size><position>(125.5, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirch_LeaflessC</sprite><size>(256, 256)</size><position>(123.5, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchImmature</sprite><size>(128, 128)</size><position>(63.5, 10.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchLeaflessImmature</sprite><size>(128, 128)</size><position>(63.5, 10.5)</position></li>
+					<li><texPath>Things/Plant/TreeBirch</texPath><sprite>TreeBirchA</sprite><size>(128, 128)</size><position>(61, 5.5)</position></li>
+					<li><texPath>Things/Plant/TreeBirch</texPath><sprite>TreeBirchImmature</sprite><size>(128, 128)</size><position>(63.5, 10.5)</position></li>
+					<li><texPath>Things/Plant/TreeBirch</texPath><sprite>TreeBirchLeaflessImmature</sprite><size>(128, 128)</size><position>(63.5, 10.5)</position></li>
+					<li><texPath>Things/Plant/TreeBirch</texPath><sprite>TreeBirchA_Leafless</sprite><size>(128, 128)</size><position>(61, 5.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeCecropia" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropiaA</sprite><size>(256, 256)</size><position>(128, 10.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropiaB</sprite><size>(256, 256)</size><position>(128.5, 10.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropia_Immature</sprite><size>(256, 256)</size><position>(125, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropia_Leafless</sprite><size>(256, 256)</size><position>(130, 10.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropia_Polluted</sprite><size>(256, 256)</size><position>(130, 10.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropiaImmature</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropiaLeaflessImmature</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeCypress" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypressA</sprite><size>(256, 256)</size><position>(143.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypressB</sprite><size>(256, 256)</size><position>(118, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypress_Immature</sprite><size>(256, 256)</size><position>(119.5, 18.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypress_LeaflessA</sprite><size>(256, 256)</size><position>(144, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypress_LeaflessB</sprite><size>(256, 256)</size><position>(118, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypress_Polluted</sprite><size>(256, 256)</size><position>(143.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypressImmature</sprite><size>(128, 128)</size><position>(61.5, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypressLeaflessImmature</sprite><size>(128, 128)</size><position>(61.5, 4.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeDrago" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeDrago</texPath><sprite>TreeDragoA</sprite><size>(256, 256)</size><position>(121.5, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeDrago</texPath><sprite>TreeDragoB</sprite><size>(256, 256)</size><position>(120, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeDrago</texPath><sprite>TreeDrago_Immature</sprite><size>(256, 256)</size><position>(126, 22.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeDrago</texPath><sprite>TreeDragoImmature</sprite><size>(128, 128)</size><position>(64.5, 11.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeMaple" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMapleA</sprite><size>(256, 256)</size><position>(128, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMapleB</sprite><size>(256, 256)</size><position>(128.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMaple_Immature</sprite><size>(256, 256)</size><position>(124.5, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMaple_Leafless</sprite><size>(256, 256)</size><position>(128, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMapleImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMapleLeaflessImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeOak" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakA</sprite><size>(256, 256)</size><position>(134, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakB</sprite><size>(256, 256)</size><position>(129, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakC</sprite><size>(256, 256)</size><position>(124, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakD</sprite><size>(256, 256)</size><position>(123, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_Immature</sprite><size>(256, 256)</size><position>(126, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_LeaflessA</sprite><size>(256, 256)</size><position>(134.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_LeaflessB</sprite><size>(256, 256)</size><position>(129, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_LeaflessC</sprite><size>(256, 256)</size><position>(124, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_LeaflessD</sprite><size>(256, 256)</size><position>(123, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakImmature</sprite><size>(128, 128)</size><position>(63.5, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakLeaflessImmature</sprite><size>(128, 128)</size><position>(63.5, 4.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreePalm" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalmA</sprite><size>(256, 256)</size><position>(117, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalmB</sprite><size>(256, 256)</size><position>(126.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalmC</sprite><size>(256, 256)</size><position>(135.5, 10.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalm_Immature</sprite><size>(256, 256)</size><position>(126, 15.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalmImmature</sprite><size>(128, 128)</size><position>(63, 6.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreePine" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineA</sprite><size>(256, 256)</size><position>(127.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineB</sprite><size>(256, 256)</size><position>(129, 2.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineC</sprite><size>(256, 256)</size><position>(127.5, 2.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePine_Immature</sprite><size>(256, 256)</size><position>(129.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePine_Polluted</sprite><size>(256, 256)</size><position>(129.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineA</sprite><size>(128, 128)</size><position>(63.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineImmature</sprite><size>(128, 128)</size><position>(63.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/TreePine</texPath><sprite>TreePineA</sprite><size>(128, 128)</size><position>(63.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/TreePine</texPath><sprite>TreePineImmature</sprite><size>(128, 128)</size><position>(63.5, 7.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreePoplar" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarA</sprite><size>(256, 256)</size><position>(127, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarB</sprite><size>(256, 256)</size><position>(121, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarC</sprite><size>(256, 256)</size><position>(127, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplar_Immature</sprite><size>(256, 256)</size><position>(128, 10.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplar_LeaflessA</sprite><size>(256, 256)</size><position>(128.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplar_LeaflessB</sprite><size>(256, 256)</size><position>(127, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplar_LeaflessC</sprite><size>(256, 256)</size><position>(128.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarLeaflessImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
+					<li><texPath>Things/Plant/TreePoplar</texPath><sprite>TreePoplarA</sprite><size>(128, 128)</size><position>(61.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/TreePoplar</texPath><sprite>TreePoplarImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
+					<li><texPath>Things/Plant/TreePoplar</texPath><sprite>TreePoplarLeaflessImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
+					<li><texPath>Things/Plant/TreePoplar</texPath><sprite>TreePoplar_LeaflessA</sprite><size>(128, 128)</size><position>(60.5, 4.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeTeak" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeakA</sprite><size>(256, 256)</size><position>(124, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeakB</sprite><size>(256, 256)</size><position>(131, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeakC</sprite><size>(256, 256)</size><position>(126.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeak_Immature</sprite><size>(256, 256)</size><position>(125.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeak_LeaflessA</sprite><size>(256, 256)</size><position>(124, 9.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeak_LeaflessB</sprite><size>(256, 256)</size><position>(131.5, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeak_LeaflessC</sprite><size>(256, 256)</size><position>(126, 9.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeakImmature</sprite><size>(128, 128)</size><position>(62.5, 9.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeWillow" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillowA</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillowB</sprite><size>(256, 256)</size><position>(143, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillow_Immature</sprite><size>(256, 256)</size><position>(122, 9.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillow_Leafless</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillow_Polluted</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillowImmature</sprite><size>(128, 128)</size><position>(62.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillowLeaflessImmature</sprite><size>(128, 128)</size><position>(62.5, 5.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="BurnedTree" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/BurnedTree</texPath><sprite>BurnedTreeA</sprite><size>(128, 128)</size><position>(63.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/BurnedTree</texPath><sprite>BurnedTreeB</sprite><size>(128, 128)</size><position>(61, 5.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="ChoppedStump" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/Chopped</texPath><sprite>StumpChoppedA</sprite><size>(128, 128)</size><position>(62, 7.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/Chopped</texPath><sprite>StumpChoppedB</sprite><size>(128, 128)</size><position>(67, 10.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="SmashedStump" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/Smashed</texPath><sprite>StumpSmashedA</sprite><size>(128, 128)</size><position>(63.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/Smashed</texPath><sprite>StumpSmashedB</sprite><size>(128, 128)</size><position>(67, 7.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeCocoa" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/TreeCocoa</texPath><sprite>TreeCocoaA</sprite><size>(128, 128)</size><position>(62.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/TreeCocoa</texPath><sprite>TreeCocoaImmature</sprite><size>(128, 128)</size><position>(62.5, 6.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeAnima" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaA</sprite><size>(256, 256)</size><position>(121.5, 9.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaB</sprite><size>(256, 256)</size><position>(125.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaC</sprite><size>(256, 256)</size><position>(93.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaD</sprite><size>(256, 256)</size><position>(127.5, 13.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaE</sprite><size>(256, 256)</size><position>(117, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnima_Immature</sprite><size>(256, 256)</size><position>(128.5, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaImmature</sprite><size>(128, 128)</size><position>(60.5, 6.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="ChoppedStump_Anima" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/AnimaChopped</texPath><sprite>StumpChoppedAnimaA</sprite><size>(128, 128)</size><position>(66.5, 12.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/AnimaChopped</texPath><sprite>StumpChoppedAnimaB</sprite><size>(128, 128)</size><position>(63, 10.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="SmashedStump_Anima" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/AnimaSmashed</texPath><sprite>StumpSmashedAnimaA</sprite><size>(128, 128)</size><position>(63.5, 9.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/AnimaSmashed</texPath><sprite>StumpSmashedAnimaB</sprite><size>(128, 128)</size><position>(63.5, 9.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeBonsai" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_BonsaiTree</texPath><sprite>BonsaiTreeA</sprite><size>(128, 128)</size><position>(64.5, 33.5)</position></li>
+					<li><texPath>Things/Plant/RG_BonsaiTree</texPath><sprite>BonsaiTreeB</sprite><size>(128, 128)</size><position>(67, 38.5)</position></li>
+					<li><texPath>Things/Plant/RG_BonsaiTree</texPath><sprite>BonsaiTreeC</sprite><size>(128, 128)</size><position>(65.5, 40.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_Fibercorn" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_Fibercorn</texPath><sprite>FibercornA</sprite><size>(128, 128)</size><position>(66.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_Fibercorn</texPath><sprite>FibercornB</sprite><size>(128, 128)</size><position>(65, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_Fibercorn</texPath><sprite>FibercornC</sprite><size>(128, 128)</size><position>(67, 11.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeGauranlen" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_GauranlenTree</texPath><sprite>GauranlenTreeA</sprite><size>(256, 256)</size><position>(136, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_GauranlenTree</texPath><sprite>GauranlenTreeB</sprite><size>(256, 256)</size><position>(125, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_GauranlenTree</texPath><sprite>GauranlenTree_Immature</sprite><size>(256, 256)</size><position>(123, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_GauranlenTree</texPath><sprite>TreeGauranlenmmature</sprite><size>(128, 128)</size><position>(63.5, 5.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="ChoppedStump_Gauranlen" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/StumpChoppedGauranlen</texPath><sprite>StumpChoppedGauranlen</sprite><size>(128, 128)</size><position>(66, 12.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="SmashedStump_Gauranlen" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/StumpSmashedGauranlen</texPath><sprite>StumpSmashedGauranlen</sprite><size>(128, 128)</size><position>(65.5, 7.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreePolux" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_PoluxTree</texPath><sprite>PoluxTreeA</sprite><size>(256, 256)</size><position>(125.5, 37.5)</position></li>
+					<li><texPath>Things/Plant/RG_PoluxTree</texPath><sprite>PoluxTreeB</sprite><size>(256, 256)</size><position>(126.5, 31.5)</position></li>
+					<li><texPath>Things/Plant/RG_PoluxTree</texPath><sprite>PoluxTreeC</sprite><size>(256, 256)</size><position>(131, 35.5)</position></li>
+					<li><texPath>Things/Plant/RG_PoluxTree</texPath><sprite>TreePoluxImmature</sprite><size>(128, 128)</size><position>(67, 20.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_RatPalm" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_RatPalm</texPath><sprite>RatPalmA</sprite><size>(256, 256)</size><position>(121.5, 23.5)</position></li>
+					<li><texPath>Things/Plant/RG_RatPalm</texPath><sprite>RatPalmB</sprite><size>(256, 256)</size><position>(135, 23.5)</position></li>
+					<li><texPath>Things/Plant/RG_RatPalm</texPath><sprite>RatPalmC</sprite><size>(256, 256)</size><position>(135.5, 25.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeGrayPine" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeGrayPine</texPath><sprite>TreeGrayPineA</sprite><size>(256, 256)</size><position>(124.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeGrayPine</texPath><sprite>TreeGrayPineB</sprite><size>(256, 256)</size><position>(132, 7.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeGrayPine</texPath><sprite>TreeGrayPineC</sprite><size>(256, 256)</size><position>(129.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/TreeGrayPine</texPath><sprite>TreeGrayPineA</sprite><size>(128, 128)</size><position>(63.5, 7.5)</position></li>
+					<li><texPath>Things/Plant/TreeGrayPine</texPath><sprite>TreeGrayPineB</sprite><size>(128, 128)</size><position>(66, 7.5)</position></li>
+					<li><texPath>Things/Plant/TreeGrayPine</texPath><sprite>TreeGrayPineC</sprite><size>(128, 128)</size><position>(65, 8.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_Witchwood" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_Witchwood</texPath><sprite>WitchwoodA</sprite><size>(256, 256)</size><position>(126, 9.5)</position></li>
+					<li><texPath>Things/Plant/RG_Witchwood</texPath><sprite>WitchwoodB</sprite><size>(256, 256)</size><position>(111, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_Witchwood</texPath><sprite>WitchwoodC</sprite><size>(256, 256)</size><position>(127, 9.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_PebbleCactus" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/PebbleCactus</texPath><sprite>PebbleCactusA</sprite><size>(64, 64)</size><position>(28, 2.5)</position></li>
+					<li><texPath>Things/Plant/PebbleCactus</texPath><sprite>PebbleCactusB</sprite><size>(64, 64)</size><position>(36.5, 2.5)</position></li>
+					<li><texPath>Things/Plant/PebbleCactus</texPath><sprite>PebbleCactusC</sprite><size>(64, 64)</size><position>(29, 2.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="ChoppedStump_Polluted" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/PollutedChopped</texPath><sprite>StumpChoppedPollutedA</sprite><size>(128, 128)</size><position>(57.5, 14.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/PollutedChopped</texPath><sprite>StumpChoppedPollutedB</sprite><size>(128, 128)</size><position>(60.5, 17.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/PollutedChopped</texPath><sprite>StumpChoppedPollutedC</sprite><size>(128, 128)</size><position>(65, 19.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="SmashedStump_Polluted" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/PollutedSmashed</texPath><sprite>StumpSmashedPollutedA</sprite><size>(128, 128)</size><position>(57.5, 14.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/PollutedSmashed</texPath><sprite>StumpSmashedPollutedB</sprite><size>(128, 128)</size><position>(60.5, 17.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/PollutedSmashed</texPath><sprite>StumpSmashedPollutedC</sprite><size>(128, 128)</size><position>(65.5, 20.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="ChoppedStump_Polux" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/TreePolux/Chopped</texPath><sprite>StumpChoppedPoluxA</sprite><size>(128, 128)</size><position>(63, 14.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/TreePolux/Chopped</texPath><sprite>StumpChoppedPoluxB</sprite><size>(128, 128)</size><position>(71.5, 13.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="SmashedStump_Polux" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/TreePolux/Smashed</texPath><sprite>StumpSmashedPoluxA</sprite><size>(128, 128)</size><position>(62.5, 11.5)</position></li>
+					<li><texPath>Things/Plant/Stumps/TreePolux/Smashed</texPath><sprite>StumpSmashedPoluxB</sprite><size>(128, 128)</size><position>(69.5, 11.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="ChoppedStump_Harbinger" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/StumpChopped_HarbingerTree</texPath><sprite>StumpChopped_HarbingerTree</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="SmashedStump_Harbinger" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/Stumps/StumpSmashed_HarbingerTree</texPath><sprite>StumpSmashed_HarbingerTree</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeHarbinger" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/TreeHarbinger</texPath><sprite>HarbingerTree_1</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+					<li><texPath>Things/Plant/TreeHarbinger</texPath><sprite>HarbingerTree_2</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+					<li><texPath>Things/Plant/TreeHarbinger</texPath><sprite>HarbingerTree_3</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+					<li><texPath>Things/Plant/TreeHarbinger</texPath><sprite>HarbingerTree_4</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeArchean" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/TreeArchean/ArcheanTree</texPath><sprite>ArcheanTree</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/TreeArchean/ArcheanTree</texPath><sprite>ArcheanTree_Leafless</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="ChoppedStump_Archean" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/TreeArchean/StumpChoppedArcheanTree</texPath><sprite>StumpChoppedArcheanTree</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="SmashedStump_Archean" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/TreeArchean/StumpSmashedArcheanTree</texPath><sprite>StumpSmashedArcheanTree</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_TreeSnagroot" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>SnagrootA</sprite><size>(128, 128)</size><position>(64.5, 14.5)</position></li>
+					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>SnagrootB</sprite><size>(128, 128)</size><position>(66.5, 13.5)</position></li>
+					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>SnagrootC</sprite><size>(128, 128)</size><position>(64, 15.5)</position></li>
+					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>SnagrootD</sprite><size>(128, 128)</size><position>(63, 15.5)</position></li>
+					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>TreeSnagroot_Immature</sprite><size>(128, 128)</size><position>(61.5, 15.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+</Patch>

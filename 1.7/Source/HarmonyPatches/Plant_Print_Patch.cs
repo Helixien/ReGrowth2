@@ -76,14 +76,13 @@ namespace ReGrowthCore
             Plant plant, ref TreeShadow state, Material source, bool snow)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (ShadowRenderer.TryGetSprite(plant, layer, material, out var plane))
-                state.Print(plane, plant, size, source, snow, rotation);
+            state.Print(layer, material, plant, size, source, snow, rotation);
         }
 
         private static void PrintFallbackShadow(SectionLayer layer, Vector3 center, Vector3 volume, Rot4 rotation,
             ref TreeShadow state, Plant plant)
         {
-            if (state.Printed)
+            if (state.SkipVanilla)
                 return;
 
             var sample = ShadowProfiler.Building;

@@ -10,6 +10,7 @@ namespace ReGrowthCore
             ("Boulders", ShadowSystem.Boulders),
             ("Trees", ShadowSystem.TreePair),
             ("Pawns", ShadowSystem.Pawns),
+            ("Animals", ShadowSystem.Animals),
             ("Ancients", ShadowSystem.AncientStructures),
             ("Buildings", ShadowSystem.Buildings)
         ];

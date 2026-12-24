@@ -1,6 +1,6 @@
 #version 450
 
-layout(location = 1) in vec2 vUv;
+layout(location = 1) in vec3 vUv;
 layout(location = 0) out vec4 outColor;
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
@@ -13,9 +13,17 @@ layout(set = 2, binding = 1) uniform sampler2D _MainTex;
 
 void main()
 {
-    // Apply the same texture orientation as CutoutPlant before sampling the atlas.
-    vec2 uv = vUv * uMaterial._MainTex_ST.zw + uMaterial._MainTex_ST.xy;
-    if (texture(_MainTex, uv).a < 0.35)
-        discard;
+    if (vUv.z < 0.0)
+    {
+        if (dot(vUv.xy, vUv.xy) > 1.0)
+            discard;
+    }
+    else
+    {
+        // Apply the same texture orientation as CutoutPlant before sampling the atlas.
+        vec2 uv = vUv.xy * uMaterial._MainTex_ST.zw + uMaterial._MainTex_ST.xy;
+        if (texture(_MainTex, uv).a < 0.35)
+            discard;
+    }
     outColor = uMaterial._RGShadowColor;
 }

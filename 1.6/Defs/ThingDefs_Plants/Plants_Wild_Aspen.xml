@@ -207,6 +207,20 @@
 				<saveKeysPrefix>aspenLeaves</saveKeysPrefix>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeRedAspenA</sprite><size>(256, 256)</size><position>(126.5, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeRedAspenB</sprite><size>(256, 256)</size><position>(125, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeRedAspenC</sprite><size>(256, 256)</size><position>(124, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeBirch_LeaflessA</sprite><size>(256, 256)</size><position>(128, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeBirch_LeaflessB</sprite><size>(256, 256)</size><position>(125.5, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeBirch_LeaflessC</sprite><size>(256, 256)</size><position>(123.5, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeRedAspen_Immature</sprite><size>(256, 256)</size><position>(129.5, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeYellowAspen_Immature</sprite><size>(256, 256)</size><position>(129.5, 8.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</modExtensions>
 	</ThingDef>
 	<ThingDef ParentName="DeciduousTreeBase">
 		<defName>RG_Plant_TreeAspenYellow</defName>
@@ -242,5 +256,19 @@
 				<saveKeysPrefix>aspenLeaves</saveKeysPrefix>
 			</li>
 		</comps>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeYellowAspenA</sprite><size>(256, 256)</size><position>(126.5, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeYellowAspenB</sprite><size>(256, 256)</size><position>(125, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeYellowAspenC</sprite><size>(256, 256)</size><position>(124, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeBirch_LeaflessA</sprite><size>(256, 256)</size><position>(128, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeBirch_LeaflessB</sprite><size>(256, 256)</size><position>(125.5, 11.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeBirch_LeaflessC</sprite><size>(256, 256)</size><position>(123.5, 12.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeRedAspen_Immature</sprite><size>(256, 256)</size><position>(129.5, 8.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeYellowAspen_Immature</sprite><size>(256, 256)</size><position>(129.5, 8.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</modExtensions>
 	</ThingDef>
 </Defs>

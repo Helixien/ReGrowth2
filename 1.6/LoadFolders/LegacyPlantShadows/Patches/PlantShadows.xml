@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationRemove">
+		<xpath>/Defs/ThingDef[starts-with(defName,"RG_")]/modExtensions[count(li)=1 and li[@Class="ReGrowthCore.ShadowExtensionPlants"]] | /Defs/ThingDef[starts-with(defName,"RG_")]/modExtensions[count(li)&gt;1]/li[@Class="ReGrowthCore.ShadowExtensionPlants"]</xpath>
+	</Operation>
+</Patch>

@@ -284,5 +284,14 @@
 			<wildClusterWeight>25</wildClusterWeight>
 			<immatureGraphicPath>Things/Plant/_Immature/RG_TreeCornish_Immature</immatureGraphicPath>
 		</plant>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_TreeCornish</texPath><sprite>TreeCornishA</sprite><size>(256, 256)</size><position>(128, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCornish</texPath><sprite>TreeCornishB</sprite><size>(256, 256)</size><position>(131.5, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_TreeCornish</texPath><sprite>TreeCornish_Immature</sprite><size>(256, 256)</size><position>(122.5, 5.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</modExtensions>
 	</ThingDef>
 </Defs>

@@ -179,6 +179,17 @@
 			<pollutedGraphicPath>Things/Plant/_Polluted/RG_TreePine_Polluted</pollutedGraphicPath>
 			<immatureGraphicPath>Things/Plant/_Immature/RG_OrangeTreePine_Immature</immatureGraphicPath>
 		</plant>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_OrangeTreePine</texPath><sprite>OrangeTreePineA</sprite><size>(256, 256)</size><position>(127.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_OrangeTreePine</texPath><sprite>OrangeTreePineB</sprite><size>(256, 256)</size><position>(129, 2.5)</position></li>
+					<li><texPath>Things/Plant/RG_OrangeTreePine</texPath><sprite>OrangeTreePineC</sprite><size>(256, 256)</size><position>(127.5, 2.5)</position></li>
+					<li><texPath>Things/Plant/RG_OrangeTreePine</texPath><sprite>OrangeTreePine_Immature</sprite><size>(256, 256)</size><position>(129.5, 6.5)</position></li>
+					<li><texPath>Things/Plant/RG_OrangeTreePine</texPath><sprite>TreePine_Polluted</sprite><size>(256, 256)</size><position>(129.5, 3.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</modExtensions>
 	</ThingDef>
 	<ThingDef ParentName="TreeBase">
 		<defName>RG_Plant_BlueTreePine</defName>
@@ -205,6 +216,17 @@
 			<pollutedGraphicPath>Things/Plant/_Polluted/RG_BlueTreePine_Polluted</pollutedGraphicPath>
 			<immatureGraphicPath>Things/Plant/_Immature/RG_BlueTreePine_Immature</immatureGraphicPath>
 		</plant>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_BlueTreePine</texPath><sprite>BlueTreePineA</sprite><size>(256, 256)</size><position>(125.5, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_BlueTreePine</texPath><sprite>BlueTreePineB</sprite><size>(256, 256)</size><position>(126, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_BlueTreePine</texPath><sprite>BlueTreePineC</sprite><size>(256, 256)</size><position>(127, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_BlueTreePine</texPath><sprite>BlueTreePine_Immature</sprite><size>(256, 256)</size><position>(129.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_BlueTreePine</texPath><sprite>BlueTreePine_Polluted</sprite><size>(256, 256)</size><position>(127, 4.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</modExtensions>
 	</ThingDef>
 	<ThingDef ParentName="TreeBase">
 		<defName>RG_Plant_LargeTreePine</defName>
@@ -231,5 +253,16 @@
 			<pollutedGraphicPath>Things/Plant/_Polluted/RG_LargeTreePine_Polluted</pollutedGraphicPath>
 			<immatureGraphicPath>Things/Plant/_Immature/RG_LargeTreePine_Immature</immatureGraphicPath>
 		</plant>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<ShadowAnchor>
+					<li><texPath>Things/Plant/RG_LargeTreePine</texPath><sprite>LargeTreePineA</sprite><size>(256, 256)</size><position>(131.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_LargeTreePine</texPath><sprite>LargeTreePineB</sprite><size>(256, 256)</size><position>(124.5, 3.5)</position></li>
+					<li><texPath>Things/Plant/RG_LargeTreePine</texPath><sprite>LargeTreePineC</sprite><size>(256, 256)</size><position>(131, 4.5)</position></li>
+					<li><texPath>Things/Plant/RG_LargeTreePine</texPath><sprite>LargeTreePine_Immature</sprite><size>(256, 256)</size><position>(129.5, 5.5)</position></li>
+					<li><texPath>Things/Plant/RG_LargeTreePine</texPath><sprite>LargeTreePine_Polluted</sprite><size>(256, 256)</size><position>(131.5, 4.5)</position></li>
+				</ShadowAnchor>
+			</li>
+		</modExtensions>
 	</ThingDef>
 </Defs>

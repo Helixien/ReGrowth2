@@ -3,7 +3,7 @@
 layout(location = 0) in vec3 inPosition; // @vertex Position required
 layout(location = 3) in vec4 inUv0; // @vertex TexCoord0 required
 layout(location = 4) in vec4 inUv1; // @vertex TexCoord1 required
-layout(location = 1) out vec2 vUv;
+layout(location = 1) out vec3 vUv;
 
 layout(push_constant) uniform Push { mat4 modelMatrix; } push;
 layout(set = 0, binding = 0) uniform VertexUniforms
@@ -25,6 +25,14 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
 
 void main()
 {
+    vUv = vec3(inUv0.xy, inUv1.z);
+    if (inUv1.z < 0.0)
+    {
+        // Contact vertices are already on the ground. Ignore both sun and wind.
+        gl_Position = uVertex.ViewProj * push.modelMatrix * vec4(inPosition, 1.0);
+        return;
+    }
+
     // Keep the trunk fixed. Rotate the sprite's width across the cast direction,
     // so the canopy stays wide even when the sun is due east or west.
     vec2 castDir = uFragment.SunDir.xz;
@@ -36,5 +44,4 @@ void main()
     vec2 wind = sin(uMaterial._SwayHead * 0.15 + inUv1.xy * 4.0) * 0.1;
     ground += wind * inUv1.z;
     gl_Position = uVertex.ViewProj * push.modelMatrix * vec4(ground.x, 0.0, ground.y, 1.0);
-    vUv = inUv0.xy;
 }

@@ -33,7 +33,8 @@ namespace ReGrowthCore
             float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed, Thing thing)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (thing is Mineable && ShadowRenderer.TryGetSprite(thing, layer, material, out var plane))
+            if (thing is Mineable && ShadowRenderer.TryGetSprite(ShadowRenderer.SystemFor(thing, ShadowSystem.Boulders),
+                layer, material, out var plane))
                 BoulderShadow.Print(plane, thing.def.fillPercent);
         }
     }

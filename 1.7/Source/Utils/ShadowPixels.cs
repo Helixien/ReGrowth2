@@ -12,14 +12,15 @@ namespace ReGrowthCore
         internal static Color[] ReadBody(Texture2D texture, out int width, out int height) =>
             ReadRegion(texture, new Rect(0f, 0f, 1f, 1f), 256, false, out width, out height);
 
-        internal static Color[] ReadTrunk(Texture2D texture, Rect region, out int width, out int height)
+        internal static Color[] ReadTrunk(Texture2D texture, Rect region, out int width, out int height,
+            float? anchorY = null)
         {
             width = height = 0;
             if (!ValidRegion(region))
                 return null;
 
             const int limit = 512;
-            var pixels = ReadRegion(texture, region, limit, true, out width, out height);
+            var pixels = ReadRegion(texture, region, limit, true, out width, out height, anchorY);
             // Trees can lose their original pixels after packing. Sample the
             // same subregion on the plant page, never a composed pawn atlas.
             if (pixels != null || !TryTile(texture, ThingCategory.Plant, out var page, out var tile))
@@ -27,12 +28,12 @@ namespace ReGrowthCore
 
             var packed = new Rect(tile.x + region.x * tile.width, tile.y + region.y * tile.height,
                 region.width * tile.width, region.height * tile.height);
-            return ReadRegion(page, packed, limit, true, out width, out height);
+            return ReadRegion(page, packed, limit, true, out width, out height, anchorY);
         }
 
         // Read only the requested region and prefer a smaller mip for large retextures.
         private static Color[] ReadRegion(Texture2D texture, Rect region, int limit, bool lowerHalf,
-            out int width, out int height)
+            out int width, out int height, float? anchorY = null)
         {
             int mip = 0;
             int w = texture.width;
@@ -48,6 +49,13 @@ namespace ReGrowthCore
             width = Mathf.RoundToInt(region.xMax * w) - x;
             height = Mathf.RoundToInt(region.yMax * h) - y;
             int rows = lowerHalf ? height / 2 : height;
+            if (anchorY.HasValue && height >= 2)
+            {
+                // A manual anchor needs only a narrow band at the foot of the trunk.
+                int start = Mathf.Clamp((int)(anchorY.Value * height), 0, height - 2);
+                y += start;
+                rows = Math.Min(height - start, Math.Max(2, height / 64));
+            }
             if (width < 1 || rows < 2)
                 return null;
             try

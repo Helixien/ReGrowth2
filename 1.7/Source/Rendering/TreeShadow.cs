@@ -14,16 +14,52 @@ namespace ReGrowthCore
         private static readonly HashSet<Material> windMaterials = new();
 
         // One instance per Plant.Print. Snow reuses the most recent base quad.
-        // Only a successful base cast suppresses the vanilla shadow.
-        internal bool Printed { get; private set; }
+        // A requested growth threshold suppresses both shadows until it is met.
+        internal bool SkipVanilla { get; private set; }
+        private bool initialized;
+        private ShadowSystem system;
+        private ShadowExtensionPlants extension;
         private LayerSubMesh cast;
         private int castFirst;
         private float cropHeight;
+        private float contactScale;
 
-        internal void Print(in ShadowPlane quad, Plant plant, Vector2 size, Material source, bool snow, float rotation)
+        // Look up the extension once per Plant.Print, including multi-quad plants.
+        private void Select(Plant plant)
         {
+            initialized = true;
+            var enabled = ShadowRenderer.Active & ShadowSystem.TreePair;
+            if (enabled == ShadowSystem.None || !DebugViewSettings.drawShadows)
+                return;
+
+            bool tree = plant.def.plant.IsTree;
+            extension = plant.def.GetModExtension<ShadowExtensionPlants>();
+            bool low = extension?.isLowPlant ?? !tree;
+            if (!low)
+                system = enabled & ShadowSystem.TreeMask;
+            if ((enabled & ShadowSystem.Trees) == 0 || !(extension?.castRealisticShadow ?? tree))
+                return;
+
+            if (extension?.minimumGrowth is float minimum && plant.Growth < minimum)
+            {
+                SkipVanilla = true;
+                return;
+            }
+
+            system |= ShadowSystem.Trees;
+            if (tree && extension?.contactShadow != false)
+                contactScale = extension?.contactShadowScale ?? 1f;
+        }
+
+        internal void Print(MapDrawLayer layer, Material material, Plant plant, Vector2 size, Material source,
+            bool snow, float rotation)
+        {
+            if (!initialized)
+                Select(plant);
             if (!snow)
                 cast = null;
+            if (!ShadowRenderer.TryGetSprite(system, layer, material, out var quad))
+                return;
 
             bool maskOnly = rotation != 0f || (quad.System & ShadowSystem.Trees) == 0 || (snow && cast == null);
             if (maskOnly && (quad.System & ShadowSystem.TreeMask) == 0)
@@ -77,7 +113,7 @@ namespace ReGrowthCore
 
             var data = plant.def.graphicData.shadowData;
             float scale = plant.def.plant.visualSizeRange.LerpThroughRange(plant.Growth);
-            float height = Mathf.Clamp01((data?.volume.y ?? DefaultHeight) * scale);
+            float height = Mathf.Clamp01((extension?.shadowHeight ?? data?.volume.y ?? DefaultHeight) * scale);
             if (height <= 0f)
                 return false;
 
@@ -86,7 +122,8 @@ namespace ReGrowthCore
                 return false;
 
             // Use the actual printed corners and UV order, including mirrored atlas tiles.
-            var anchor = TreeShadowAnchor.Resolve(plant.def.graphicData.texPath, source, out bool crop);
+            var anchor = TreeShadowAnchor.Resolve(extension, plant.def.graphicData.texPath, source,
+                contactScale > 0f, out bool crop, out float trunkWidth);
             float rootU = anchor?.x ?? (0.5f + (data?.offset.x ?? 0f) * scale / size.x);
             float rootV = anchor?.y ?? (data?.offset.z < 0f
                 ? Mathf.Clamp(0.5f + data.offset.z * scale / size.y, 0f, 0.25f)
@@ -121,8 +158,26 @@ namespace ReGrowthCore
                 mesh.uvsChannelTwo.Add(new Vector3(vertex.x, vertex.z, exposure));
             }
             ShadowPlane.AddQuad(mesh);
-            Printed = true;
+            if (contactScale > 0f && trunkWidth > 0f)
+                PrintContact(mesh, rootX, rootZ, size.x * trunkWidth * contactScale);
+            SkipVanilla = true;
             return true;
+        }
+
+        // Add one stationary oval to the existing cast, sharing its color and stencil.
+        // Negative wind exposure tells the shader to use local ellipse coordinates.
+        private static void PrintContact(LayerSubMesh mesh, float x, float z, float width)
+        {
+            const float depthRatio = 0.45f;
+            for (int i = 0; i < 4; i++)
+            {
+                float u = i < 2 ? -1f : 1f;
+                float v = i == 1 || i == 2 ? 1f : -1f;
+                mesh.verts.Add(new Vector3(x + u * width * 0.5f, 0f, z + v * width * depthRatio * 0.5f));
+                mesh.uvs.Add(new Vector3(u, v, 0f));
+                mesh.uvsChannelTwo.Add(new Vector3(0f, 0f, -1f));
+            }
+            ShadowPlane.AddQuad(mesh);
         }
 
         // Snow has its own atlas tile, but no trunk. Reuse the base projection

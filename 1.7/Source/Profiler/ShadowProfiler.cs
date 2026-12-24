@@ -15,7 +15,7 @@ namespace ReGrowthCore
 
         private static readonly ShadowSystem[] allModes = [
             ShadowSystem.None, ShadowSystem.TreePair, ShadowSystem.Trees, ShadowSystem.TreeMask, ShadowSystem.Boulders,
-            ShadowSystem.Rocks, ShadowSystem.Pawns, ShadowSystem.Ancients, ShadowSystem.Exostriders,
+            ShadowSystem.Rocks, ShadowSystem.Pawns, ShadowSystem.Animals, ShadowSystem.Ancients, ShadowSystem.Exostriders,
             ShadowSystem.Walls, ShadowSystem.Doors, ShadowSystem.All
         ];
         internal static readonly Type SunLayer = typeof(SectionLayer).Assembly.GetType("Verse.SectionLayer_SunShadows", true);

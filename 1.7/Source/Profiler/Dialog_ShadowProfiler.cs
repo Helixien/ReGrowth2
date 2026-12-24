@@ -13,7 +13,7 @@ namespace ReGrowthCore
         private string notice;
         private bool stopRequested;
 
-        public override Vector2 InitialSize => new(844f, 654f);
+        public override Vector2 InitialSize => new(844f, 679f);
         public override bool IsDebug => true;
 
         internal Dialog_ShadowProfiler()

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
-	<!-- Find the vehicle group by its contents so changes to group order are harmless. -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/GenStepDef[defName="AncientJunkClusters"]/genStep/groups/li/things[AncientRustedCar and not(RG_AncientRustedHog)]</xpath>
 		<match Class="PatchOperationAdd">
