@@ -12,7 +12,8 @@ namespace ReGrowthCore
             ("Pawns", ShadowSystem.Pawns),
             ("Ancients", ShadowSystem.AncientStructures),
             ("Buildings", ShadowSystem.Buildings),
-            ("Torches", ShadowSystem.Torches)
+            // Keep the original save key for existing settings.
+            ("Torches", ShadowSystem.LightSources)
         ];
 
         internal ShadowSystem Selected { get; private set; } = ShadowSystem.Defaults;

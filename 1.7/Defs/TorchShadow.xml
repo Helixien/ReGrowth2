@@ -5,7 +5,7 @@
 		<shaderProgram>
 			<vertexShaderFileName>RG_TorchShadow.vert.glsl</vertexShaderFileName>
 			<fragmentShaderFileName>RG_TorchShadow.frag.glsl</fragmentShaderFileName>
-			<useTexture>false</useTexture>
+			<useTexture>true</useTexture>
 			<blendMode>MultiplyDestination</blendMode>
 			<depthTest>false</depthTest>
 			<depthWrite>false</depthWrite>
@@ -25,5 +25,30 @@
 		<defName>RG_TorchShadow</defName>
 		<resourcePath>ReGrowth/TorchShadow</resourcePath>
 		<shader>RG_TorchShadow</shader>
+	</MaterialDef>
+
+	<!-- Allow another overlapping light to shade the same pixels. Leave
+	     the tree, sun and indoor stencil bits and the map color untouched. -->
+	<ShaderDef>
+		<defName>RG_LightShadowReset</defName>
+		<shaderProgram>
+			<fragmentShaderFileName>StencilMask.frag.glsl</fragmentShaderFileName>
+			<useTexture>false</useTexture>
+			<depthTest>false</depthTest>
+			<depthWrite>false</depthWrite>
+			<colorWrite>false</colorWrite>
+			<cullMode>None</cullMode>
+			<stencilEnabled>true</stencilEnabled>
+			<stencilCompare>Always</stencilCompare>
+			<stencilPassOp>Replace</stencilPassOp>
+			<stencilRef>0</stencilRef>
+			<stencilWriteMask>8</stencilWriteMask>
+			<renderQueue>3175</renderQueue>
+		</shaderProgram>
+	</ShaderDef>
+	<MaterialDef>
+		<defName>RG_LightShadowReset</defName>
+		<resourcePath>ReGrowth/LightShadowReset</resourcePath>
+		<shader>RG_LightShadowReset</shader>
 	</MaterialDef>
 </Defs>

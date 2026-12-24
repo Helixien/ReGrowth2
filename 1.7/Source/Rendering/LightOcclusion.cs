@@ -1,3 +1,4 @@
+using RimWorld;
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
@@ -8,10 +9,18 @@ namespace ReGrowthCore
 {
     // Full-height blockers cast to the edge of the light, unlike a piece of
     // furniture. Keep the geometry relative to the flame and reuse it until
-    // a wall, door, fog boundary or the torch's range changes.
-    internal sealed class TorchOcclusion
+    // a wall, door, roof, fog boundary or the source's range changes.
+    internal sealed class LightOcclusion
     {
-        private static readonly ConditionalWeakTable<Thing, TorchOcclusion> cache = new();
+        private static readonly ConditionalWeakTable<Thing, LightOcclusion> cache = new();
+
+        private static readonly int floorId = Shader.PropertyToID("_MainTex");
+        internal readonly record struct FloorTile(IntVec3 Delta, int Index, float Falloff);
+        internal readonly List<FloorTile> Floor = new();
+        internal int Width => width;
+        internal bool Overlaps { get; private set; }
+        internal LightShadowMotion Motion;
+        private Texture2D floorMask;
 
         private const byte Hidden = 0;
         private const byte Closed = 3;
@@ -29,15 +38,17 @@ namespace ReGrowthCore
         private bool hasShadow;
 
         // Only used while rebuilding on the map drawing thread.
+        private Color32[] pixels;
+        private bool upload;
         private static readonly Queue<int> frontier = new();
         private static readonly List<Vector2> intervals = new();
         private static readonly List<Vector3> vertices = new();
         private static readonly List<Color32> colors = new();
         private static readonly List<int> indices = new();
 
-        internal static TorchOcclusion For(Thing torch, float radius, Vector3 offset)
+        internal static LightOcclusion For(Thing source, float radius, Vector3 offset)
         {
-            var result = cache.GetOrCreateValue(torch);
+            var result = cache.GetOrCreateValue(source);
             if (result.radius != radius)
             {
                 result.radius = radius;
@@ -59,12 +70,38 @@ namespace ReGrowthCore
         internal static void Clear()
         {
             foreach (var entry in cache)
+            {
                 if (entry.Value.mesh != null)
                     UnityEngine.Object.Destroy(entry.Value.mesh);
+                if (entry.Value.floorMask != null)
+                    UnityEngine.Object.Destroy(entry.Value.floorMask);
+            }
             cache.Clear();
         }
 
-        internal void SetCell(IntVec3 delta, bool visible, bool blocked)
+        internal void Prepare(Map map, IntVec3 source, bool roofed)
+        {
+            int count = GenRadial.NumCellsInRadius(radius);
+            for (int i = 1; i < count; i++)
+            {
+                var delta = GenRadial.RadialPattern[i];
+                var cell = source + delta;
+                // A roof edge limits the floor without casting a wall-shaped shadow.
+                bool visible = cell.InBounds(map) && !cell.Fogged(map) && map.roofGrid.Roofed(cell) == roofed;
+                var building = visible ? map.edificeGrid[cell] : null;
+                bool blocked = building is Building_Door door ? !door.Open : building?.def.blockLight == true;
+                SetCell(delta, visible, blocked);
+            }
+
+            if (dirty)
+            {
+                Rebuild(count);
+                LightMix.Invalidate();
+                dirty = false;
+            }
+        }
+
+        private void SetCell(IntVec3 delta, bool visible, bool blocked)
         {
             int index = center + delta.z * width + delta.x;
             byte next = !visible ? Hidden : blocked ? Closed : Open;
@@ -77,11 +114,6 @@ namespace ReGrowthCore
 
         internal bool Draw(Vector3 origin, Material material, MaterialPropertyBlock light)
         {
-            if (dirty)
-            {
-                Rebuild();
-                dirty = false;
-            }
             if (!hasShadow)
                 return false;
 
@@ -90,10 +122,10 @@ namespace ReGrowthCore
             return true;
         }
 
-        private void Rebuild()
+        private void Rebuild(int count)
         {
             // A solid wall between two sealed rooms should never darken the
-            // other room. Only shade floor connected to this torch by open cells.
+            // other room. Only shade floor connected to this source by open cells.
             for (int i = 0; i < cells.Length; i++)
                 if (cells[i] == Reached)
                     cells[i] = Open;
@@ -108,6 +140,7 @@ namespace ReGrowthCore
                 Visit(index - width);
             }
 
+            UpdateFloor(count);
             vertices.Clear();
             colors.Clear();
             indices.Clear();
@@ -122,12 +155,76 @@ namespace ReGrowthCore
             hasShadow = indices.Count != 0;
             if (!hasShadow)
                 return;
-            mesh ??= new Mesh { name = "ReGrowth torch wall shadows" };
+            mesh ??= new Mesh { name = "ReGrowth light wall shadows" };
             mesh.Clear();
             mesh.SetVertices(vertices);
             mesh.SetColors(colors);
             mesh.SetTriangles(indices, 0);
         }
+
+        // The same connected cells select nearby casters and clip their projected
+        // shadows. A pawn or piece of furniture can cast well beyond its own tile.
+        private void UpdateFloor(int count)
+        {
+            if (floorMask == null || floorMask.width != width)
+            {
+                if (floorMask != null)
+                    UnityEngine.Object.Destroy(floorMask);
+                floorMask = new Texture2D(width, width, TextureFormat.RGBA32, false, true)
+                {
+                    name = "ReGrowth light floor",
+                    filterMode = FilterMode.Bilinear
+                };
+            }
+
+            if (pixels == null || pixels.Length != cells.Length)
+                pixels = new Color32[cells.Length];
+            Array.Clear(pixels);
+            Floor.Clear();
+            // Keep the original nearest-first draw order. The source's own tile
+            // can receive a shadow but is never a caster for this light.
+            for (int i = 0; i < count; i++)
+            {
+                var delta = GenRadial.RadialPattern[i];
+                int index = center + delta.z * width + delta.x;
+                if (cells[index] != Reached)
+                    continue;
+                // Use the game's unobstructed glow curve for the share. The
+                // flood starts at distance 1 and charges 1.41 per diagonal.
+                int x = Math.Abs(delta.x);
+                int z = Math.Abs(delta.z);
+                float distance = 1f + Math.Max(x, z) + 0.41f * Math.Min(x, z);
+                float falloff = 0.6f * Mathf.Max(0f, 1f - distance / radius) + 0.4f / (distance * distance);
+                Floor.Add(new FloorTile(delta, index, falloff));
+            }
+            upload = true;
+        }
+
+        // Alpha clips at walls and roof edges. Red stores the fraction of light
+        // this source can remove. Only upload a changed mask.
+        internal void UpdateShares(Map map, IntVec3 source, float intensity)
+        {
+            bool overlaps = false;
+            foreach (var tile in Floor)
+            {
+                int index = map.cellIndices.CellToIndex(source + tile.Delta);
+                float share = LightMix.Share(index, intensity * tile.Falloff, ref overlaps);
+                byte value = (byte)Mathf.RoundToInt(255f * share);
+                if (pixels[tile.Index].r != value)
+                    upload = true;
+                pixels[tile.Index] = new Color32(value, 0, 0, 255);
+            }
+
+            if (upload)
+            {
+                floorMask.SetPixels32(pixels);
+                floorMask.Apply(false, false);
+                upload = false;
+            }
+            Overlaps = overlaps;
+        }
+
+        internal void Bind(MaterialPropertyBlock light) => light.SetTexture(floorId, floorMask);
 
         private void Visit(int index)
         {

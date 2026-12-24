@@ -20,6 +20,7 @@ namespace ReGrowthCore
     {
         public static MaterialDef RG_RockShadowStencil;
         public static MaterialDef RG_TorchShadow;
+        public static MaterialDef RG_LightShadowReset;
         public static ShaderDef RG_TreeShadow;
         public static ShaderDef RG_TreeShadowMask;
         public static ShaderDef RG_BoulderShadow;

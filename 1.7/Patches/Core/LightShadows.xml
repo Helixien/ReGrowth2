@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!-- An empty LightShadowExtension gives a building with CompGlower steady shadows.
+	     Open flames move and flicker by default. Set flickers explicitly to override
+	     brightness variation independently. Speed 1 is normal, 0 stops movement.
+	     Wind affects enabled animation only when the light source is unroofed. -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="TorchLamp"]</xpath>
+		<value>
+			<li Class="ReGrowthCore.LightShadowExtension">
+				<isOpenFlame>true</isOpenFlame>
+				<flickers>true</flickers>
+				<movementSpeed>1</movementSpeed>
+				<affectedByWind>true</affectedByWind>
+			</li>
+		</value>
+	</Operation>
+</Patch>

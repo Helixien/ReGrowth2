@@ -19,7 +19,7 @@ namespace ReGrowthCore
         Exostriders = 64,
         Walls = 128,
         Doors = 256,
-        Torches = 512,
+        LightSources = 512,
         TreePair = Trees | TreeMask,
         AncientStructures = Ancients | Exostriders,
         Buildings = Walls | Doors,
@@ -27,7 +27,7 @@ namespace ReGrowthCore
         SunLayer = Rocks | Structures,
         Sprites = TreePair | Boulders,
         Defaults = SunLayer | Sprites | Pawns,
-        All = Defaults | Torches
+        All = Defaults | LightSources
     }
 
     internal static class ShadowRenderer
@@ -47,8 +47,8 @@ namespace ReGrowthCore
                 var next = Configured & value;
                 if (Enabled(ShadowSystem.TreePair) && (next & ShadowSystem.TreePair) == 0)
                     TreeShadow.StopWind();
-                if (Enabled(ShadowSystem.Torches) && (next & ShadowSystem.Torches) == 0)
-                    TorchOcclusion.Clear();
+                if (Enabled(ShadowSystem.LightSources) && (next & ShadowSystem.LightSources) == 0)
+                    LightShadow.Clear();
                 mode = value;
                 Active = next;
             }
