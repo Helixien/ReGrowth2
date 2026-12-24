@@ -19,6 +19,7 @@ namespace ReGrowthCore
             (ShadowSystem.TreePair, typeof(Plant_Print_Patch)),
             (ShadowSystem.Boulders, typeof(Graphic_Print_BoulderShadow_Patch)),
             (ShadowSystem.Sprites, typeof(SkyManager_SkyManagerUpdate_Patch)),
+            (ShadowSystem.Torches, typeof(MapDrawer_DrawMapMesh_Patch)),
             (ShadowSystem.All, typeof(ShadowLoad_Patch))
         ];
 

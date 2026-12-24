@@ -11,17 +11,18 @@ namespace ReGrowthCore
             ("Trees", ShadowSystem.TreePair),
             ("Pawns", ShadowSystem.Pawns),
             ("Ancients", ShadowSystem.AncientStructures),
-            ("Buildings", ShadowSystem.Buildings)
+            ("Buildings", ShadowSystem.Buildings),
+            ("Torches", ShadowSystem.Torches)
         ];
 
-        internal ShadowSystem Selected { get; private set; } = ShadowSystem.All;
+        internal ShadowSystem Selected { get; private set; } = ShadowSystem.Defaults;
 
         public override void ExposeData()
         {
             foreach (var (name, systems) in options)
             {
                 bool enabled = (Selected & systems) != 0;
-                Scribe_Values.Look(ref enabled, name, true);
+                Scribe_Values.Look(ref enabled, name, (ShadowSystem.Defaults & systems) != 0);
                 Set(systems, enabled);
             }
         }
@@ -48,7 +49,7 @@ namespace ReGrowthCore
                 Selected = saved.Selected;
         }
 
-        public override void Reset() => Selected = ShadowSystem.All;
+        public override void Reset() => Selected = ShadowSystem.Defaults;
 
         public override void ApplySettings()
         {

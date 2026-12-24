@@ -12,4 +12,6 @@
 	<RG_RealisticShadows.Ancients.Desc>Match shadows to ancient structures, wrecks and exostrider remains. Add shadows to ancient razor wire.</RG_RealisticShadows.Ancients.Desc>
 	<RG_RealisticShadows.Buildings>Enable building shadows</RG_RealisticShadows.Buildings>
 	<RG_RealisticShadows.Buildings.Desc>Match shadows to walls, wooden fences and doors. Shadows follow connected rails and moving door panels.</RG_RealisticShadows.Buildings.Desc>
+	<RG_RealisticShadows.Torches>Enable torchlight shadows (experimental)</RG_RealisticShadows.Torches>
+	<RG_RealisticShadows.Torches.Desc>Lit standing torches cast shadows from nearby objects and standing humanlike pawns. The effect is strongest indoors and at night. This visual effect does not change gameplay lighting.</RG_RealisticShadows.Torches.Desc>
 </LanguageData>

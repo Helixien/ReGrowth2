@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ShaderDef>
+		<defName>RG_TorchShadow</defName>
+		<shaderProgram>
+			<vertexShaderFileName>RG_TorchShadow.vert.glsl</vertexShaderFileName>
+			<fragmentShaderFileName>RG_TorchShadow.frag.glsl</fragmentShaderFileName>
+			<useTexture>false</useTexture>
+			<blendMode>MultiplyDestination</blendMode>
+			<depthTest>false</depthTest>
+			<depthWrite>false</depthWrite>
+			<cullMode>Back</cullMode>
+			<!-- Reuse the sun's secondary shadow bit (8) after its pass. Indoor
+			     masks set bit 4, so leave it alone. Respect protected tree pixels (32). -->
+			<stencilEnabled>true</stencilEnabled>
+			<stencilCompare>Greater</stencilCompare>
+			<stencilPassOp>Replace</stencilPassOp>
+			<stencilRef>8</stencilRef>
+			<stencilReadMask>40</stencilReadMask>
+			<stencilWriteMask>8</stencilWriteMask>
+			<renderQueue>3175</renderQueue>
+		</shaderProgram>
+	</ShaderDef>
+	<MaterialDef>
+		<defName>RG_TorchShadow</defName>
+		<resourcePath>ReGrowth/TorchShadow</resourcePath>
+		<shader>RG_TorchShadow</shader>
+	</MaterialDef>
+</Defs>

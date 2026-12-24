@@ -19,13 +19,15 @@ namespace ReGrowthCore
         Exostriders = 64,
         Walls = 128,
         Doors = 256,
+        Torches = 512,
         TreePair = Trees | TreeMask,
         AncientStructures = Ancients | Exostriders,
         Buildings = Walls | Doors,
         Structures = AncientStructures | Buildings,
         SunLayer = Rocks | Structures,
         Sprites = TreePair | Boulders,
-        All = SunLayer | Sprites | Pawns
+        Defaults = SunLayer | Sprites | Pawns,
+        All = Defaults | Torches
     }
 
     internal static class ShadowRenderer

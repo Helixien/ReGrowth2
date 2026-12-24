@@ -114,12 +114,21 @@ namespace ReGrowthCore
                 outline.PrintSprite(mesh, thing.TrueCenter() + offset, rotation, size, flip, height, fade);
         }
 
+        private Matrix4x4 Transform(Vector3 position)
+        {
+            position.y = AltitudeLayer.Shadows.AltitudeFor();
+            return Matrix4x4.TRS(position, rotation, new Vector3(size.x, 1f, size.y));
+        }
+
+        public void DrawLocal(Vector3 center, float height, Material material, MaterialPropertyBlock light)
+        {
+            Graphics.DrawMesh(outline.GetMesh(height, true, flip), Transform(center + offset),
+                material, 0, null, 0, light);
+        }
+
         public void Draw(Vector3 position, float height, bool fade, bool addOffset)
         {
-            if (addOffset)
-                position += offset;
-            position.y = AltitudeLayer.Shadows.AltitudeFor();
-            var transform = Matrix4x4.TRS(position, rotation, new Vector3(size.x, 1f, size.y));
+            var transform = Transform(addOffset ? position + offset : position);
             Graphics.DrawMesh(outline.GetMesh(height, fade, flip), transform,
                 fade ? MatBases.SunShadowFade : MatBases.SunShadow, 0);
         }
