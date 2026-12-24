@@ -7,7 +7,7 @@ using Verse;
 
 namespace ReGrowthCore
 {
-    internal sealed class RockShadowAtlas
+    internal sealed class ShadowAtlas
     {
         private const int MaxSamplesPerSide = 128;
         private const float CornerFillerOffset = 0.09f;
@@ -24,13 +24,13 @@ namespace ReGrowthCore
 
         // Retextures can share the same def and path. Cache by the actual texture
         // without keeping a replaced texture alive.
-        private static readonly ConditionalWeakTable<Texture2D, RockShadowAtlas> atlasCache = new();
-        private readonly Dictionary<(Rect uv, FilledCorners corners), RockShadowOutline> outlineCache = new();
+        private static readonly ConditionalWeakTable<Texture2D, ShadowAtlas> atlasCache = new();
+        private readonly Dictionary<(Rect uv, FilledCorners corners), ShadowOutline> outlineCache = new();
         private readonly BitArray opaquePixels;
         private readonly int width;
         private readonly int height;
 
-        private RockShadowAtlas(Texture2D texture)
+        private ShadowAtlas(Texture2D texture)
         {
             width = texture.width;
             height = texture.height;
@@ -49,28 +49,28 @@ namespace ReGrowthCore
             }
             catch (Exception ex)
             {
-                Log.Warning($"[ReGrowth] Could not read rock atlas '{texture.name}'. Using vanilla shadows. {ex.Message}");
+                Log.Warning($"[ReGrowth] Could not read shadow texture '{texture.name}'. Using vanilla shadows. {ex.Message}");
             }
         }
 
-        public static RockShadowOutline GetOutline(Thing rock, Graphic_Linked graphic)
+        public static ShadowOutline GetOutline(Thing rock, Graphic_Linked graphic)
         {
             // MatSingleFor includes the current neighbor links and atlas padding.
             var outline = ForMaterial(graphic.MatSingleFor(rock), rock, graphic);
             // Interior wall and rock tiles can keep the cheaper built-in cell shadow.
-            return outline == RockShadowOutline.Rectangle ? null : outline;
+            return outline == ShadowOutline.Rectangle ? null : outline;
         }
 
-        public static RockShadowOutline ForMaterial(Material material, Thing rock = null, Graphic_Linked graphic = null)
+        public static ShadowOutline ForMaterial(Material material, Thing rock = null, Graphic_Linked graphic = null)
         {
             if (material?.mainTexture is not Texture2D texture)
                 return null;
 
             var uv = new Rect(material.mainTextureOffset, material.mainTextureScale);
-            if (!(uv.width > 0f && uv.height > 0f && uv.xMin >= 0f && uv.yMin >= 0f && uv.xMax <= 1f && uv.yMax <= 1f))
+            if (!ShadowPixels.ValidRegion(uv))
                 return null;
 
-            var atlas = atlasCache.GetValue(texture, static key => new RockShadowAtlas(key));
+            var atlas = atlasCache.GetValue(texture, static key => new ShadowAtlas(key));
             if (atlas.opaquePixels == null)
                 return null;
 
@@ -171,7 +171,7 @@ namespace ReGrowthCore
             return corners;
         }
 
-        private RockShadowOutline CreateOutline(Rect uv, FilledCorners corners)
+        private ShadowOutline CreateOutline(Rect uv, FilledCorners corners)
         {
             int size = Math.Clamp((int)Math.Round(Math.Max(width * uv.width, height * uv.height)), 8, MaxSamplesPerSide);
             var solid = new bool[size * size];
@@ -184,7 +184,7 @@ namespace ReGrowthCore
                     solid[y * size + x] = IsOpaque(uv, u, v) || IsCornerFilled(u, v, corners);
                 }
             }
-            return RockShadowOutline.Trace(solid, size);
+            return ShadowOutline.Trace(solid, size);
         }
 
         private static bool IsCornerFilled(float u, float v, FilledCorners corners)

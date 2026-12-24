@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+	<RG_RealisticShadows.Rocks>Enable realistic Rock shadows</RG_RealisticShadows.Rocks>
+	<RG_RealisticShadows.Rocks.Desc>Follow the visible edges of natural rock and ore tiles.</RG_RealisticShadows.Rocks.Desc>
+	<RG_RealisticShadows.Boulders>Enable Boulder shadows</RG_RealisticShadows.Boulders>
+	<RG_RealisticShadows.Boulders.Desc>Cast shadows from the shape of each ReGrowth boulder.</RG_RealisticShadows.Boulders.Desc>
+	<RG_RealisticShadows.Trees>Enable Tree Shadows</RG_RealisticShadows.Trees>
+	<RG_RealisticShadows.Trees.Desc>Match tree shadows to the artwork and wind. Tree and boulder shadows can fall on dwarf palms, which keep their usual shadows. Other trees stay unshaded.</RG_RealisticShadows.Trees.Desc>
+	<RG_RealisticShadows.Pawns>Enable Pawn shadows</RG_RealisticShadows.Pawns>
+	<RG_RealisticShadows.Pawns.Desc>Use each humanlike pawn’s body type and keep the usual shadow fade.</RG_RealisticShadows.Pawns.Desc>
+	<RG_RealisticShadows.Ancients>Enable ancient structure shadows</RG_RealisticShadows.Ancients>
+	<RG_RealisticShadows.Ancients.Desc>Match existing shadows to ancient structures, wrecks and exostrider remains.</RG_RealisticShadows.Ancients.Desc>
+	<RG_RealisticShadows.Buildings>Enable building shadows</RG_RealisticShadows.Buildings>
+	<RG_RealisticShadows.Buildings.Desc>Match shadows to walls and doors, including moving door panels.</RG_RealisticShadows.Buildings.Desc>
+</LanguageData>

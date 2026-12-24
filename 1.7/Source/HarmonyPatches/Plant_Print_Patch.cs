@@ -76,15 +76,7 @@ namespace ReGrowthCore
             Plant plant, ref bool printed, Material source, bool baseSprite)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (!TreeShadowProfiler.UsePrototype || !plant.def.plant.IsTree || !DebugViewSettings.drawShadows)
-                return;
-
-            bool maskOnly = !baseSprite || rotation != 0f;
-            var sample = TreeShadowProfiler.Recording;
-            long start = sample == null ? 0 : Stopwatch.GetTimestamp();
-            bool cast = TreeShadow.TryPrint(layer, plant, size, material, source, maskOnly);
-            sample?.RecordShadow(start, cast, maskOnly);
-            printed |= cast;
+            printed |= ShadowRenderer.PrintSprite(plant, layer, material, size, source, baseSprite && rotation == 0f);
         }
 
         private static void PrintFallbackShadow(SectionLayer layer, Vector3 center, Vector3 volume, Rot4 rotation,
@@ -93,12 +85,12 @@ namespace ReGrowthCore
             if (printed)
                 return;
 
-            var sample = TreeShadowProfiler.Recording;
+            var sample = ShadowProfiling.Building;
             bool measure = sample != null && plant.def.plant.IsTree && DebugViewSettings.drawShadows;
             long start = measure ? Stopwatch.GetTimestamp() : 0;
             Printer_Shadow.PrintShadow(layer, center, volume, rotation);
             if (measure)
-                sample.RecordShadow(start, true);
+                sample.RecordVanillaTree(start);
         }
     }
 }

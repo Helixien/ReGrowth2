@@ -65,28 +65,9 @@ namespace ReGrowthCore
             if (texture == null)
                 return null;
 
-            int mip = 0;
-            int w = texture.width;
-            int h = texture.height;
-            while (mip + 1 < texture.mipmapCount && Math.Min(w, h) > 256)
-            {
-                w >>= 1;
-                h >>= 1;
-                mip++;
-            }
-            if (w < 2 || h < 2)
+            var pixels = ShadowPixels.Read(texture, new Rect(0, 0, 1, 1), 256, false, out int w, out int h);
+            if (pixels == null || w < 2)
                 return null;
-
-            Color[] pixels;
-            try
-            {
-                pixels = texture.GetPixels(0, 0, w, h, mip);
-            }
-            catch (Exception ex) when (ex is InvalidOperationException or IndexOutOfRangeException)
-            {
-                // Some texture loaders release CPU pixels. Keep the original shadow.
-                return null;
-            }
 
             int bottom = Array.FindIndex(pixels, p => p.a >= AlphaCutoff);
             int top = Array.FindLastIndex(pixels, p => p.a >= AlphaCutoff);

@@ -34,12 +34,13 @@ namespace ReGrowthCore
             // The vacuum barrier has an invisible field in some orientations.
             // Its visible frame is drawn separately by Building_SupportedDoor.
             return known && (door is Building_VacBarrier
-                || RockShadowAtlas.ForMaterial(door.Graphic?.MatAt(door.Rotation, door)) != null);
+                || ShadowAtlas.ForMaterial(door.Graphic?.MatAt(door.Rotation, door)) != null);
         }
 
         public static bool Visible(Building_Door door)
         {
-            return DebugViewSettings.drawShadows && door.Spawned && door.Map == Find.CurrentMap
+            return ShadowRenderer.SystemFor(door, ShadowSystem.Doors) != ShadowSystem.None && DebugViewSettings.drawShadows
+                && door.Spawned && door.Map == Find.CurrentMap
                 && door.Map.Biome?.disableShadows != true && !door.Position.Fogged(door.Map);
         }
     }
@@ -90,13 +91,14 @@ namespace ReGrowthCore
             else if (!DoorShadow.CanDraw(door))
                 return fallback;
 
-            var outline = RockShadowAtlas.ForMaterial(material);
+            var outline = ShadowAtlas.ForMaterial(material);
             if (outline == null)
                 return fallback;
 
             transform.m13 = AltitudeLayer.Shadows.AltitudeFor();
             var shadow = outline.GetMesh(height, fade, mesh == MeshPool.plane10Flip);
             Graphics.DrawMesh(shadow, transform, fade ? MatBases.SunShadowFade : MatBases.SunShadow, layer);
+            ShadowProfiling.Drawing?.RecordDraw(ShadowSystem.Doors);
             return null;
         }
     }
@@ -134,7 +136,10 @@ namespace ReGrowthCore
             if (thing is Building_Door door && door.def.staticSunShadowHeight > 0f
                 && DoorShadow.Visible(door) && DoorShadow.CanDraw(door)
                 && StructureShadow.TryGet(door, graphic, facing, angle, out var shadow))
+            {
                 shadow.Draw(position, door.def.staticSunShadowHeight, false, true);
+                ShadowProfiling.Drawing?.RecordDraw(ShadowSystem.Doors);
+            }
         }
     }
 }

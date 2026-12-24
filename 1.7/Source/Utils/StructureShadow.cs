@@ -7,13 +7,13 @@ namespace ReGrowthCore
 {
     internal readonly struct StructureShadow
     {
-        private readonly RockShadowOutline outline;
+        private readonly ShadowOutline outline;
         private readonly Quaternion rotation;
         private readonly Vector2 size;
         private readonly bool flip;
         private readonly Vector3 offset;
 
-        private StructureShadow(RockShadowOutline outline, Quaternion rotation, Vector2 size, bool flip, Vector3 offset)
+        private StructureShadow(ShadowOutline outline, Quaternion rotation, Vector2 size, bool flip, Vector3 offset)
         {
             this.outline = outline;
             this.rotation = rotation;
@@ -22,24 +22,29 @@ namespace ReGrowthCore
             this.offset = offset;
         }
 
-        public static bool AppliesTo(ThingDef def)
+        public static ShadowSystem SystemFor(ThingDef def)
         {
             if (def.category != ThingCategory.Building || def.building?.isNaturalRock == true)
-                return false;
+                return ShadowSystem.None;
 
             var data = def.graphicData;
             if (def.IsWall || (data != null && data.Linked
                 && ((data.linkFlags & (LinkFlags.Wall | LinkFlags.BurrowWall)) != 0
                     || def.defName?.EndsWith("Wall", StringComparison.OrdinalIgnoreCase) == true)))
-                return true;
+                return ShadowSystem.Walls;
+
+            if (!ShadowRenderer.Enabled(ShadowSystem.AncientStructures))
+                return ShadowSystem.None;
 
             // Include prefixed mod definitions, wreck variants and the Biotech exostrider.
             static bool Contains(string value, string token) =>
                 value?.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0;
 
-            return Contains(def.defName, "Ancient") || Contains(def.defName, "Exostrider")
+            if (Contains(def.defName, "Exostrider"))
+                return ShadowSystem.Exostriders;
+            return Contains(def.defName, "Ancient")
                 || Contains(def.defName, "Wreck") || Contains(data?.texPath, "/Ruins/")
-                || Contains(data?.texPath, "/Ancient/");
+                || Contains(data?.texPath, "/Ancient/") ? ShadowSystem.Ancients : ShadowSystem.None;
         }
 
         public static bool TryGet(Thing thing, Graphic graphic, Rot4 facing, float extraRotation,
@@ -64,7 +69,7 @@ namespace ReGrowthCore
 
             if (graphic is Graphic_Linked linked)
             {
-                var linkedOutline = RockShadowAtlas.GetOutline(thing, linked);
+                var linkedOutline = ShadowAtlas.GetOutline(thing, linked);
                 if (linkedOutline == null)
                     return false;
                 shadow = new StructureShadow(linkedOutline, Quaternion.identity, Vector2.one, false, Vector3.zero);
@@ -73,7 +78,7 @@ namespace ReGrowthCore
 
             // Match Graphic.Print: directional artwork switches width and depth
             // when facing sideways, while a single sprite rotates as a whole.
-            var outline = RockShadowAtlas.ForMaterial(graphic.MatAt(facing, thing));
+            var outline = ShadowAtlas.ForMaterial(graphic.MatAt(facing, thing));
             var size = graphic.drawSize;
             if (outline == null || size.x <= 0f || size.y <= 0f)
                 return false;

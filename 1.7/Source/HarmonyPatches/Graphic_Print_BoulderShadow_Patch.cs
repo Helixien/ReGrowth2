@@ -1,8 +1,6 @@
 using HarmonyLib;
 using RimWorld;
-using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Reflection.Emit;
 using UnityEngine;
 using Verse;
@@ -35,18 +33,8 @@ namespace ReGrowthCore
             float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed, Thing thing)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (thing is not Mineable || !TreeShadowProfiler.UsePrototype || !DebugViewSettings.drawShadows)
-                return;
-
-            var def = thing.def;
-            if (def.defName?.StartsWith("RG_BoulderRock", StringComparison.Ordinal) != true
-                || def.staticSunShadowHeight > 0f || def.graphicData?.shadowData != null)
-                return;
-
-            var sample = TreeShadowProfiler.Recording;
-            long start = sample == null ? 0 : Stopwatch.GetTimestamp();
-            bool cast = BoulderShadow.TryPrint(layer, material, Mathf.Clamp01(def.fillPercent));
-            sample?.RecordBoulder(start, cast);
+            if (thing is Mineable)
+                ShadowRenderer.PrintSprite(thing, layer, material, size);
         }
     }
 }

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="ReGrowthCore.ReGrowthCore_RealisticShadows">
+		<id>RG_ReGrowthCore_RealisticShadows</id>
+		<category>RG_RealisticShadows</category>
+		<order>0</order>
+	</Operation>
+</Patch>

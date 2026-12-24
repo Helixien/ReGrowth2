@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ModSettingsFramework.ModOptionCategoryDef ParentName="RG_ModOptionsBase">
+		<defName>RG_RealisticShadows</defName>
+		<label>Realistic Shadows</label>
+		<order>42</order>
+	</ModSettingsFramework.ModOptionCategoryDef>
+</Defs>

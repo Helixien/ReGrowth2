@@ -1,0 +1,59 @@
+using ModSettingsFramework;
+using Verse;
+
+namespace ReGrowthCore
+{
+    public sealed class ReGrowthCore_RealisticShadows : PatchOperationWorker
+    {
+        private static readonly (string name, ShadowSystem systems)[] options = [
+            ("Rocks", ShadowSystem.Rocks),
+            ("Boulders", ShadowSystem.Boulders),
+            ("Trees", ShadowSystem.TreePair),
+            ("Pawns", ShadowSystem.Pawns),
+            ("Ancients", ShadowSystem.AncientStructures),
+            ("Buildings", ShadowSystem.Buildings)
+        ];
+
+        internal ShadowSystem Selected { get; private set; } = ShadowSystem.All;
+
+        public override void ExposeData()
+        {
+            foreach (var (name, systems) in options)
+            {
+                bool enabled = (Selected & systems) != 0;
+                Scribe_Values.Look(ref enabled, name, true);
+                Set(systems, enabled);
+            }
+        }
+
+        public override void DoSettings(ModSettingsContainer container, Listing_Standard list)
+        {
+            foreach (var (name, systems) in options)
+            {
+                string key = "RG_RealisticShadows." + name;
+                bool enabled = (Selected & systems) != 0;
+                DoCheckbox(list, key.Translate(), ref enabled, (key + ".Desc").Translate());
+                Set(systems, enabled);
+            }
+        }
+
+        private void Set(ShadowSystem systems, bool enabled)
+        {
+            Selected = enabled ? Selected | systems : Selected & ~systems;
+        }
+
+        public override void CopyFrom(PatchOperationWorker other)
+        {
+            if (other is ReGrowthCore_RealisticShadows saved)
+                Selected = saved.Selected;
+        }
+
+        public override void Reset() => Selected = ShadowSystem.All;
+
+        public override void ApplySettings()
+        {
+            base.ApplySettings();
+            ShadowRenderer.Configure(Selected);
+        }
+    }
+}

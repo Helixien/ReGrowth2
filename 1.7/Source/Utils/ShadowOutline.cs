@@ -4,7 +4,7 @@ using Verse;
 
 namespace ReGrowthCore
 {
-    internal sealed class RockShadowOutline
+    internal sealed class ShadowOutline
     {
         // Two vertices per point must fit in a 16-bit mesh for a 17x17 section.
         private const int MaxPointsPerCell = 96;
@@ -16,15 +16,15 @@ namespace ReGrowthCore
 
         private readonly Vector2[][] contours;
         private Dictionary<(byte height, bool fade, bool flip), Mesh> meshes;
-        public static readonly RockShadowOutline Rectangle = new(
+        public static readonly ShadowOutline Rectangle = new(
             [[Vector2.zero, Vector2.up, Vector2.one, Vector2.right]]);
 
-        private RockShadowOutline(Vector2[][] contours)
+        private ShadowOutline(Vector2[][] contours)
         {
             this.contours = contours;
         }
 
-        public static RockShadowOutline Trace(bool[] solid, int size)
+        public static ShadowOutline Trace(bool[] solid, int size)
         {
             // A fully opaque sprite can still be larger than its vanilla shadow box.
             if (System.Array.IndexOf(solid, false) < 0)
@@ -41,7 +41,7 @@ namespace ReGrowthCore
             return null;
         }
 
-        private static bool TryTrace(bool[] solid, int size, float tolerance, out RockShadowOutline outline)
+        private static bool TryTrace(bool[] solid, int size, float tolerance, out ShadowOutline outline)
         {
             outline = null;
             int stride = size + 1;
@@ -71,7 +71,7 @@ namespace ReGrowthCore
             }
 
             if (contours.Count > 0)
-                outline = new RockShadowOutline(contours.ToArray());
+                outline = new ShadowOutline(contours.ToArray());
             return true;
         }
 
