@@ -43,14 +43,27 @@ namespace ReGrowthCore
                 Log.Error($"Config error in {parentDef.defName}: contactShadowScale must be a positive, finite number.");
                 contactShadowScale = 1f;
             }
-            if (minimumGrowth > 0f && (castRealisticShadow ?? plant.IsTree))
+            if (minimumGrowth > 0f && ShadowEligibility.Casts(plant.IsTree, this))
                 HasGrowthThresholds = true;
 
             if (ShadowAnchor == null)
                 return;
+            var seen = new HashSet<(string path, string sprite, Vector2? size)>();
             foreach (var anchor in ShadowAnchor)
-                if (anchor == null || !anchor.Valid)
-                    Log.Error($"Config error in {parentDef.defName}: ShadowAnchor requires a position within the sprite and below its top edge.");
+            {
+                if (anchor == null || anchor.positions is { Count: 0 })
+                {
+                    Log.Error($"Config error in {parentDef.defName}: ShadowAnchor requires at least one position.");
+                    continue;
+                }
+                foreach (var (sprite, point) in anchor.Entries)
+                {
+                    if (!anchor.Valid(point))
+                        Log.Error($"Config error in {parentDef.defName}: ShadowAnchor requires a position within the sprite and below its top edge.");
+                    else if (!seen.Add((anchor.texPath, sprite, anchor.size)))
+                        Log.Error($"Config error in {parentDef.defName}: Duplicate ShadowAnchor for {sprite ?? "all sprites"} at {anchor.texPath ?? "any path"}.");
+                }
+            }
         }
 
         // Build only when a shadow is actually printed. One definition can have
@@ -63,20 +76,21 @@ namespace ReGrowthCore
                 positions = new();
                 foreach (var anchor in ShadowAnchor)
                 {
-                    if (anchor == null || !anchor.Valid || (anchor.texPath != null && anchor.texPath != path))
+                    if (anchor == null || (anchor.texPath != null && anchor.texPath != path))
                         continue;
                     var size = anchor.size ?? Vector2.one;
-                    positions[(anchor.sprite, anchor.size ?? Vector2.zero)] =
-                        new Vector2(anchor.position.x / size.x, anchor.position.y / size.y);
+                    foreach (var (sprite, point) in anchor.Entries)
+                        if (anchor.Valid(point))
+                            positions[(sprite, anchor.size ?? Vector2.zero)] = new Vector2(point.x / size.x, point.y / size.y);
                 }
             }
 
             string name = texture.name;
             var dimensions = new Vector2(texture.width, texture.height);
-            return positions.TryGetValue((name, dimensions), out var point)
-                || positions.TryGetValue((name, Vector2.zero), out point)
-                || positions.TryGetValue((null, dimensions), out point)
-                || positions.TryGetValue((null, Vector2.zero), out point) ? point : null;
+            return positions.TryGetValue((name, dimensions), out var result)
+                || positions.TryGetValue((name, Vector2.zero), out result)
+                || positions.TryGetValue((null, dimensions), out result)
+                || positions.TryGetValue((null, Vector2.zero), out result) ? result : null;
         }
     }
 }

@@ -38,7 +38,7 @@ namespace ReGrowthCore
             Building_Door door, Graphic_Shadow fallback)
         {
             Graphics.DrawMesh(mesh, transform, material, layer);
-            if (!DoorShadow.Visible(door))
+            if (!ShadowEligibility.DoorVisible(door))
                 return fallback;
 
             float height = door.def.staticSunShadowHeight;
@@ -98,7 +98,7 @@ namespace ReGrowthCore
         {
             graphic.Draw(position, facing, thing, angle);
             if (thing is Building_Door door && door.def.staticSunShadowHeight > 0f
-                && DoorShadow.Visible(door) && DoorShadow.CanDraw(door)
+                && ShadowEligibility.DoorVisible(door) && DoorShadow.CanDraw(door)
                 && StructureShadow.TryGet(door, graphic, facing, angle, out var shadow))
             {
                 shadow.Draw(position, door.def.staticSunShadowHeight, false, true);

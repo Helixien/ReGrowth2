@@ -10,12 +10,14 @@ namespace ReGrowthCore
             ("Boulders", ShadowSystem.Boulders),
             ("Trees", ShadowSystem.TreePair),
             ("Pawns", ShadowSystem.Pawns),
-            ("Animals", ShadowSystem.Animals),
             ("Ancients", ShadowSystem.AncientStructures),
             ("Buildings", ShadowSystem.Buildings)
         ];
 
         internal ShadowSystem Selected { get; private set; } = ShadowSystem.All;
+
+        private bool fadeTreeShadows;
+        internal bool FadeTreeShadows => fadeTreeShadows;
 
         public override void ExposeData()
         {
@@ -25,6 +27,7 @@ namespace ReGrowthCore
                 Scribe_Values.Look(ref enabled, name, true);
                 Set(systems, enabled);
             }
+            Scribe_Values.Look(ref fadeTreeShadows, "FadeTreeShadows", false);
         }
 
         public override void DoSettings(ModSettingsContainer container, Listing_Standard list)
@@ -35,6 +38,9 @@ namespace ReGrowthCore
                 bool enabled = (Selected & systems) != 0;
                 DoCheckbox(list, key.Translate(), ref enabled, (key + ".Desc").Translate());
                 Set(systems, enabled);
+                if (systems == ShadowSystem.TreePair && enabled)
+                    DoCheckbox(list, "RG_RealisticShadows.FadeTreeShadows".Translate(), ref fadeTreeShadows,
+                        "RG_RealisticShadows.FadeTreeShadows.Desc".Translate());
             }
         }
 
@@ -46,15 +52,22 @@ namespace ReGrowthCore
         public override void CopyFrom(PatchOperationWorker savedWorker)
         {
             if (savedWorker is ReGrowthCore_RealisticShadows saved)
+            {
                 Selected = saved.Selected;
+                fadeTreeShadows = saved.fadeTreeShadows;
+            }
         }
 
-        public override void Reset() => Selected = ShadowSystem.All;
+        public override void Reset()
+        {
+            Selected = ShadowSystem.All;
+            fadeTreeShadows = false;
+        }
 
         public override void ApplySettings()
         {
             base.ApplySettings();
-            ShadowRenderer.Configure(Selected);
+            ShadowRenderer.Configure(Selected, fadeTreeShadows);
         }
     }
 }

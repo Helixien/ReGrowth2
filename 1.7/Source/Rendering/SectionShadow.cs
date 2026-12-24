@@ -74,7 +74,7 @@ namespace ReGrowthCore
             if (height <= 0f)
                 return height;
 
-            var system = ShadowRenderer.SystemFor(thing, ShadowSystem.SunLayer);
+            var system = ShadowEligibility.ForBuilding(thing, ShadowSystem.SunLayer);
             if (system == ShadowSystem.None)
                 return height;
 

@@ -6,10 +6,10 @@
 	<RG_RealisticShadows.Boulders.Desc>Cast shadows from the shape of each ReGrowth boulder.</RG_RealisticShadows.Boulders.Desc>
 	<RG_RealisticShadows.Trees>Enable tree and plant shadows</RG_RealisticShadows.Trees>
 	<RG_RealisticShadows.Trees.Desc>Match shadows to the artwork and wind for trees and plants that opt in. Tree and boulder shadows can fall on low plants such as dwarf palms.</RG_RealisticShadows.Trees.Desc>
+	<RG_RealisticShadows.FadeTreeShadows>Fade tree shadows</RG_RealisticShadows.FadeTreeShadows>
+	<RG_RealisticShadows.FadeTreeShadows.Desc>Keep the tree's shape and sway while fading its shadow from full strength at the trunk to transparent at the tip, as in vanilla.</RG_RealisticShadows.FadeTreeShadows.Desc>
 	<RG_RealisticShadows.Pawns>Enable Pawn shadows</RG_RealisticShadows.Pawns>
 	<RG_RealisticShadows.Pawns.Desc>Use each humanlike pawn’s body type and keep the usual shadow fade.</RG_RealisticShadows.Pawns.Desc>
-	<RG_RealisticShadows.Animals>Enable animal shadows</RG_RealisticShadows.Animals>
-	<RG_RealisticShadows.Animals.Desc>Match existing animal shadows to the animal’s body, growth stage and facing direction. Keep the usual shadow fade.</RG_RealisticShadows.Animals.Desc>
 	<RG_RealisticShadows.Ancients>Enable ancient structure shadows</RG_RealisticShadows.Ancients>
 	<RG_RealisticShadows.Ancients.Desc>Match shadows to ancient structures, wrecks and exostrider remains. Add shadows to ancient razor wire.</RG_RealisticShadows.Ancients.Desc>
 	<RG_RealisticShadows.Buildings>Enable building shadows</RG_RealisticShadows.Buildings>

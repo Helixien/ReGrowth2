@@ -13,7 +13,7 @@ namespace ReGrowthCore
             (ShadowSystem.SunLayer, typeof(SectionLayer_SunShadows_Regenerate_Patch)),
             (ShadowSystem.Structures, typeof(Graphic_Shadow_Print_Structure_Patch)),
             (ShadowSystem.Ancients, typeof(Graphic_Linked_Print_Patch)),
-            (ShadowSystem.Structures | ShadowSystem.PawnShadows, typeof(Graphic_Shadow_DrawWorker_Patch)),
+            (ShadowSystem.Structures | ShadowSystem.Pawns, typeof(Graphic_Shadow_DrawWorker_Patch)),
             (ShadowSystem.Doors, typeof(Building_Door_DrawMovers_Patch)),
             (ShadowSystem.Doors, typeof(DoorGraphic_Draw_Patch)),
             (ShadowSystem.TreePair, typeof(Plant_Print_Patch)),

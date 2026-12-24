@@ -236,8 +236,14 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Toxipine</texPath><sprite>ToxipineA</sprite><size>(256, 256)</size><position>(130, 8.5)</position></li>
-					<li><texPath>Things/Plant/Toxipine</texPath><sprite>ToxipineB</sprite><size>(256, 256)</size><position>(129.5, 7.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Toxipine</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<ToxipineA>(130, 8.5)</ToxipineA>
+							<ToxipineB>(129.5, 7.5)</ToxipineB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>
@@ -270,8 +276,14 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/SplitPine</texPath><sprite>SplitPineA</sprite><size>(256, 256)</size><position>(128, 7.5)</position></li>
-					<li><texPath>Things/Plant/SplitPine</texPath><sprite>SplitPineB</sprite><size>(256, 256)</size><position>(128.5, 7.5)</position></li>
+					<li>
+						<texPath>Things/Plant/SplitPine</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<SplitPineA>(128, 7.5)</SplitPineA>
+							<SplitPineB>(128.5, 7.5)</SplitPineB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>
@@ -299,14 +311,20 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/TreeToxiTeak</texPath><sprite>ToxiTeakA</sprite><size>(256, 256)</size><position>(134, 18.5)</position></li>
-					<li><texPath>Things/Plant/TreeToxiTeak</texPath><sprite>ToxiTeakB</sprite><size>(256, 256)</size><position>(117.5, 23.5)</position></li>
-					<li><texPath>Things/Plant/TreeToxiTeak</texPath><sprite>ToxiTeakC</sprite><size>(256, 256)</size><position>(117.5, 23.5)</position></li>
-					<li><texPath>Things/Plant/TreeToxiTeak</texPath><sprite>ToxiTeakD</sprite><size>(256, 256)</size><position>(125, 7.5)</position></li>
-					<li><texPath>Things/Plant/TreeToxiTeak</texPath><sprite>ToxiTeak_LeaflessA</sprite><size>(256, 256)</size><position>(134, 18.5)</position></li>
-					<li><texPath>Things/Plant/TreeToxiTeak</texPath><sprite>ToxiTeak_LeaflessB</sprite><size>(256, 256)</size><position>(117.5, 23.5)</position></li>
-					<li><texPath>Things/Plant/TreeToxiTeak</texPath><sprite>ToxiTeak_LeaflessC</sprite><size>(256, 256)</size><position>(117.5, 23.5)</position></li>
-					<li><texPath>Things/Plant/TreeToxiTeak</texPath><sprite>ToxiTeak_LeaflessD</sprite><size>(256, 256)</size><position>(125, 7.5)</position></li>
+					<li>
+						<texPath>Things/Plant/TreeToxiTeak</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<ToxiTeakA>(134, 18.5)</ToxiTeakA>
+							<ToxiTeakB>(117.5, 23.5)</ToxiTeakB>
+							<ToxiTeakC>(117.5, 23.5)</ToxiTeakC>
+							<ToxiTeakD>(125, 7.5)</ToxiTeakD>
+							<ToxiTeak_LeaflessA>(134, 18.5)</ToxiTeak_LeaflessA>
+							<ToxiTeak_LeaflessB>(117.5, 23.5)</ToxiTeak_LeaflessB>
+							<ToxiTeak_LeaflessC>(117.5, 23.5)</ToxiTeak_LeaflessC>
+							<ToxiTeak_LeaflessD>(125, 7.5)</ToxiTeak_LeaflessD>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>

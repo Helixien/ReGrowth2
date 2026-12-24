@@ -11,7 +11,7 @@ namespace ReGrowthCore
         {
             var settings = ModSettingsFrameworkSettings.GetModSettingsContainer("ReGrowth.BOTR.Core")
                 ?.PatchWorker<ReGrowthCore_RealisticShadows>();
-            ShadowRenderer.Configure(settings?.Selected ?? ShadowSystem.All);
+            ShadowRenderer.Configure(settings?.Selected ?? ShadowSystem.All, settings?.FadeTreeShadows ?? false);
         }
     }
 

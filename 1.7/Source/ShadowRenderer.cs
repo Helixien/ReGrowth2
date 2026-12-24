@@ -1,41 +1,17 @@
 using RimWorld;
-using System;
 using System.Diagnostics;
 using UnityEngine;
 using Verse;
 
 namespace ReGrowthCore
 {
-    [Flags]
-    internal enum ShadowSystem
-    {
-        None = 0,
-        Trees = 1,
-        TreeMask = 2,
-        Boulders = 4,
-        Rocks = 8,
-        Pawns = 16,
-        Ancients = 32,
-        Exostriders = 64,
-        Walls = 128,
-        Doors = 256,
-        Animals = 512,
-        PawnShadows = Pawns | Animals,
-        TreePair = Trees | TreeMask,
-        AncientStructures = Ancients | Exostriders,
-        Buildings = Walls | Doors,
-        Structures = AncientStructures | Buildings,
-        SunLayer = Rocks | Structures,
-        Sprites = TreePair | Boulders,
-        All = SunLayer | Sprites | PawnShadows
-    }
-
     internal static class ShadowRenderer
     {
         private static ShadowSystem mode = ShadowSystem.All;
 
         internal static ShadowSystem Configured { get; private set; }
         internal static ShadowSystem Active { get; private set; }
+        internal static bool FadeTreeShadows { get; private set; }
 
         // Settings and profiler passes use the same transition. A baseline
         // must also unregister wind updates from the previous tree pass.
@@ -54,23 +30,29 @@ namespace ReGrowthCore
 
         internal static bool Enabled(ShadowSystem systems) => (Active & systems) != 0;
 
-        internal static void Configure(ShadowSystem selected)
+        internal static void Configure(ShadowSystem selected, bool fadeTreeShadows = false)
         {
-            if (selected == Configured)
+            fadeTreeShadows &= (selected & ShadowSystem.Trees) != 0;
+            bool fadeChanged = fadeTreeShadows != FadeTreeShadows;
+            if (selected == Configured && !fadeChanged)
                 return;
 
             ShadowSystem previous = Active;
             ShadowProfiler.Reset(selected);
-            long start = Stopwatch.GetTimestamp();
-            ShadowPatches.Apply(Configured, selected);
-            ShadowProfiler.PatchMs = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            if (selected != Configured)
+            {
+                long start = Stopwatch.GetTimestamp();
+                ShadowPatches.Apply(Configured, selected);
+                ShadowProfiler.PatchMs = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            }
 
             if ((Configured & ShadowSystem.SunLayer) != 0 && (selected & ShadowSystem.SunLayer) == 0)
                 SectionShadow.ClearStencils();
 
             Configured = selected;
+            FadeTreeShadows = fadeTreeShadows;
             Mode = ShadowSystem.All;
-            Invalidate(previous ^ Active);
+            Invalidate((previous ^ Active) | (fadeChanged ? ShadowSystem.Trees : ShadowSystem.None));
         }
 
         internal static void Invalidate(ShadowSystem changed)
@@ -85,46 +67,6 @@ namespace ReGrowthCore
             if (flags != 0)
                 foreach (var map in Find.Maps)
                     map.mapDrawer?.WholeMapChanged(flags);
-        }
-
-        // Restrict selection to the systems handled by the calling layer.
-        // Plant.Print selects its cast and mask together in TreeShadow.Select.
-        internal static ShadowSystem SystemFor(Thing thing, ShadowSystem eligible)
-        {
-            var enabled = Active & eligible;
-            if (enabled == ShadowSystem.None || thing == null)
-                return ShadowSystem.None;
-
-            if (thing is Pawn pawn)
-            {
-                if ((enabled & ShadowSystem.PawnShadows) == 0)
-                    return ShadowSystem.None;
-                if (pawn.RaceProps.Humanlike)
-                    return enabled & ShadowSystem.Pawns;
-                return (enabled & ShadowSystem.Animals) != 0 && pawn.RaceProps.Animal
-                    ? ShadowSystem.Animals : ShadowSystem.None;
-            }
-            if (thing is Building_Door)
-                return enabled & ShadowSystem.Doors;
-
-            var def = thing.def;
-            if ((enabled & ShadowSystem.Boulders) != 0 && thing is Mineable
-                && def.staticSunShadowHeight <= 0f && def.graphicData?.shadowData == null
-                && def.defName?.StartsWith("RG_BoulderRock", StringComparison.Ordinal) == true)
-                return ShadowSystem.Boulders;
-            if (def.building?.isNaturalRock == true)
-                return def.size.x == 1 && def.size.z == 1 ? enabled & ShadowSystem.Rocks : ShadowSystem.None;
-
-            if ((enabled & ShadowSystem.Structures) == 0 || thing is not Building)
-                return ShadowSystem.None;
-
-            // Wood and stone fences can share the same atlas. Check the actual material.
-            if (def.defName == "Fence")
-                return (enabled & ShadowSystem.Walls) != 0
-                    && thing.Stuff?.stuffProps?.categories?.Contains(StuffCategoryDefOf.Woody) == true
-                    ? ShadowSystem.Walls : ShadowSystem.None;
-
-            return enabled & StructureShadow.SystemFor(def);
         }
 
         // Both sprite hooks use the four corners that the game just printed.
@@ -152,7 +94,7 @@ namespace ReGrowthCore
         {
             if (data == null || data.volume.y <= 0f)
                 return false;
-            var system = SystemFor(thing, ShadowSystem.Structures);
+            var system = ShadowEligibility.ForBuilding(thing, ShadowSystem.Structures);
             if (system == ShadowSystem.None)
                 return false;
 

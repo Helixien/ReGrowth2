@@ -10,17 +10,9 @@ namespace ReGrowthCore
 
         private static void Postfix(Graphic_Linked __instance, SectionLayer __0, Thing __1)
         {
-            if (__1 is not Building || __1.def.defName != "AncientRazorWire" || !DebugViewSettings.drawShadows)
-                return;
-
-            // Let the usual replacement path handle shadows supplied by other mods.
-            if (__1.def.staticSunShadowHeight > 0f || __1.def.graphicData?.shadowData != null
-                || __instance.ShadowGraphic != null || __1.Graphic != __instance)
-                return;
-
-            var system = ShadowRenderer.SystemFor(__1, ShadowSystem.Ancients);
-            if (system != ShadowSystem.None)
-                ShadowRenderer.TryRenderStructure(__1, __instance, system, RazorWireHeight, __1.Rotation, 0f, __0, default);
+            if (ShadowEligibility.NeedsRazorWireShadow(__1, __instance))
+                ShadowRenderer.TryRenderStructure(__1, __instance, ShadowSystem.Ancients,
+                    RazorWireHeight, __1.Rotation, 0f, __0, default);
         }
     }
 }

@@ -1,5 +1,4 @@
 using RimWorld;
-using System;
 using UnityEngine;
 using Verse;
 
@@ -23,31 +22,6 @@ namespace ReGrowthCore
             this.flip = flip;
             this.offset = offset;
             this.linked = linked;
-        }
-
-        public static ShadowSystem SystemFor(ThingDef def)
-        {
-            if (def.category != ThingCategory.Building || def.building?.isNaturalRock == true)
-                return ShadowSystem.None;
-
-            var data = def.graphicData;
-            if (def.IsWall || (data != null && data.Linked
-                && ((data.linkFlags & (LinkFlags.Wall | LinkFlags.BurrowWall)) != 0
-                    || def.defName?.EndsWith("Wall", StringComparison.OrdinalIgnoreCase) == true)))
-                return ShadowSystem.Walls;
-
-            if (!ShadowRenderer.Enabled(ShadowSystem.AncientStructures))
-                return ShadowSystem.None;
-
-            // Include prefixed mod definitions, wreck variants and the Biotech exostrider.
-            static bool Contains(string value, string token) =>
-                value?.IndexOf(token, StringComparison.OrdinalIgnoreCase) >= 0;
-
-            if (Contains(def.defName, "Exostrider"))
-                return ShadowSystem.Exostriders;
-            return Contains(def.defName, "Ancient")
-                || Contains(def.defName, "Wreck") || Contains(data?.texPath, "/Ruins/")
-                || Contains(data?.texPath, "/Ancient/") ? ShadowSystem.Ancients : ShadowSystem.None;
         }
 
         public static bool TryGet(Thing thing, Graphic graphic, Rot4 facing, float extraRotation,

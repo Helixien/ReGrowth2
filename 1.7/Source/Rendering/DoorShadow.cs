@@ -34,12 +34,5 @@ namespace ReGrowthCore
             return known && (door is Building_VacBarrier
                 || ShadowAtlas.ForMaterial(door.Graphic?.MatAt(door.Rotation, door)) != null);
         }
-
-        public static bool Visible(Building_Door door)
-        {
-            return ShadowRenderer.SystemFor(door, ShadowSystem.Doors) != ShadowSystem.None && DebugViewSettings.drawShadows
-                && door.Spawned && door.Map == Find.CurrentMap
-                && door.Map.Biome?.disableShadows != true && !door.Position.Fogged(door.Map);
-        }
     }
 }

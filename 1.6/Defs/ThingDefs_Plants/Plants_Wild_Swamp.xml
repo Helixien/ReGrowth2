@@ -159,11 +159,17 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_WhiteWillow</texPath><sprite>WhiteWillowA</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_WhiteWillow</texPath><sprite>WhiteWillowB</sprite><size>(256, 256)</size><position>(143, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_WhiteWillow</texPath><sprite>TreeWillow_Leafless</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_WhiteWillow</texPath><sprite>TreeWillow_Polluted</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_WhiteWillow</texPath><sprite>WhiteWillow_Immature</sprite><size>(256, 256)</size><position>(122, 9.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_WhiteWillow</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<WhiteWillowA>(142.5, 7.5)</WhiteWillowA>
+							<WhiteWillowB>(143, 7.5)</WhiteWillowB>
+							<TreeWillow_Leafless>(142.5, 7.5)</TreeWillow_Leafless>
+							<TreeWillow_Polluted>(142.5, 7.5)</TreeWillow_Polluted>
+							<WhiteWillow_Immature>(122, 9.5)</WhiteWillow_Immature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>

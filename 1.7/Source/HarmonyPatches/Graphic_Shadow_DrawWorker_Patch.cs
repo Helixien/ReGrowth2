@@ -44,17 +44,14 @@ namespace ReGrowthCore
             if (thing is Building && ShadowRenderer.TryReplaceStructure(thing, current, data, facing, angle, null, origin))
                 return;
 
-            if (thing is Pawn pawn)
+            if (thing is Pawn pawn && ShadowEligibility.PawnBody(pawn, data) is { } type
+                && PawnShadow.Get(type, data) is { } shadow)
             {
-                var system = ShadowRenderer.SystemFor(pawn, ShadowSystem.PawnShadows);
-                if (system != ShadowSystem.None && PawnShadow.TryGet(pawn, system, current, data, out var shadow, out var offset))
-                {
-                    ShadowProfiler.Drawing?.RecordDraw(system);
-                    mesh = shadow.Mesh;
-                    position.x = origin.x + offset.x + shadow.Foot.x;
-                    position.z = origin.z + offset.z + shadow.Foot.y;
-                    rotation = PawnShadow.CastRotation();
-                }
+                ShadowProfiler.Drawing?.RecordDraw(ShadowSystem.Pawns);
+                mesh = shadow.Mesh;
+                position.x = origin.x + shadow.Foot.x;
+                position.z = origin.z + shadow.Foot.y;
+                rotation = PawnShadow.CastRotation();
             }
             Graphics.DrawMesh(mesh, position, rotation, material, layer);
         }

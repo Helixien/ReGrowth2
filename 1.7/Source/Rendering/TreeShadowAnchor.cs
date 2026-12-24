@@ -1,29 +1,54 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Xml;
 using UnityEngine;
+using Verse;
 
 namespace ReGrowthCore
 {
-    // A named entry matches one source sprite. Omit sprite for a shared anchor,
-    // or omit size to express the position in normalized bottom-left coordinates.
+    // Group sprite positions by texture path and size. Without size, positions
+    // are normalized bottom-left coordinates. Single anchors can omit sprite.
     public sealed class TreeShadowAnchor
     {
         public string texPath;
-        public string sprite;
         public Vector2? size;
+        public List<SpritePosition> positions;
+        public string sprite;
         public Vector2 position = new(-1f, -1f);
 
-        internal bool Valid
+        public sealed class SpritePosition
+        {
+            internal string Sprite { get; private set; }
+            internal Vector2 Position { get; private set; }
+
+            public void LoadDataFromXmlCustom(XmlNode node)
+            {
+                Sprite = node.Name;
+                Position = ParseHelper.FromStringVector2(node.InnerText);
+            }
+        }
+
+        internal IEnumerable<(string Sprite, Vector2 Position)> Entries
         {
             get
             {
-                var dimensions = size ?? Vector2.one;
-                return float.IsFinite(dimensions.x) && float.IsFinite(dimensions.y)
-                    && dimensions.x > 0f && dimensions.y > 0f
-                    && position.x >= 0f && position.x <= dimensions.x
-                    && position.y >= 0f && position.y < dimensions.y;
+                if (positions == null)
+                    yield return (sprite, position);
+                else
+                    foreach (var entry in positions)
+                        if (entry != null)
+                            yield return (entry.Sprite, entry.Position);
             }
+        }
+
+        internal bool Valid(Vector2 point)
+        {
+            var dimensions = size ?? Vector2.one;
+            return float.IsFinite(dimensions.x) && float.IsFinite(dimensions.y)
+                && dimensions.x > 0f && dimensions.y > 0f
+                && point.x >= 0f && point.x <= dimensions.x
+                && point.y >= 0f && point.y < dimensions.y;
         }
 
         // Same cutoff as CutoutPlant. Keep only the result for each source region.

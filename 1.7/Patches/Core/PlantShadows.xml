@@ -1,19 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="Plant_Berry" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<castRealisticShadow>true</castRealisticShadow>
+				<isLowPlant>true</isLowPlant>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/BerryPlant</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<BerryBushA>(69, 0.5)</BerryBushA>
+							<BerryBushImmatureA>(69, 0.5)</BerryBushImmatureA>
+							<BerryBushLeaflessA>(69, 0.5)</BerryBushLeaflessA>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_BerryPlant</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<BerryBushA>(138.5, 8.5)</BerryBushA>
+							<BerryBush_ImmatureA>(129.5, 7.5)</BerryBush_ImmatureA>
+							<BerryBush_LeaflessA>(138.5, 8.5)</BerryBush_LeaflessA>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/BerryPlant_Leafless</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<BerryBushLeaflessA>(69, 0.5)</BerryBushLeaflessA>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
 		<xpath>/Defs/ThingDef[defName="Plant_SaguaroCactus" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
 		<success>Always</success>
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactusA</sprite><size>(256, 256)</size><position>(123.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactusB</sprite><size>(256, 256)</size><position>(127, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactusC</sprite><size>(256, 256)</size><position>(124.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactusD</sprite><size>(256, 256)</size><position>(124.5, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactus_LeaflessA</sprite><size>(256, 256)</size><position>(123.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactus_LeaflessB</sprite><size>(256, 256)</size><position>(127, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactus_LeaflessC</sprite><size>(256, 256)</size><position>(124.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_SaguaroCactus</texPath><sprite>SaguaroCactus_LeaflessD</sprite><size>(256, 256)</size><position>(124.5, 8.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_SaguaroCactus</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<SaguaroCactusA>(123.5, 7.5)</SaguaroCactusA>
+							<SaguaroCactusB>(127, 7.5)</SaguaroCactusB>
+							<SaguaroCactusC>(124.5, 7.5)</SaguaroCactusC>
+							<SaguaroCactusD>(124.5, 8.5)</SaguaroCactusD>
+							<SaguaroCactus_LeaflessA>(123.5, 7.5)</SaguaroCactus_LeaflessA>
+							<SaguaroCactus_LeaflessB>(127, 7.5)</SaguaroCactus_LeaflessB>
+							<SaguaroCactus_LeaflessC>(124.5, 7.5)</SaguaroCactus_LeaflessC>
+							<SaguaroCactus_LeaflessD>(124.5, 8.5)</SaguaroCactus_LeaflessD>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -24,12 +67,18 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>TimbershroomA</sprite><size>(256, 256)</size><position>(129.5, 2.5)</position></li>
-					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>TimbershroomB</sprite><size>(256, 256)</size><position>(123, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>TimbershroomC</sprite><size>(256, 256)</size><position>(129.5, 2.5)</position></li>
-					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>Timbershroom_Immature</sprite><size>(256, 256)</size><position>(125, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>Timbershroom_PollutedA</sprite><size>(256, 256)</size><position>(126.5, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_Timbershroom</texPath><sprite>Timbershroom_PollutedB</sprite><size>(256, 256)</size><position>(127, 4.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_Timbershroom</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TimbershroomA>(129.5, 2.5)</TimbershroomA>
+							<TimbershroomB>(123, 4.5)</TimbershroomB>
+							<TimbershroomC>(129.5, 2.5)</TimbershroomC>
+							<Timbershroom_Immature>(125, 6.5)</Timbershroom_Immature>
+							<Timbershroom_PollutedA>(126.5, 4.5)</Timbershroom_PollutedA>
+							<Timbershroom_PollutedB>(127, 4.5)</Timbershroom_PollutedB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -40,10 +89,16 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeBamboo</texPath><sprite>TreeBambooA</sprite><size>(256, 256)</size><position>(125, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBamboo</texPath><sprite>TreeBambooB</sprite><size>(256, 256)</size><position>(124, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBamboo</texPath><sprite>TreeBamboo_Immature</sprite><size>(256, 256)</size><position>(126.5, 17.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBamboo</texPath><sprite>TreeBamboo_Leafless</sprite><size>(256, 256)</size><position>(132.5, 3.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeBamboo</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeBambooA>(125, 4.5)</TreeBambooA>
+							<TreeBambooB>(124, 3.5)</TreeBambooB>
+							<TreeBamboo_Immature>(126.5, 17.5)</TreeBamboo_Immature>
+							<TreeBamboo_Leafless>(132.5, 3.5)</TreeBamboo_Leafless>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -54,19 +109,37 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchA</sprite><size>(256, 256)</size><position>(128, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchB</sprite><size>(256, 256)</size><position>(125.5, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchC</sprite><size>(256, 256)</size><position>(123.5, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirch_Immature</sprite><size>(256, 256)</size><position>(130, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirch_LeaflessA</sprite><size>(256, 256)</size><position>(128, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirch_LeaflessB</sprite><size>(256, 256)</size><position>(125.5, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirch_LeaflessC</sprite><size>(256, 256)</size><position>(123.5, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchImmature</sprite><size>(128, 128)</size><position>(63.5, 10.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeBirch</texPath><sprite>TreeBirchLeaflessImmature</sprite><size>(128, 128)</size><position>(63.5, 10.5)</position></li>
-					<li><texPath>Things/Plant/TreeBirch</texPath><sprite>TreeBirchA</sprite><size>(128, 128)</size><position>(61, 5.5)</position></li>
-					<li><texPath>Things/Plant/TreeBirch</texPath><sprite>TreeBirchImmature</sprite><size>(128, 128)</size><position>(63.5, 10.5)</position></li>
-					<li><texPath>Things/Plant/TreeBirch</texPath><sprite>TreeBirchLeaflessImmature</sprite><size>(128, 128)</size><position>(63.5, 10.5)</position></li>
-					<li><texPath>Things/Plant/TreeBirch</texPath><sprite>TreeBirchA_Leafless</sprite><size>(128, 128)</size><position>(61, 5.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeBirch</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeBirchA>(128, 8.5)</TreeBirchA>
+							<TreeBirchB>(125.5, 11.5)</TreeBirchB>
+							<TreeBirchC>(123.5, 12.5)</TreeBirchC>
+							<TreeBirch_Immature>(130, 7.5)</TreeBirch_Immature>
+							<TreeBirch_LeaflessA>(128, 8.5)</TreeBirch_LeaflessA>
+							<TreeBirch_LeaflessB>(125.5, 11.5)</TreeBirch_LeaflessB>
+							<TreeBirch_LeaflessC>(123.5, 12.5)</TreeBirch_LeaflessC>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeBirch</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeBirchImmature>(63.5, 10.5)</TreeBirchImmature>
+							<TreeBirchLeaflessImmature>(63.5, 10.5)</TreeBirchLeaflessImmature>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/TreeBirch</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeBirchA>(61, 5.5)</TreeBirchA>
+							<TreeBirchImmature>(63.5, 10.5)</TreeBirchImmature>
+							<TreeBirchLeaflessImmature>(63.5, 10.5)</TreeBirchLeaflessImmature>
+							<TreeBirchA_Leafless>(61, 5.5)</TreeBirchA_Leafless>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -77,13 +150,25 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropiaA</sprite><size>(256, 256)</size><position>(128, 10.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropiaB</sprite><size>(256, 256)</size><position>(128.5, 10.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropia_Immature</sprite><size>(256, 256)</size><position>(125, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropia_Leafless</sprite><size>(256, 256)</size><position>(130, 10.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropia_Polluted</sprite><size>(256, 256)</size><position>(130, 10.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropiaImmature</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCecropia</texPath><sprite>TreeCecropiaLeaflessImmature</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeCecropia</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeCecropiaA>(128, 10.5)</TreeCecropiaA>
+							<TreeCecropiaB>(128.5, 10.5)</TreeCecropiaB>
+							<TreeCecropia_Immature>(125, 11.5)</TreeCecropia_Immature>
+							<TreeCecropia_Leafless>(130, 10.5)</TreeCecropia_Leafless>
+							<TreeCecropia_Polluted>(130, 10.5)</TreeCecropia_Polluted>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeCecropia</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeCecropiaImmature>(61.5, 6.5)</TreeCecropiaImmature>
+							<TreeCecropiaLeaflessImmature>(61.5, 6.5)</TreeCecropiaLeaflessImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -94,14 +179,26 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypressA</sprite><size>(256, 256)</size><position>(143.5, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypressB</sprite><size>(256, 256)</size><position>(118, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypress_Immature</sprite><size>(256, 256)</size><position>(119.5, 18.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypress_LeaflessA</sprite><size>(256, 256)</size><position>(144, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypress_LeaflessB</sprite><size>(256, 256)</size><position>(118, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypress_Polluted</sprite><size>(256, 256)</size><position>(143.5, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypressImmature</sprite><size>(128, 128)</size><position>(61.5, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCypress</texPath><sprite>TreeCypressLeaflessImmature</sprite><size>(128, 128)</size><position>(61.5, 4.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeCypress</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeCypressA>(143.5, 3.5)</TreeCypressA>
+							<TreeCypressB>(118, 3.5)</TreeCypressB>
+							<TreeCypress_Immature>(119.5, 18.5)</TreeCypress_Immature>
+							<TreeCypress_LeaflessA>(144, 3.5)</TreeCypress_LeaflessA>
+							<TreeCypress_LeaflessB>(118, 3.5)</TreeCypress_LeaflessB>
+							<TreeCypress_Polluted>(143.5, 3.5)</TreeCypress_Polluted>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeCypress</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeCypressImmature>(61.5, 4.5)</TreeCypressImmature>
+							<TreeCypressLeaflessImmature>(61.5, 4.5)</TreeCypressLeaflessImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -112,10 +209,22 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeDrago</texPath><sprite>TreeDragoA</sprite><size>(256, 256)</size><position>(121.5, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeDrago</texPath><sprite>TreeDragoB</sprite><size>(256, 256)</size><position>(120, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeDrago</texPath><sprite>TreeDrago_Immature</sprite><size>(256, 256)</size><position>(126, 22.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeDrago</texPath><sprite>TreeDragoImmature</sprite><size>(128, 128)</size><position>(64.5, 11.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeDrago</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeDragoA>(121.5, 12.5)</TreeDragoA>
+							<TreeDragoB>(120, 12.5)</TreeDragoB>
+							<TreeDrago_Immature>(126, 22.5)</TreeDrago_Immature>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeDrago</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeDragoImmature>(64.5, 11.5)</TreeDragoImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -126,12 +235,24 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMapleA</sprite><size>(256, 256)</size><position>(128, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMapleB</sprite><size>(256, 256)</size><position>(128.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMaple_Immature</sprite><size>(256, 256)</size><position>(124.5, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMaple_Leafless</sprite><size>(256, 256)</size><position>(128, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMapleImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeMaple</texPath><sprite>TreeMapleLeaflessImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeMaple</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeMapleA>(128, 6.5)</TreeMapleA>
+							<TreeMapleB>(128.5, 6.5)</TreeMapleB>
+							<TreeMaple_Immature>(124.5, 8.5)</TreeMaple_Immature>
+							<TreeMaple_Leafless>(128, 6.5)</TreeMaple_Leafless>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeMaple</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeMapleImmature>(63, 7.5)</TreeMapleImmature>
+							<TreeMapleLeaflessImmature>(63, 7.5)</TreeMapleLeaflessImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -142,17 +263,29 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakA</sprite><size>(256, 256)</size><position>(134, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakB</sprite><size>(256, 256)</size><position>(129, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakC</sprite><size>(256, 256)</size><position>(124, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakD</sprite><size>(256, 256)</size><position>(123, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_Immature</sprite><size>(256, 256)</size><position>(126, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_LeaflessA</sprite><size>(256, 256)</size><position>(134.5, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_LeaflessB</sprite><size>(256, 256)</size><position>(129, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_LeaflessC</sprite><size>(256, 256)</size><position>(124, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOak_LeaflessD</sprite><size>(256, 256)</size><position>(123, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakImmature</sprite><size>(128, 128)</size><position>(63.5, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeOak</texPath><sprite>TreeOakLeaflessImmature</sprite><size>(128, 128)</size><position>(63.5, 4.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeOak</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeOakA>(134, 3.5)</TreeOakA>
+							<TreeOakB>(129, 4.5)</TreeOakB>
+							<TreeOakC>(124, 3.5)</TreeOakC>
+							<TreeOakD>(123, 4.5)</TreeOakD>
+							<TreeOak_Immature>(126, 12.5)</TreeOak_Immature>
+							<TreeOak_LeaflessA>(134.5, 3.5)</TreeOak_LeaflessA>
+							<TreeOak_LeaflessB>(129, 4.5)</TreeOak_LeaflessB>
+							<TreeOak_LeaflessC>(124, 3.5)</TreeOak_LeaflessC>
+							<TreeOak_LeaflessD>(123, 4.5)</TreeOak_LeaflessD>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeOak</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeOakImmature>(63.5, 4.5)</TreeOakImmature>
+							<TreeOakLeaflessImmature>(63.5, 4.5)</TreeOakLeaflessImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -163,11 +296,23 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalmA</sprite><size>(256, 256)</size><position>(117, 5.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalmB</sprite><size>(256, 256)</size><position>(126.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalmC</sprite><size>(256, 256)</size><position>(135.5, 10.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalm_Immature</sprite><size>(256, 256)</size><position>(126, 15.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePalm</texPath><sprite>TreePalmImmature</sprite><size>(128, 128)</size><position>(63, 6.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreePalm</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreePalmA>(117, 5.5)</TreePalmA>
+							<TreePalmB>(126.5, 7.5)</TreePalmB>
+							<TreePalmC>(135.5, 10.5)</TreePalmC>
+							<TreePalm_Immature>(126, 15.5)</TreePalm_Immature>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreePalm</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreePalmImmature>(63, 6.5)</TreePalmImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -178,15 +323,33 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineA</sprite><size>(256, 256)</size><position>(127.5, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineB</sprite><size>(256, 256)</size><position>(129, 2.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineC</sprite><size>(256, 256)</size><position>(127.5, 2.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePine_Immature</sprite><size>(256, 256)</size><position>(129.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePine_Polluted</sprite><size>(256, 256)</size><position>(129.5, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineA</sprite><size>(128, 128)</size><position>(63.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePine</texPath><sprite>TreePineImmature</sprite><size>(128, 128)</size><position>(63.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/TreePine</texPath><sprite>TreePineA</sprite><size>(128, 128)</size><position>(63.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/TreePine</texPath><sprite>TreePineImmature</sprite><size>(128, 128)</size><position>(63.5, 7.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreePine</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreePineA>(127.5, 3.5)</TreePineA>
+							<TreePineB>(129, 2.5)</TreePineB>
+							<TreePineC>(127.5, 2.5)</TreePineC>
+							<TreePine_Immature>(129.5, 6.5)</TreePine_Immature>
+							<TreePine_Polluted>(129.5, 3.5)</TreePine_Polluted>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreePine</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreePineA>(63.5, 6.5)</TreePineA>
+							<TreePineImmature>(63.5, 7.5)</TreePineImmature>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/TreePine</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreePineA>(63.5, 6.5)</TreePineA>
+							<TreePineImmature>(63.5, 7.5)</TreePineImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -197,19 +360,37 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarA</sprite><size>(256, 256)</size><position>(127, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarB</sprite><size>(256, 256)</size><position>(121, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarC</sprite><size>(256, 256)</size><position>(127, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplar_Immature</sprite><size>(256, 256)</size><position>(128, 10.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplar_LeaflessA</sprite><size>(256, 256)</size><position>(128.5, 5.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplar_LeaflessB</sprite><size>(256, 256)</size><position>(127, 5.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplar_LeaflessC</sprite><size>(256, 256)</size><position>(128.5, 5.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreePoplar</texPath><sprite>TreePoplarLeaflessImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
-					<li><texPath>Things/Plant/TreePoplar</texPath><sprite>TreePoplarA</sprite><size>(128, 128)</size><position>(61.5, 5.5)</position></li>
-					<li><texPath>Things/Plant/TreePoplar</texPath><sprite>TreePoplarImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
-					<li><texPath>Things/Plant/TreePoplar</texPath><sprite>TreePoplarLeaflessImmature</sprite><size>(128, 128)</size><position>(63, 7.5)</position></li>
-					<li><texPath>Things/Plant/TreePoplar</texPath><sprite>TreePoplar_LeaflessA</sprite><size>(128, 128)</size><position>(60.5, 4.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreePoplar</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreePoplarA>(127, 6.5)</TreePoplarA>
+							<TreePoplarB>(121, 7.5)</TreePoplarB>
+							<TreePoplarC>(127, 6.5)</TreePoplarC>
+							<TreePoplar_Immature>(128, 10.5)</TreePoplar_Immature>
+							<TreePoplar_LeaflessA>(128.5, 5.5)</TreePoplar_LeaflessA>
+							<TreePoplar_LeaflessB>(127, 5.5)</TreePoplar_LeaflessB>
+							<TreePoplar_LeaflessC>(128.5, 5.5)</TreePoplar_LeaflessC>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreePoplar</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreePoplarImmature>(63, 7.5)</TreePoplarImmature>
+							<TreePoplarLeaflessImmature>(63, 7.5)</TreePoplarLeaflessImmature>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/TreePoplar</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreePoplarA>(61.5, 5.5)</TreePoplarA>
+							<TreePoplarImmature>(63, 7.5)</TreePoplarImmature>
+							<TreePoplarLeaflessImmature>(63, 7.5)</TreePoplarLeaflessImmature>
+							<TreePoplar_LeaflessA>(60.5, 4.5)</TreePoplar_LeaflessA>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -220,14 +401,26 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeakA</sprite><size>(256, 256)</size><position>(124, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeakB</sprite><size>(256, 256)</size><position>(131, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeakC</sprite><size>(256, 256)</size><position>(126.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeak_Immature</sprite><size>(256, 256)</size><position>(125.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeak_LeaflessA</sprite><size>(256, 256)</size><position>(124, 9.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeak_LeaflessB</sprite><size>(256, 256)</size><position>(131.5, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeak_LeaflessC</sprite><size>(256, 256)</size><position>(126, 9.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTeak</texPath><sprite>TreeTeakImmature</sprite><size>(128, 128)</size><position>(62.5, 9.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeTeak</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeTeakA>(124, 7.5)</TreeTeakA>
+							<TreeTeakB>(131, 6.5)</TreeTeakB>
+							<TreeTeakC>(126.5, 6.5)</TreeTeakC>
+							<TreeTeak_Immature>(125.5, 6.5)</TreeTeak_Immature>
+							<TreeTeak_LeaflessA>(124, 9.5)</TreeTeak_LeaflessA>
+							<TreeTeak_LeaflessB>(131.5, 8.5)</TreeTeak_LeaflessB>
+							<TreeTeak_LeaflessC>(126, 9.5)</TreeTeak_LeaflessC>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeTeak</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeTeakImmature>(62.5, 9.5)</TreeTeakImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -238,13 +431,25 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillowA</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillowB</sprite><size>(256, 256)</size><position>(143, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillow_Immature</sprite><size>(256, 256)</size><position>(122, 9.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillow_Leafless</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillow_Polluted</sprite><size>(256, 256)</size><position>(142.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillowImmature</sprite><size>(128, 128)</size><position>(62.5, 5.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeWillow</texPath><sprite>TreeWillowLeaflessImmature</sprite><size>(128, 128)</size><position>(62.5, 5.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeWillow</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeWillowA>(142.5, 7.5)</TreeWillowA>
+							<TreeWillowB>(143, 7.5)</TreeWillowB>
+							<TreeWillow_Immature>(122, 9.5)</TreeWillow_Immature>
+							<TreeWillow_Leafless>(142.5, 7.5)</TreeWillow_Leafless>
+							<TreeWillow_Polluted>(142.5, 7.5)</TreeWillow_Polluted>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeWillow</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeWillowImmature>(62.5, 5.5)</TreeWillowImmature>
+							<TreeWillowLeaflessImmature>(62.5, 5.5)</TreeWillowLeaflessImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -255,8 +460,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/BurnedTree</texPath><sprite>BurnedTreeA</sprite><size>(128, 128)</size><position>(63.5, 5.5)</position></li>
-					<li><texPath>Things/Plant/BurnedTree</texPath><sprite>BurnedTreeB</sprite><size>(128, 128)</size><position>(61, 5.5)</position></li>
+					<li>
+						<texPath>Things/Plant/BurnedTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<BurnedTreeA>(63.5, 5.5)</BurnedTreeA>
+							<BurnedTreeB>(61, 5.5)</BurnedTreeB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -267,8 +478,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/Chopped</texPath><sprite>StumpChoppedA</sprite><size>(128, 128)</size><position>(62, 7.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/Chopped</texPath><sprite>StumpChoppedB</sprite><size>(128, 128)</size><position>(67, 10.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/Chopped</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpChoppedA>(62, 7.5)</StumpChoppedA>
+							<StumpChoppedB>(67, 10.5)</StumpChoppedB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -279,8 +496,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/Smashed</texPath><sprite>StumpSmashedA</sprite><size>(128, 128)</size><position>(63.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/Smashed</texPath><sprite>StumpSmashedB</sprite><size>(128, 128)</size><position>(67, 7.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/Smashed</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpSmashedA>(63.5, 6.5)</StumpSmashedA>
+							<StumpSmashedB>(67, 7.5)</StumpSmashedB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -291,8 +514,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/TreeCocoa</texPath><sprite>TreeCocoaA</sprite><size>(128, 128)</size><position>(62.5, 3.5)</position></li>
-					<li><texPath>Things/Plant/TreeCocoa</texPath><sprite>TreeCocoaImmature</sprite><size>(128, 128)</size><position>(62.5, 6.5)</position></li>
+					<li>
+						<texPath>Things/Plant/TreeCocoa</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeCocoaA>(62.5, 3.5)</TreeCocoaA>
+							<TreeCocoaImmature>(62.5, 6.5)</TreeCocoaImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -303,13 +532,25 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaA</sprite><size>(256, 256)</size><position>(121.5, 9.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaB</sprite><size>(256, 256)</size><position>(125.5, 3.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaC</sprite><size>(256, 256)</size><position>(93.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaD</sprite><size>(256, 256)</size><position>(127.5, 13.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaE</sprite><size>(256, 256)</size><position>(117, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnima_Immature</sprite><size>(256, 256)</size><position>(128.5, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeAnima</texPath><sprite>TreeAnimaImmature</sprite><size>(128, 128)</size><position>(60.5, 6.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeAnima</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeAnimaA>(121.5, 9.5)</TreeAnimaA>
+							<TreeAnimaB>(125.5, 3.5)</TreeAnimaB>
+							<TreeAnimaC>(93.5, 6.5)</TreeAnimaC>
+							<TreeAnimaD>(127.5, 13.5)</TreeAnimaD>
+							<TreeAnimaE>(117, 8.5)</TreeAnimaE>
+							<TreeAnima_Immature>(128.5, 11.5)</TreeAnima_Immature>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_TreeAnima</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeAnimaImmature>(60.5, 6.5)</TreeAnimaImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -320,8 +561,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/AnimaChopped</texPath><sprite>StumpChoppedAnimaA</sprite><size>(128, 128)</size><position>(66.5, 12.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/AnimaChopped</texPath><sprite>StumpChoppedAnimaB</sprite><size>(128, 128)</size><position>(63, 10.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/AnimaChopped</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpChoppedAnimaA>(66.5, 12.5)</StumpChoppedAnimaA>
+							<StumpChoppedAnimaB>(63, 10.5)</StumpChoppedAnimaB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -332,8 +579,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/AnimaSmashed</texPath><sprite>StumpSmashedAnimaA</sprite><size>(128, 128)</size><position>(63.5, 9.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/AnimaSmashed</texPath><sprite>StumpSmashedAnimaB</sprite><size>(128, 128)</size><position>(63.5, 9.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/AnimaSmashed</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpSmashedAnimaA>(63.5, 9.5)</StumpSmashedAnimaA>
+							<StumpSmashedAnimaB>(63.5, 9.5)</StumpSmashedAnimaB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -344,9 +597,15 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_BonsaiTree</texPath><sprite>BonsaiTreeA</sprite><size>(128, 128)</size><position>(64.5, 33.5)</position></li>
-					<li><texPath>Things/Plant/RG_BonsaiTree</texPath><sprite>BonsaiTreeB</sprite><size>(128, 128)</size><position>(67, 38.5)</position></li>
-					<li><texPath>Things/Plant/RG_BonsaiTree</texPath><sprite>BonsaiTreeC</sprite><size>(128, 128)</size><position>(65.5, 40.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_BonsaiTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<BonsaiTreeA>(64.5, 33.5)</BonsaiTreeA>
+							<BonsaiTreeB>(67, 38.5)</BonsaiTreeB>
+							<BonsaiTreeC>(65.5, 40.5)</BonsaiTreeC>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -357,9 +616,15 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_Fibercorn</texPath><sprite>FibercornA</sprite><size>(128, 128)</size><position>(66.5, 5.5)</position></li>
-					<li><texPath>Things/Plant/RG_Fibercorn</texPath><sprite>FibercornB</sprite><size>(128, 128)</size><position>(65, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_Fibercorn</texPath><sprite>FibercornC</sprite><size>(128, 128)</size><position>(67, 11.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_Fibercorn</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<FibercornA>(66.5, 5.5)</FibercornA>
+							<FibercornB>(65, 8.5)</FibercornB>
+							<FibercornC>(67, 11.5)</FibercornC>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -370,10 +635,22 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_GauranlenTree</texPath><sprite>GauranlenTreeA</sprite><size>(256, 256)</size><position>(136, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_GauranlenTree</texPath><sprite>GauranlenTreeB</sprite><size>(256, 256)</size><position>(125, 5.5)</position></li>
-					<li><texPath>Things/Plant/RG_GauranlenTree</texPath><sprite>GauranlenTree_Immature</sprite><size>(256, 256)</size><position>(123, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_GauranlenTree</texPath><sprite>TreeGauranlenmmature</sprite><size>(128, 128)</size><position>(63.5, 5.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_GauranlenTree</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<GauranlenTreeA>(136, 4.5)</GauranlenTreeA>
+							<GauranlenTreeB>(125, 5.5)</GauranlenTreeB>
+							<GauranlenTree_Immature>(123, 11.5)</GauranlenTree_Immature>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_GauranlenTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeGauranlenmmature>(63.5, 5.5)</TreeGauranlenmmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -384,7 +661,13 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/StumpChoppedGauranlen</texPath><sprite>StumpChoppedGauranlen</sprite><size>(128, 128)</size><position>(66, 12.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/StumpChoppedGauranlen</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpChoppedGauranlen>(66, 12.5)</StumpChoppedGauranlen>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -395,7 +678,13 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/StumpSmashedGauranlen</texPath><sprite>StumpSmashedGauranlen</sprite><size>(128, 128)</size><position>(65.5, 7.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/StumpSmashedGauranlen</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpSmashedGauranlen>(65.5, 7.5)</StumpSmashedGauranlen>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -406,10 +695,22 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_PoluxTree</texPath><sprite>PoluxTreeA</sprite><size>(256, 256)</size><position>(125.5, 37.5)</position></li>
-					<li><texPath>Things/Plant/RG_PoluxTree</texPath><sprite>PoluxTreeB</sprite><size>(256, 256)</size><position>(126.5, 31.5)</position></li>
-					<li><texPath>Things/Plant/RG_PoluxTree</texPath><sprite>PoluxTreeC</sprite><size>(256, 256)</size><position>(131, 35.5)</position></li>
-					<li><texPath>Things/Plant/RG_PoluxTree</texPath><sprite>TreePoluxImmature</sprite><size>(128, 128)</size><position>(67, 20.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_PoluxTree</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<PoluxTreeA>(125.5, 37.5)</PoluxTreeA>
+							<PoluxTreeB>(126.5, 31.5)</PoluxTreeB>
+							<PoluxTreeC>(131, 35.5)</PoluxTreeC>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/RG_PoluxTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreePoluxImmature>(67, 20.5)</TreePoluxImmature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -420,9 +721,15 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_RatPalm</texPath><sprite>RatPalmA</sprite><size>(256, 256)</size><position>(121.5, 23.5)</position></li>
-					<li><texPath>Things/Plant/RG_RatPalm</texPath><sprite>RatPalmB</sprite><size>(256, 256)</size><position>(135, 23.5)</position></li>
-					<li><texPath>Things/Plant/RG_RatPalm</texPath><sprite>RatPalmC</sprite><size>(256, 256)</size><position>(135.5, 25.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_RatPalm</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<RatPalmA>(121.5, 23.5)</RatPalmA>
+							<RatPalmB>(135, 23.5)</RatPalmB>
+							<RatPalmC>(135.5, 25.5)</RatPalmC>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -433,12 +740,24 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeGrayPine</texPath><sprite>TreeGrayPineA</sprite><size>(256, 256)</size><position>(124.5, 5.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeGrayPine</texPath><sprite>TreeGrayPineB</sprite><size>(256, 256)</size><position>(132, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeGrayPine</texPath><sprite>TreeGrayPineC</sprite><size>(256, 256)</size><position>(129.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/TreeGrayPine</texPath><sprite>TreeGrayPineA</sprite><size>(128, 128)</size><position>(63.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/TreeGrayPine</texPath><sprite>TreeGrayPineB</sprite><size>(128, 128)</size><position>(66, 7.5)</position></li>
-					<li><texPath>Things/Plant/TreeGrayPine</texPath><sprite>TreeGrayPineC</sprite><size>(128, 128)</size><position>(65, 8.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeGrayPine</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeGrayPineA>(124.5, 5.5)</TreeGrayPineA>
+							<TreeGrayPineB>(132, 7.5)</TreeGrayPineB>
+							<TreeGrayPineC>(129.5, 6.5)</TreeGrayPineC>
+						</positions>
+					</li>
+					<li>
+						<texPath>Things/Plant/TreeGrayPine</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<TreeGrayPineA>(63.5, 7.5)</TreeGrayPineA>
+							<TreeGrayPineB>(66, 7.5)</TreeGrayPineB>
+							<TreeGrayPineC>(65, 8.5)</TreeGrayPineC>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -449,9 +768,15 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_Witchwood</texPath><sprite>WitchwoodA</sprite><size>(256, 256)</size><position>(126, 9.5)</position></li>
-					<li><texPath>Things/Plant/RG_Witchwood</texPath><sprite>WitchwoodB</sprite><size>(256, 256)</size><position>(111, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_Witchwood</texPath><sprite>WitchwoodC</sprite><size>(256, 256)</size><position>(127, 9.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_Witchwood</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<WitchwoodA>(126, 9.5)</WitchwoodA>
+							<WitchwoodB>(111, 8.5)</WitchwoodB>
+							<WitchwoodC>(127, 9.5)</WitchwoodC>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -462,9 +787,15 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/PebbleCactus</texPath><sprite>PebbleCactusA</sprite><size>(64, 64)</size><position>(28, 2.5)</position></li>
-					<li><texPath>Things/Plant/PebbleCactus</texPath><sprite>PebbleCactusB</sprite><size>(64, 64)</size><position>(36.5, 2.5)</position></li>
-					<li><texPath>Things/Plant/PebbleCactus</texPath><sprite>PebbleCactusC</sprite><size>(64, 64)</size><position>(29, 2.5)</position></li>
+					<li>
+						<texPath>Things/Plant/PebbleCactus</texPath>
+						<size>(64, 64)</size>
+						<positions>
+							<PebbleCactusA>(28, 2.5)</PebbleCactusA>
+							<PebbleCactusB>(36.5, 2.5)</PebbleCactusB>
+							<PebbleCactusC>(29, 2.5)</PebbleCactusC>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -475,9 +806,15 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/PollutedChopped</texPath><sprite>StumpChoppedPollutedA</sprite><size>(128, 128)</size><position>(57.5, 14.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/PollutedChopped</texPath><sprite>StumpChoppedPollutedB</sprite><size>(128, 128)</size><position>(60.5, 17.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/PollutedChopped</texPath><sprite>StumpChoppedPollutedC</sprite><size>(128, 128)</size><position>(65, 19.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/PollutedChopped</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpChoppedPollutedA>(57.5, 14.5)</StumpChoppedPollutedA>
+							<StumpChoppedPollutedB>(60.5, 17.5)</StumpChoppedPollutedB>
+							<StumpChoppedPollutedC>(65, 19.5)</StumpChoppedPollutedC>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -488,9 +825,15 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/PollutedSmashed</texPath><sprite>StumpSmashedPollutedA</sprite><size>(128, 128)</size><position>(57.5, 14.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/PollutedSmashed</texPath><sprite>StumpSmashedPollutedB</sprite><size>(128, 128)</size><position>(60.5, 17.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/PollutedSmashed</texPath><sprite>StumpSmashedPollutedC</sprite><size>(128, 128)</size><position>(65.5, 20.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/PollutedSmashed</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpSmashedPollutedA>(57.5, 14.5)</StumpSmashedPollutedA>
+							<StumpSmashedPollutedB>(60.5, 17.5)</StumpSmashedPollutedB>
+							<StumpSmashedPollutedC>(65.5, 20.5)</StumpSmashedPollutedC>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -501,8 +844,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/TreePolux/Chopped</texPath><sprite>StumpChoppedPoluxA</sprite><size>(128, 128)</size><position>(63, 14.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/TreePolux/Chopped</texPath><sprite>StumpChoppedPoluxB</sprite><size>(128, 128)</size><position>(71.5, 13.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/TreePolux/Chopped</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpChoppedPoluxA>(63, 14.5)</StumpChoppedPoluxA>
+							<StumpChoppedPoluxB>(71.5, 13.5)</StumpChoppedPoluxB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -513,8 +862,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/TreePolux/Smashed</texPath><sprite>StumpSmashedPoluxA</sprite><size>(128, 128)</size><position>(62.5, 11.5)</position></li>
-					<li><texPath>Things/Plant/Stumps/TreePolux/Smashed</texPath><sprite>StumpSmashedPoluxB</sprite><size>(128, 128)</size><position>(69.5, 11.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/TreePolux/Smashed</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpSmashedPoluxA>(62.5, 11.5)</StumpSmashedPoluxA>
+							<StumpSmashedPoluxB>(69.5, 11.5)</StumpSmashedPoluxB>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -525,7 +880,13 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/StumpChopped_HarbingerTree</texPath><sprite>StumpChopped_HarbingerTree</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/StumpChopped_HarbingerTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpChopped_HarbingerTree>(61.5, 9.5)</StumpChopped_HarbingerTree>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -536,7 +897,13 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/Stumps/StumpSmashed_HarbingerTree</texPath><sprite>StumpSmashed_HarbingerTree</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+					<li>
+						<texPath>Things/Plant/Stumps/StumpSmashed_HarbingerTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpSmashed_HarbingerTree>(61.5, 9.5)</StumpSmashed_HarbingerTree>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -547,10 +914,16 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/TreeHarbinger</texPath><sprite>HarbingerTree_1</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
-					<li><texPath>Things/Plant/TreeHarbinger</texPath><sprite>HarbingerTree_2</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
-					<li><texPath>Things/Plant/TreeHarbinger</texPath><sprite>HarbingerTree_3</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
-					<li><texPath>Things/Plant/TreeHarbinger</texPath><sprite>HarbingerTree_4</sprite><size>(128, 128)</size><position>(61.5, 9.5)</position></li>
+					<li>
+						<texPath>Things/Plant/TreeHarbinger</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<HarbingerTree_1>(61.5, 9.5)</HarbingerTree_1>
+							<HarbingerTree_2>(61.5, 9.5)</HarbingerTree_2>
+							<HarbingerTree_3>(61.5, 9.5)</HarbingerTree_3>
+							<HarbingerTree_4>(61.5, 9.5)</HarbingerTree_4>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -561,8 +934,14 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/TreeArchean/ArcheanTree</texPath><sprite>ArcheanTree</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
-					<li><texPath>Things/Plant/TreeArchean/ArcheanTree</texPath><sprite>ArcheanTree_Leafless</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+					<li>
+						<texPath>Things/Plant/TreeArchean/ArcheanTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<ArcheanTree>(61.5, 6.5)</ArcheanTree>
+							<ArcheanTree_Leafless>(61.5, 6.5)</ArcheanTree_Leafless>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -573,7 +952,13 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/TreeArchean/StumpChoppedArcheanTree</texPath><sprite>StumpChoppedArcheanTree</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+					<li>
+						<texPath>Things/Plant/TreeArchean/StumpChoppedArcheanTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpChoppedArcheanTree>(61.5, 6.5)</StumpChoppedArcheanTree>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -584,7 +969,13 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/TreeArchean/StumpSmashedArcheanTree</texPath><sprite>StumpSmashedArcheanTree</sprite><size>(128, 128)</size><position>(61.5, 6.5)</position></li>
+					<li>
+						<texPath>Things/Plant/TreeArchean/StumpSmashedArcheanTree</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<StumpSmashedArcheanTree>(61.5, 6.5)</StumpSmashedArcheanTree>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>
@@ -595,11 +986,17 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>SnagrootA</sprite><size>(128, 128)</size><position>(64.5, 14.5)</position></li>
-					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>SnagrootB</sprite><size>(128, 128)</size><position>(66.5, 13.5)</position></li>
-					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>SnagrootC</sprite><size>(128, 128)</size><position>(64, 15.5)</position></li>
-					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>SnagrootD</sprite><size>(128, 128)</size><position>(63, 15.5)</position></li>
-					<li><texPath>Things/Plant/TreeSnagroot</texPath><sprite>TreeSnagroot_Immature</sprite><size>(128, 128)</size><position>(61.5, 15.5)</position></li>
+					<li>
+						<texPath>Things/Plant/TreeSnagroot</texPath>
+						<size>(128, 128)</size>
+						<positions>
+							<SnagrootA>(64.5, 14.5)</SnagrootA>
+							<SnagrootB>(66.5, 13.5)</SnagrootB>
+							<SnagrootC>(64, 15.5)</SnagrootC>
+							<SnagrootD>(63, 15.5)</SnagrootD>
+							<TreeSnagroot_Immature>(61.5, 15.5)</TreeSnagroot_Immature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</value>

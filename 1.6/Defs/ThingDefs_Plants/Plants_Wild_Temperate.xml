@@ -38,6 +38,23 @@
 			<wildOrder>2</wildOrder>
 			<purpose>Food</purpose>
 		</plant>
+		<modExtensions>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<castRealisticShadow>true</castRealisticShadow>
+				<isLowPlant>true</isLowPlant>
+				<ShadowAnchor>
+					<li>
+						<texPath>Things/Plant/RG_RaspberryPlant</texPath>
+						<size>(2048, 2048)</size>
+						<positions>
+							<RaspberryPlant>(1120, 102.5)</RaspberryPlant>
+							<RaspberryPlant_Immature>(1095, 102.5)</RaspberryPlant_Immature>
+							<RaspberryPlant_Leafless>(1120, 102.5)</RaspberryPlant_Leafless>
+						</positions>
+					</li>
+				</ShadowAnchor>
+			</li>
+		</modExtensions>
 	</ThingDef>
 	<ThingDef ParentName="PlantBase">
 		<defName>RG_Plant_TemperateIvy</defName>
@@ -287,9 +304,15 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeCornish</texPath><sprite>TreeCornishA</sprite><size>(256, 256)</size><position>(128, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCornish</texPath><sprite>TreeCornishB</sprite><size>(256, 256)</size><position>(131.5, 4.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeCornish</texPath><sprite>TreeCornish_Immature</sprite><size>(256, 256)</size><position>(122.5, 5.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeCornish</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeCornishA>(128, 4.5)</TreeCornishA>
+							<TreeCornishB>(131.5, 4.5)</TreeCornishB>
+							<TreeCornish_Immature>(122.5, 5.5)</TreeCornish_Immature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>

@@ -318,9 +318,15 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeTallPalm</texPath><sprite>TreeTallPalmA</sprite><size>(256, 256)</size><position>(143, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTallPalm</texPath><sprite>TreeTallPalmB</sprite><size>(256, 256)</size><position>(113.5, 7.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeTallPalm</texPath><sprite>TreePalm_Immature</sprite><size>(256, 256)</size><position>(126, 15.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeTallPalm</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeTallPalmA>(143, 7.5)</TreeTallPalmA>
+							<TreeTallPalmB>(113.5, 7.5)</TreeTallPalmB>
+							<TreePalm_Immature>(126, 15.5)</TreePalm_Immature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>

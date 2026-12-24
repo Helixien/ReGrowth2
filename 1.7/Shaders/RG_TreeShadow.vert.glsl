@@ -1,8 +1,10 @@
 #version 450
 
 layout(location = 0) in vec3 inPosition; // @vertex Position required
+layout(location = 2) in vec4 inColor; // @vertex Color optional @default = vec4(0.0, 0.0, 0.0, 0.0)
 layout(location = 3) in vec4 inUv0; // @vertex TexCoord0 required
 layout(location = 4) in vec4 inUv1; // @vertex TexCoord1 required
+layout(location = 0) out vec4 vColor;
 layout(location = 1) out vec3 vUv;
 
 layout(push_constant) uniform Push { mat4 modelMatrix; } push;
@@ -25,6 +27,7 @@ layout(set = 2, binding = 0) uniform MaterialUniforms
 
 void main()
 {
+    vColor = mix(uMaterial._RGShadowColor, vec4(1.0), inColor.r);
     vUv = vec3(inUv0.xy, inUv1.z);
     if (inUv1.z < 0.0)
     {

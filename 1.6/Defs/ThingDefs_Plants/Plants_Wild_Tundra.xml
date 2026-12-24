@@ -138,10 +138,16 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TundraTreePine</texPath><sprite>TundraTreePineA</sprite><size>(256, 256)</size><position>(125, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TundraTreePine</texPath><sprite>TundraTreePineB</sprite><size>(256, 256)</size><position>(128.5, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TundraTreePine</texPath><sprite>TundraTreePine_Immature</sprite><size>(256, 256)</size><position>(129, 6.5)</position></li>
-					<li><texPath>Things/Plant/RG_TundraTreePine</texPath><sprite>TundraTreePine_Polluted</sprite><size>(256, 256)</size><position>(125, 8.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TundraTreePine</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TundraTreePineA>(125, 8.5)</TundraTreePineA>
+							<TundraTreePineB>(128.5, 8.5)</TundraTreePineB>
+							<TundraTreePine_Immature>(129, 6.5)</TundraTreePine_Immature>
+							<TundraTreePine_Polluted>(125, 8.5)</TundraTreePine_Polluted>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>

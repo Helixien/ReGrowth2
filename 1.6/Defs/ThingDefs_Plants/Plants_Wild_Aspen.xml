@@ -210,14 +210,20 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeRedAspenA</sprite><size>(256, 256)</size><position>(126.5, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeRedAspenB</sprite><size>(256, 256)</size><position>(125, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeRedAspenC</sprite><size>(256, 256)</size><position>(124, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeBirch_LeaflessA</sprite><size>(256, 256)</size><position>(128, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeBirch_LeaflessB</sprite><size>(256, 256)</size><position>(125.5, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeBirch_LeaflessC</sprite><size>(256, 256)</size><position>(123.5, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeRedAspen_Immature</sprite><size>(256, 256)</size><position>(129.5, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeRedAspen</texPath><sprite>TreeYellowAspen_Immature</sprite><size>(256, 256)</size><position>(129.5, 8.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeRedAspen</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeRedAspenA>(126.5, 8.5)</TreeRedAspenA>
+							<TreeRedAspenB>(125, 11.5)</TreeRedAspenB>
+							<TreeRedAspenC>(124, 12.5)</TreeRedAspenC>
+							<TreeBirch_LeaflessA>(128, 8.5)</TreeBirch_LeaflessA>
+							<TreeBirch_LeaflessB>(125.5, 11.5)</TreeBirch_LeaflessB>
+							<TreeBirch_LeaflessC>(123.5, 12.5)</TreeBirch_LeaflessC>
+							<TreeRedAspen_Immature>(129.5, 8.5)</TreeRedAspen_Immature>
+							<TreeYellowAspen_Immature>(129.5, 8.5)</TreeYellowAspen_Immature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>
@@ -259,14 +265,20 @@
 		<modExtensions>
 			<li Class="ReGrowthCore.ShadowExtensionPlants">
 				<ShadowAnchor>
-					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeYellowAspenA</sprite><size>(256, 256)</size><position>(126.5, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeYellowAspenB</sprite><size>(256, 256)</size><position>(125, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeYellowAspenC</sprite><size>(256, 256)</size><position>(124, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeBirch_LeaflessA</sprite><size>(256, 256)</size><position>(128, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeBirch_LeaflessB</sprite><size>(256, 256)</size><position>(125.5, 11.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeBirch_LeaflessC</sprite><size>(256, 256)</size><position>(123.5, 12.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeRedAspen_Immature</sprite><size>(256, 256)</size><position>(129.5, 8.5)</position></li>
-					<li><texPath>Things/Plant/RG_TreeYellowAspen</texPath><sprite>TreeYellowAspen_Immature</sprite><size>(256, 256)</size><position>(129.5, 8.5)</position></li>
+					<li>
+						<texPath>Things/Plant/RG_TreeYellowAspen</texPath>
+						<size>(256, 256)</size>
+						<positions>
+							<TreeYellowAspenA>(126.5, 8.5)</TreeYellowAspenA>
+							<TreeYellowAspenB>(125, 11.5)</TreeYellowAspenB>
+							<TreeYellowAspenC>(124, 12.5)</TreeYellowAspenC>
+							<TreeBirch_LeaflessA>(128, 8.5)</TreeBirch_LeaflessA>
+							<TreeBirch_LeaflessB>(125.5, 11.5)</TreeBirch_LeaflessB>
+							<TreeBirch_LeaflessC>(123.5, 12.5)</TreeBirch_LeaflessC>
+							<TreeRedAspen_Immature>(129.5, 8.5)</TreeRedAspen_Immature>
+							<TreeYellowAspen_Immature>(129.5, 8.5)</TreeYellowAspen_Immature>
+						</positions>
+					</li>
 				</ShadowAnchor>
 			</li>
 		</modExtensions>

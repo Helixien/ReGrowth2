@@ -1,5 +1,4 @@
 using HarmonyLib;
-using RimWorld;
 using System.Collections.Generic;
 using System.Reflection.Emit;
 using UnityEngine;
@@ -33,8 +32,8 @@ namespace ReGrowthCore
             float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed, Thing thing)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (thing is Mineable && ShadowRenderer.TryGetSprite(ShadowRenderer.SystemFor(thing, ShadowSystem.Boulders),
-                layer, material, out var plane))
+            if (ShadowEligibility.IsBoulder(thing)
+                && ShadowRenderer.TryGetSprite(ShadowSystem.Boulders, layer, material, out var plane))
                 BoulderShadow.Print(plane, thing.def.fillPercent);
         }
     }

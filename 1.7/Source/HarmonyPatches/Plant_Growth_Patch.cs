@@ -26,7 +26,7 @@ namespace ReGrowthCore
 
             var settings = __instance.def.GetModExtension<ShadowExtensionPlants>();
             if (settings?.minimumGrowth is not { } threshold || (__state < threshold) == (__instance.Growth < threshold)
-                || !(settings.castRealisticShadow ?? __instance.def.plant.IsTree))
+                || !ShadowEligibility.Casts(__instance.def.plant.IsTree, settings))
                 return;
 
             __instance.Map.mapDrawer?.MapMeshDirty(__instance.Position, MapMeshFlagDefOf.Things);
