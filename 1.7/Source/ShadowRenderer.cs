@@ -1,4 +1,3 @@
-using HarmonyLib;
 using RimWorld;
 using System;
 using System.Diagnostics;
@@ -31,25 +30,26 @@ namespace ReGrowthCore
 
     internal static class ShadowRenderer
     {
-        private static readonly Harmony harmony = new("ReGrowthCore.RealisticShadows");
-
-        // Install each hook once, and only while a selected feature uses it.
-        // The profiler can temporarily narrow the selection without repatching.
-        private static readonly (ShadowSystem systems, Type patch)[] patches = [
-            (ShadowSystem.SunLayer, typeof(SectionLayer_SunShadows_Regenerate_Patch)),
-            (ShadowSystem.Structures, typeof(Graphic_Shadow_Print_Structure_Patch)),
-            (ShadowSystem.Structures | ShadowSystem.Pawns, typeof(Graphic_Shadow_DrawWorker_Patch)),
-            (ShadowSystem.Doors, typeof(Building_Door_DrawMovers_Patch)),
-            (ShadowSystem.Doors, typeof(DoorGraphic_Draw_Patch)),
-            (ShadowSystem.TreePair, typeof(Plant_Print_Patch)),
-            (ShadowSystem.Boulders, typeof(Graphic_Print_BoulderShadow_Patch)),
-            (ShadowSystem.Sprites, typeof(SkyManager_SkyManagerUpdate_Patch)),
-            (ShadowSystem.All, typeof(ShadowLoad_Patch))
-        ];
+        private static ShadowSystem mode = ShadowSystem.All;
 
         internal static ShadowSystem Configured { get; private set; }
-        internal static ShadowSystem Mode = ShadowSystem.All;
-        internal static ShadowSystem Active => Configured & Mode;
+        internal static ShadowSystem Active { get; private set; }
+
+        // Settings and profiler passes use the same transition. A baseline
+        // must also unregister wind updates from the previous tree pass.
+        internal static ShadowSystem Mode
+        {
+            get => mode;
+            set
+            {
+                var next = Configured & value;
+                if (Enabled(ShadowSystem.TreePair) && (next & ShadowSystem.TreePair) == 0)
+                    TreeShadow.StopWind();
+                mode = value;
+                Active = next;
+            }
+        }
+
         internal static bool Enabled(ShadowSystem systems) => (Active & systems) != 0;
 
         internal static void Configure(ShadowSystem selected)
@@ -57,40 +57,18 @@ namespace ReGrowthCore
             if (selected == Configured)
                 return;
 
-            long start = Stopwatch.GetTimestamp();
             ShadowSystem previous = Active;
             ShadowProfiler.Reset(selected);
-            foreach (var (systems, type) in patches)
-            {
-                bool install = (selected & systems) != 0;
-                if (install == ((Configured & systems) != 0))
-                    continue;
+            long start = Stopwatch.GetTimestamp();
+            ShadowPatches.Apply(Configured, selected);
+            ShadowProfiler.PatchMs = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
 
-                var processor = harmony.CreateClassProcessor(type);
-                if (install)
-                    processor.Patch();
-                else
-                    processor.Unpatch();
-            }
-
-            if ((Configured & ShadowSystem.TreePair) != 0 && (selected & ShadowSystem.TreePair) == 0)
-                TreeShadow.StopWind();
             if ((Configured & ShadowSystem.SunLayer) != 0 && (selected & ShadowSystem.SunLayer) == 0)
-                SectionLayer_SunShadows_Regenerate_Patch.ClearStencils();
+                SectionShadow.ClearStencils();
 
             Configured = selected;
             Mode = ShadowSystem.All;
-            ShadowProfiling.PatchMs = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
             Invalidate(previous ^ Active);
-        }
-
-        internal static void CountRebuilds(bool enable)
-        {
-            var counter = harmony.CreateClassProcessor(typeof(ShadowRebuildCount_Patch));
-            if (enable)
-                counter.Patch();
-            else
-                counter.Unpatch();
         }
 
         internal static void Invalidate(ShadowSystem changed)
@@ -139,34 +117,36 @@ namespace ReGrowthCore
 
             if ((enabled & ShadowSystem.Structures) == 0 || thing is not Building)
                 return ShadowSystem.None;
+
+            // Wood and stone fences can share the same atlas. Check the actual material.
+            if (def.defName == "Fence")
+                return (enabled & ShadowSystem.Walls) != 0
+                    && thing.Stuff?.stuffProps?.categories?.Contains(StuffCategoryDefOf.Woody) == true
+                    ? ShadowSystem.Walls : ShadowSystem.None;
+
             return enabled & StructureShadow.SystemFor(def);
         }
 
-        // Called immediately after the game printed the sprite. Its last four
-        // vertices describe the actual atlas variant, flip and world position.
-        internal static bool PrintSprite(Thing thing, MapDrawLayer layer, Material material, Vector2 size,
-            Material source = null, bool baseSprite = true)
+        // Both sprite hooks use the four corners that the game just printed.
+        // Eligibility is checked before looking up materials or touching the mesh.
+        internal static bool TryGetSprite(Thing thing, MapDrawLayer layer, Material material, out ShadowPlane plane)
         {
+            plane = default;
             if (!DebugViewSettings.drawShadows)
                 return false;
 
             var system = SystemFor(thing, ShadowSystem.Sprites);
             if (system == ShadowSystem.None)
                 return false;
-            bool boulder = system == ShadowSystem.Boulders;
-            bool maskOnly = !boulder && (!baseSprite || (system & ShadowSystem.Trees) == 0);
-            if (maskOnly && (system & ShadowSystem.TreeMask) == 0)
-                return false;
 
-            var sample = ShadowProfiling.Building;
-            long start = sample == null ? 0 : Stopwatch.GetTimestamp();
-            bool cast = false;
-            if (ShadowPlane.TryGet(layer, material, out var plane))
-                cast = boulder ? plane.PrintBoulder(Mathf.Clamp01(thing.def.fillPercent))
-                    : TreeShadow.TryPrint(plane, (Plant)thing, size, source, maskOnly, ref start);
-            if (!maskOnly)
-                sample?.RecordBuild(boulder ? ShadowSystem.Boulders : ShadowSystem.Trees, start, cast, !cast);
-            return cast;
+            long start = ShadowProfiler.StartBuild();
+            if (ShadowPlane.TryGet(layer, material, system, start, out plane))
+                return true;
+
+            var cast = system & (ShadowSystem.Trees | ShadowSystem.Boulders);
+            if (cast != ShadowSystem.None)
+                ShadowProfiler.Building?.RecordBuild(cast, start, false, true);
+            return false;
         }
 
         // Graphic_Shadow has separate static and realtime entry points. Both
@@ -177,29 +157,37 @@ namespace ReGrowthCore
             if (data == null || data.volume.y <= 0f)
                 return false;
             var system = SystemFor(thing, ShadowSystem.Structures);
-            if (system == ShadowSystem.None ||
-                (data != thing.def.graphicData?.shadowData && data != thing.Graphic?.data?.shadowData))
+            if (system == ShadowSystem.None)
+                return false;
+
+            var graphic = thing.Graphic;
+            if (data != thing.def.graphicData?.shadowData && data != graphic?.data?.shadowData)
                 return false;
 
             // Graphic_Random prints the variant before the collection. Skip
             // the latter if both inherited the same shadow data.
-            if (thing.Graphic is Graphic_Random random && random.ShadowGraphic == current
+            if (graphic is Graphic_Random random && random.ShadowGraphic == current
                 && random.SubGraphicFor(thing)?.data?.shadowData == data)
                 return true;
 
-            var sample = ShadowProfiling.Building;
-            long start = sample == null ? 0 : Stopwatch.GetTimestamp();
-            if (!StructureShadow.TryGet(thing, thing.Graphic, facing, angle, out var shadow))
+            return TryRenderStructure(thing, graphic, system, data.volume.y, facing, angle, layer, origin);
+        }
+
+        internal static bool TryRenderStructure(Thing thing, Graphic graphic, ShadowSystem system,
+            float height, Rot4 facing, float angle, SectionLayer layer, Vector3 origin)
+        {
+            long start = ShadowProfiler.StartBuild();
+            if (!StructureShadow.TryGet(thing, graphic, facing, angle, out var shadow))
                 return false;
             if (layer != null)
             {
-                shadow.Print(layer.GetSubMesh(MatBases.SunShadowFade), thing, data.volume.y, true);
-                sample?.RecordBuild(system, start, true);
+                shadow.Print(layer.GetSubMesh(MatBases.SunShadowFade), thing, height, true);
+                ShadowProfiler.Building?.RecordBuild(system, start, true);
             }
             else
             {
-                shadow.Draw(origin, data.volume.y, true, false);
-                ShadowProfiling.Drawing?.RecordDraw(system);
+                shadow.Draw(origin, height, true, false);
+                ShadowProfiler.Drawing?.RecordDraw(system);
             }
             return true;
         }

@@ -33,7 +33,9 @@ namespace ReGrowthCore
                 return null;
 
             // Coarsen detailed outlines before falling back to vanilla.
-            for (float tolerance = InitialTolerance; tolerance < 3f; tolerance *= 1.5f)
+            // The fifth pass fits dense four-way razor wire into the same vertex budget.
+            float tolerance = InitialTolerance;
+            for (int pass = 0; pass < 5; pass++, tolerance *= 1.5f)
             {
                 if (TryTrace(solid, size, tolerance, out var outline))
                     return outline;

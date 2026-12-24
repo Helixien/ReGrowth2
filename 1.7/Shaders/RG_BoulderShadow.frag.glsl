@@ -6,7 +6,7 @@ layout(location = 2) flat in vec4 vTile;
 layout(location = 0) out vec4 outColor;
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
-    vec4 _RGTreeShadowColor;
+    vec4 _RGShadowColor;
     vec4 _MainTex_ST; // @default = vec4(0.0, 0.0, 1.0, 1.0)
 } uMaterial;
 layout(set = 2, binding = 1) uniform sampler2D _MainTex;
@@ -55,7 +55,7 @@ void main()
         vec2 uv = vTile.xy + clamp((start + span * t) * vTile.zw, -limit, limit);
         if (textureGrad(_MainTex, uv, dx, dy).a >= 0.5)
         {
-            outColor = uMaterial._RGTreeShadowColor;
+            outColor = uMaterial._RGShadowColor;
             return;
         }
     }

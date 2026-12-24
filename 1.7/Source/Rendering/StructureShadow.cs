@@ -11,15 +11,18 @@ namespace ReGrowthCore
         private readonly Quaternion rotation;
         private readonly Vector2 size;
         private readonly bool flip;
+        private readonly bool linked;
         private readonly Vector3 offset;
 
-        private StructureShadow(ShadowOutline outline, Quaternion rotation, Vector2 size, bool flip, Vector3 offset)
+        private StructureShadow(ShadowOutline outline, Quaternion rotation, Vector2 size, bool flip,
+            Vector3 offset, bool linked = false)
         {
             this.outline = outline;
             this.rotation = rotation;
             this.size = size;
             this.flip = flip;
             this.offset = offset;
+            this.linked = linked;
         }
 
         public static ShadowSystem SystemFor(ThingDef def)
@@ -69,14 +72,18 @@ namespace ReGrowthCore
 
             if (graphic is Graphic_Linked linked)
             {
-                var linkedOutline = ShadowAtlas.GetOutline(thing, linked);
+                var linkedOutline = ShadowAtlas.ForLinked(thing, linked);
                 if (linkedOutline == null)
                     return false;
-                shadow = new StructureShadow(linkedOutline, Quaternion.identity, Vector2.one, false, Vector3.zero);
+                shadow = new StructureShadow(linkedOutline, Quaternion.identity, Vector2.one, false, Vector3.zero, linked: true);
                 return true;
             }
 
-            // Match Graphic.Print: directional artwork switches width and depth
+            // Natural rocks without a linked wall atlas keep their cell shadow.
+            if (thing.def.building?.isNaturalRock == true)
+                return false;
+
+            // Directional artwork switches width and depth
             // when facing sideways, while a single sprite rotates as a whole.
             var outline = ShadowAtlas.ForMaterial(graphic.MatAt(facing, thing));
             var size = graphic.drawSize;
@@ -101,7 +108,10 @@ namespace ReGrowthCore
 
         public void Print(LayerSubMesh mesh, Thing thing, float height, bool fade)
         {
-            outline.PrintSprite(mesh, thing.TrueCenter() + offset, rotation, size, flip, height, fade);
+            if (linked && !fade)
+                outline.Print(mesh, thing.Position, height);
+            else
+                outline.PrintSprite(mesh, thing.TrueCenter() + offset, rotation, size, flip, height, fade);
         }
 
         public void Draw(Vector3 position, float height, bool fade, bool addOffset)

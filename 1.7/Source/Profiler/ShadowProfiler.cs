@@ -1,15 +1,18 @@
-using HarmonyLib;
 using LudeonTK;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Reflection;
 using Verse;
 
 namespace ReGrowthCore
 {
     internal static class ShadowProfiler
     {
+        internal static ShadowCounters Building;
+        internal static ShadowCounters Drawing;
+        internal static double PatchMs;
+        internal static long StartBuild() => Building == null ? 0 : Stopwatch.GetTimestamp();
+
         private static readonly ShadowSystem[] allModes = [
             ShadowSystem.None, ShadowSystem.TreePair, ShadowSystem.Trees, ShadowSystem.TreeMask, ShadowSystem.Boulders,
             ShadowSystem.Rocks, ShadowSystem.Pawns, ShadowSystem.Ancients, ShadowSystem.Exostriders,
@@ -33,6 +36,7 @@ namespace ReGrowthCore
             ShadowSystem.TreeMask => "Tree mask",
             ShadowSystem.Rocks => "Rocks / ores",
             ShadowSystem.Ancients => "Ancients / wrecks",
+            ShadowSystem.Walls => "Walls / fences",
             ShadowSystem.All => ShadowRenderer.Configured == ShadowSystem.All ? "All together" : "All enabled",
             _ => mode.ToString()
         };
@@ -66,7 +70,7 @@ namespace ReGrowthCore
             Results = null;
             Rebuilds?.Stop();
             Rebuilds = null;
-            ShadowProfiling.Building = null;
+            Building = null;
             if (!Prefs.DevMode)
             {
                 Loads.Clear();
@@ -80,101 +84,19 @@ namespace ReGrowthCore
                 Loads.Clear();
             LoadName = name;
             var sample = new ShadowSample(ShadowRenderer.Mode);
-            ShadowProfiling.Building = sample.Counters;
+            Building = sample.Counters;
             sample.StartLoad();
             return sample;
         }
 
         internal static void FinishLoad(ShadowSample sample)
         {
-            if (ShadowProfiling.Building != sample.Counters)
+            if (Building != sample.Counters)
                 return;
 
-            ShadowProfiling.Building = null;
+            Building = null;
             sample.FinishLoad();
             Loads[sample.Mode] = sample;
-        }
-    }
-
-    [HarmonyPatch]
-    internal static class ShadowLoad_Patch
-    {
-        private static IEnumerable<MethodBase> TargetMethods()
-        {
-            yield return AccessTools.Method(typeof(SavedGameLoaderNow), nameof(SavedGameLoaderNow.LoadGameFromSaveFileNow));
-            yield return AccessTools.Method(typeof(Game), nameof(Game.InitNewGame));
-        }
-
-        private static void Prefix(object[] __args, out ShadowSample __state)
-        {
-            __state = ShadowProfiler.BeginLoad(__args.Length == 0 ? null : (string)__args[0]);
-        }
-
-        private static void Postfix(ShadowSample __state)
-        {
-            // Map.FinalizeInit queues RegenerateEverythingNow. Time through that
-            // work on the main thread, including all maps in the save.
-            if (__state != null)
-                LongEventHandler.ExecuteWhenFinished(() => ShadowProfiler.FinishLoad(__state));
-        }
-
-        private static void Finalizer(Exception __exception, ShadowSample __state)
-        {
-            if (__exception != null && ShadowProfiling.Building == __state?.Counters)
-                ShadowProfiling.Building = null;
-        }
-    }
-
-    // Count completed section rebuilds during ordinary play. Opening the profiler
-    // freezes the counters before any mode switches or forced rebuilds can run.
-    internal sealed class ShadowRebuildCount
-    {
-        private readonly long started;
-
-        internal ShadowRebuildCount()
-        {
-            ShadowRenderer.CountRebuilds(true);
-            started = Stopwatch.GetTimestamp();
-        }
-
-        internal readonly ShadowSystem Mode = ShadowRenderer.Mode;
-        internal readonly int MapId = Find.CurrentMap.uniqueID;
-        internal int Things;
-        internal int Sun;
-        internal double? Seconds { get; private set; }
-
-        internal void Stop()
-        {
-            if (Seconds.HasValue)
-                return;
-            Seconds = Stopwatch.GetElapsedTime(started).TotalSeconds;
-            ShadowRenderer.CountRebuilds(false);
-        }
-
-        public override string ToString()
-        {
-            double elapsed = Seconds.GetValueOrDefault();
-            return $"{ShadowProfiler.Name(Mode)} in {elapsed:F1} s    Things {Things} ({Things / elapsed:F2}/s)    Sun {Sun} ({Sun / elapsed:F2}/s)";
-        }
-    }
-
-    [HarmonyPatch]
-    internal static class ShadowRebuildCount_Patch
-    {
-        private static IEnumerable<MethodBase> TargetMethods()
-        {
-            yield return AccessTools.Method(typeof(SectionLayer_ThingsGeneral), nameof(SectionLayer.Regenerate));
-            yield return AccessTools.Method(ShadowProfiler.SunLayer, nameof(SectionLayer.Regenerate));
-        }
-
-        private static void Postfix(SectionLayer __instance, Section ___section)
-        {
-            if (ShadowProfiler.Rebuilds is not { Seconds: null } count || ___section.map.uniqueID != count.MapId)
-                return;
-            if (__instance is SectionLayer_ThingsGeneral)
-                count.Things++;
-            else if (__instance.GetType() == ShadowProfiler.SunLayer)
-                count.Sun++;
         }
     }
 }

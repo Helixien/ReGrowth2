@@ -9,9 +9,9 @@ using Verse;
 namespace ReGrowthCore
 {
     [HarmonyPatch(typeof(Plant), nameof(Plant.Print))]
-    public static class Plant_Print_Patch
+    internal static class Plant_Print_Patch
     {
-        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
+        private static List<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions, ILGenerator generator)
         {
             var codes = new List<CodeInstruction>(instructions);
             var atlas = AccessTools.Method(typeof(Graphic), nameof(Graphic.TryGetTextureAtlasReplacementInfo));
@@ -23,7 +23,7 @@ namespace ReGrowthCore
             int shadowIndex = codes.FindIndex(code => code.Calls(shadow));
 
             // Plant.Print draws the selected plant sprite, then an optional snow
-            // overlay. Only the base sprite should cast a shadow.
+            // overlay. Project both from the same trunk.
             if (planes.Count != 2 || shadowIndex <= codes.IndexOf(planes[1])
                 || shadowIndex != codes.FindLastIndex(code => code.Calls(shadow)))
             {
@@ -32,28 +32,28 @@ namespace ReGrowthCore
             }
 
             // Keep the result local to this Plant.Print call, including multi-sprite trees.
-            var printed = generator.DeclareLocal(typeof(bool));
+            var state = generator.DeclareLocal(typeof(TreeShadow));
             var source = generator.DeclareLocal(typeof(Material));
             int planeIndex = codes.IndexOf(planes[0]);
-            codes[shadowIndex].opcode = OpCodes.Ldloc;
-            codes[shadowIndex].operand = printed;
+            codes[shadowIndex].opcode = OpCodes.Ldloca;
+            codes[shadowIndex].operand = state;
             codes.Insert(shadowIndex + 1, new CodeInstruction(OpCodes.Ldarg_0));
             codes.Insert(shadowIndex + 2, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintFallbackShadow)));
 
-            // Both layers protect the tree at their own depth. Only the base casts.
+            // The second layer contributes snow pixels to the same silhouette.
             for (int i = planes.Count - 1; i >= 0; i--)
             {
                 int index = codes.IndexOf(planes[i]);
                 codes[index].opcode = OpCodes.Ldarg_0;
                 codes[index].operand = null;
-                codes.Insert(index + 1, new CodeInstruction(OpCodes.Ldloca, printed));
+                codes.Insert(index + 1, new CodeInstruction(OpCodes.Ldloca, state));
                 codes.Insert(index + 2, new CodeInstruction(OpCodes.Ldloc, source));
-                codes.Insert(index + 3, new CodeInstruction(i == 0 ? OpCodes.Ldc_I4_1 : OpCodes.Ldc_I4_0));
+                codes.Insert(index + 3, new CodeInstruction(i == 0 ? OpCodes.Ldc_I4_0 : OpCodes.Ldc_I4_1));
                 codes.Insert(index + 4, CodeInstruction.Call(typeof(Plant_Print_Patch), nameof(PrintPlant)));
             }
 
             // Hold on to the chosen variant before the game replaces it with a
-            // shared atlas. Only the base sprite determines the trunk position.
+            // shared atlas. This includes the polluted variant on polluted cells.
             if (atlasIndex >= 0 && atlasIndex < planeIndex)
             {
                 codes[atlasIndex].opcode = OpCodes.Ldloca;
@@ -73,19 +73,20 @@ namespace ReGrowthCore
 
         private static void PrintPlant(MapDrawLayer layer, Vector3 center, Vector2 size, Material material,
             float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed,
-            Plant plant, ref bool printed, Material source, bool baseSprite)
+            Plant plant, ref TreeShadow state, Material source, bool snow)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            printed |= ShadowRenderer.PrintSprite(plant, layer, material, size, source, baseSprite && rotation == 0f);
+            if (ShadowRenderer.TryGetSprite(plant, layer, material, out var plane))
+                state.Print(plane, plant, size, source, snow, rotation);
         }
 
         private static void PrintFallbackShadow(SectionLayer layer, Vector3 center, Vector3 volume, Rot4 rotation,
-            bool printed, Plant plant)
+            ref TreeShadow state, Plant plant)
         {
-            if (printed)
+            if (state.Printed)
                 return;
 
-            var sample = ShadowProfiling.Building;
+            var sample = ShadowProfiler.Building;
             bool measure = sample != null && plant.def.plant.IsTree && DebugViewSettings.drawShadows;
             long start = measure ? Stopwatch.GetTimestamp() : 0;
             Printer_Shadow.PrintShadow(layer, center, volume, rotation);

@@ -3,8 +3,8 @@ using Verse;
 
 namespace ReGrowthCore
 {
-    // Intercept the existing shadow rather than adding one to every ruin. A
-    // shadowless prop, attachment or deactivated variant must stay shadowless.
+    // Replace existing shadows here. Ancient razor wire has no shadow data
+    // and is handled separately when its linked graphic is printed.
     [HarmonyPatch(typeof(Graphic_Shadow), nameof(Graphic_Shadow.Print))]
     internal static class Graphic_Shadow_Print_Structure_Patch
     {

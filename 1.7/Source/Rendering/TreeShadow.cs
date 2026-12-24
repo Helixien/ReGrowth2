@@ -7,13 +7,36 @@ using Verse;
 
 namespace ReGrowthCore
 {
-    internal static class TreeShadow
+    internal struct TreeShadow
     {
         // TreeBase uses 0.35 as the cast height before growth scaling.
         private const float DefaultHeight = 0.35f;
         private static readonly HashSet<Material> windMaterials = new();
 
-        public static bool TryPrint(in ShadowPlane quad, Plant plant, Vector2 size, Material source,
+        // One instance per Plant.Print. Snow reuses the most recent base quad.
+        // Only a successful base cast suppresses the vanilla shadow.
+        internal bool Printed { get; private set; }
+        private LayerSubMesh cast;
+        private int castFirst;
+        private float cropHeight;
+
+        internal void Print(in ShadowPlane quad, Plant plant, Vector2 size, Material source, bool snow, float rotation)
+        {
+            if (!snow)
+                cast = null;
+
+            bool maskOnly = rotation != 0f || (quad.System & ShadowSystem.Trees) == 0 || (snow && cast == null);
+            if (maskOnly && (quad.System & ShadowSystem.TreeMask) == 0)
+                return;
+
+            long start = quad.Started;
+            bool success = TryPrint(quad, plant, size, source, maskOnly, ref start);
+            // Charge snow to the tree without counting a second tree.
+            if (!maskOnly)
+                ShadowProfiler.Building?.RecordBuild(ShadowSystem.Trees, start, success && !snow, !success);
+        }
+
+        private bool TryPrint(in ShadowPlane quad, Plant plant, Vector2 size, Material source,
             bool maskOnly, ref long start)
         {
             var plane = quad.Mesh;
@@ -24,9 +47,10 @@ namespace ReGrowthCore
             // Protect the full sprite, even for snow overlays and trees with no cast height.
             // Depth testing keeps foreground objects eligible to receive shadows.
             bool sways = quad.Sprite.HasProperty(ShaderPropertyIDs.SwayHead);
-            if (ShadowRenderer.Enabled(ShadowSystem.TreeMask))
+            var windSource = sways ? quad.Sprite : null;
+            if ((quad.System & ShadowSystem.TreeMask) != 0)
             {
-                var mask = GetMaterial(ShadowDefOf.RG_TreeShadowMask, quad, sways);
+                var mask = GetMaterial(ShadowDefOf.RG_TreeShadowMask, quad, windSource);
                 if (mask == null)
                     return false;
                 var silhouette = quad.Layer.GetSubMesh(mask);
@@ -39,7 +63,7 @@ namespace ReGrowthCore
                 }
                 ShadowPlane.AddQuad(silhouette);
                 // Charge shared sprite setup once, to the first operation.
-                if (ShadowProfiling.Building is { } sample)
+                if (ShadowProfiler.Building is { } sample)
                 {
                     sample.RecordBuild(ShadowSystem.TreeMask, start, true);
                     start = Stopwatch.GetTimestamp();
@@ -48,13 +72,16 @@ namespace ReGrowthCore
             if (maskOnly)
                 return false;
 
+            if (cast != null)
+                return PrintSnow(quad);
+
             var data = plant.def.graphicData.shadowData;
             float scale = plant.def.plant.visualSizeRange.LerpThroughRange(plant.Growth);
             float height = Mathf.Clamp01((data?.volume.y ?? DefaultHeight) * scale);
             if (height <= 0f)
                 return false;
 
-            var material = GetMaterial(ShadowDefOf.RG_TreeShadow, quad, sways);
+            var material = GetMaterial(ShadowDefOf.RG_TreeShadow, quad, windSource);
             if (material == null)
                 return false;
 
@@ -71,20 +98,18 @@ namespace ReGrowthCore
             float rootZ = origin.z + rootV * (plane.verts[first + 1].z - origin.z);
             float bottom = crop ? 0f : -height * rootV / (1f - rootV);
             var mesh = quad.Layer.GetSubMesh(material);
+            cast = mesh;
+            castFirst = mesh.verts.Count;
+            cropHeight = crop ? rootV : 0f;
 
             for (int i = 0; i < 4; i++)
             {
                 bool top = i == 1 || i == 2;
                 var vertex = plane.verts[first + i];
-                var uv = plane.uvs[first + i];
                 float across = vertex.x - rootX;
                 float exposure = sways ? plane.colors[first + i].a / 255f : 0f;
                 if (!top && crop)
                 {
-                    // Start the cast at the chosen row. Projecting the lower rows
-                    // at negative height would put a tail on the sunlit side.
-                    uv = Vector3.Lerp(uv, plane.uvs[first + (i == 0 ? 1 : 2)], rootV);
-
                     // At the foot, the sprite's 0-2-3 triangle gets all its wind
                     // from corner 2, weighted by the height of the chosen row.
                     vertex = plane.verts[first + 2];
@@ -92,14 +117,46 @@ namespace ReGrowthCore
                 }
 
                 mesh.verts.Add(new Vector3(rootX, top ? height : bottom, rootZ));
-                mesh.uvs.Add(quad.MapUV(uv, across));
+                mesh.uvs.Add(ShadowUV(quad, i, cropHeight, across));
                 mesh.uvsChannelTwo.Add(new Vector3(vertex.x, vertex.z, exposure));
+            }
+            ShadowPlane.AddQuad(mesh);
+            Printed = true;
+            return true;
+        }
+
+        // Snow has its own atlas tile, but no trunk. Reuse the base projection
+        // and wind exactly. The shadow stencil shades overlapping pixels once.
+        private readonly bool PrintSnow(in ShadowPlane quad)
+        {
+            var windSource = windMaterials.Contains(cast.material) ? cast.material : null;
+            var material = GetMaterial(ShadowDefOf.RG_TreeShadow, quad, windSource);
+            if (material == null)
+                return false;
+
+            var mesh = quad.Layer.GetSubMesh(material);
+            for (int i = 0; i < 4; i++)
+            {
+                int index = castFirst + i;
+                mesh.verts.Add(cast.verts[index]);
+                mesh.uvs.Add(ShadowUV(quad, i, cropHeight, cast.uvs[index].z));
+                mesh.uvsChannelTwo.Add(cast.uvsChannelTwo[index]);
             }
             ShadowPlane.AddQuad(mesh);
             return true;
         }
 
-        private static Material GetMaterial(ShaderDef def, in ShadowPlane quad, bool sways)
+        // Crop both textures at the same relative height, even on different
+        // atlases. Projecting rows below the trunk would create a sunlit tail.
+        private static Vector3 ShadowUV(in ShadowPlane quad, int corner, float crop, float across)
+        {
+            var uv = quad.Mesh.uvs[quad.First + corner];
+            if (crop > 0f && (corner == 0 || corner == 3))
+                uv = Vector3.Lerp(uv, quad.Mesh.uvs[quad.First + (corner == 0 ? 1 : 2)], crop);
+            return quad.MapUV(uv, across);
+        }
+
+        private static Material GetMaterial(ShaderDef def, in ShadowPlane quad, Material windSource)
         {
             var material = quad.MaterialFor(def);
             if (material == null)
@@ -107,9 +164,9 @@ namespace ReGrowthCore
 
             // Copy the current phase even on pause, then let WindManager update
             // each shared atlas material once per tick.
-            if (sways && windMaterials.Add(material))
+            if (windSource != null && windMaterials.Add(material))
             {
-                material.SetFloat(ShaderPropertyIDs.SwayHead, quad.Sprite.GetFloat(ShaderPropertyIDs.SwayHead));
+                material.SetFloat(ShaderPropertyIDs.SwayHead, windSource.GetFloat(ShaderPropertyIDs.SwayHead));
                 WindManager.Notify_PlantMaterialCreated(material);
             }
             return material;
@@ -117,6 +174,9 @@ namespace ReGrowthCore
 
         internal static void StopWind()
         {
+            if (windMaterials.Count == 0)
+                return;
+
             // RimWorld exposes registration only. Remove just our materials
             // so WindManager stops updating them when trees are switched off.
             if (AccessTools.Field(typeof(WindManager), "plantMaterials")?.GetValue(null) is List<Material> materials)

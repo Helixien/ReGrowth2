@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 using Verse;
 
@@ -119,7 +120,7 @@ namespace ReGrowthCore
                     Widgets.DrawHighlight(new Rect(0, y, w, 25));
                 string label = ShadowProfiler.Name(mode) + (s?.NoOutput == true ? " *" : "");
                 Row(y, label, Format(s?.Fps, 1), Format(s?.MeanMs), Format(s?.P95Ms),
-                    (s?.MeanMs - baseline)?.ToString("+0.00;-0.00;0.00") ?? "—",
+                    (s?.MeanMs - baseline)?.ToString("+0.00;-0.00;0.00", CultureInfo.CurrentCulture) ?? "—",
                     Format(s?.ThingsMs), Format(s?.SunMs), Format(load?.LoadSeconds));
                 y += 25;
             }
@@ -149,7 +150,7 @@ namespace ReGrowthCore
                 Text.Anchor = TextAnchor.UpperLeft;
             }
 
-            static string Format(double? value, int digits = 2) => value?.ToString("F" + digits) ?? "—";
+            static string Format(double? value, int digits = 2) => value?.ToString("F" + digits, CultureInfo.CurrentCulture) ?? "—";
         }
 
         private void Start(bool full)

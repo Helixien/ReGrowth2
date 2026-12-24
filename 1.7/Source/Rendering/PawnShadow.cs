@@ -65,7 +65,7 @@ namespace ReGrowthCore
             if (texture == null)
                 return null;
 
-            var pixels = ShadowPixels.Read(texture, new Rect(0, 0, 1, 1), 256, false, out int w, out int h);
+            var pixels = ShadowPixels.ReadBody(texture, out int w, out int h);
             if (pixels == null || w < 2)
                 return null;
 

@@ -36,7 +36,7 @@ namespace ReGrowthCore
 
         internal void Rebuild(Map map)
         {
-            ShadowProfiling.Building = Counters;
+            ShadowProfiler.Building = Counters;
             try
             {
                 long start = Stopwatch.GetTimestamp();
@@ -50,7 +50,7 @@ namespace ReGrowthCore
             }
             finally
             {
-                ShadowProfiling.Building = null;
+                ShadowProfiler.Building = null;
             }
         }
 
@@ -132,7 +132,7 @@ namespace ReGrowthCore
             if (firstFrame == 0)
             {
                 current.EngineCap = EngineApplication.FrameRateCapDescription;
-                ShadowProfiling.Drawing = current.Counters;
+                ShadowProfiler.Drawing = current.Counters;
                 firstFrame = lastFrame = now;
                 return false;
             }
@@ -142,7 +142,7 @@ namespace ReGrowthCore
             if (now - firstFrame < 2 * Stopwatch.Frequency)
                 return false;
 
-            ShadowProfiling.Drawing = null;
+            ShadowProfiler.Drawing = null;
             if (pass + 1 < 2 * modes.Length)
             {
                 StartPass();
@@ -174,7 +174,7 @@ namespace ReGrowthCore
                 return;
 
             started = false;
-            ShadowProfiling.Drawing = null;
+            ShadowProfiler.Drawing = null;
             ShadowRenderer.Mode = originalMode;
             EngineWindow.TargetFrameRateOverride = originalCap;
             if (originalVSync is { } mode)

@@ -36,7 +36,7 @@ namespace ReGrowthCore
             height = texture.height;
             try
             {
-                var pixels = ReadPixels(texture);
+                var pixels = ShadowPixels.ReadBuilding(texture);
                 if (pixels.Length != width * height || pixels.Length == 0)
                     throw new InvalidOperationException("Unexpected pixel count.");
 
@@ -53,15 +53,15 @@ namespace ReGrowthCore
             }
         }
 
-        public static ShadowOutline GetOutline(Thing rock, Graphic_Linked graphic)
+        public static ShadowOutline ForLinked(Thing thing, Graphic_Linked graphic)
         {
             // MatSingleFor includes the current neighbor links and atlas padding.
-            var outline = ForMaterial(graphic.MatSingleFor(rock), rock, graphic);
+            var outline = ForMaterial(graphic.MatSingleFor(thing), thing, graphic);
             // Interior wall and rock tiles can keep the cheaper built-in cell shadow.
             return outline == ShadowOutline.Rectangle ? null : outline;
         }
 
-        public static ShadowOutline ForMaterial(Material material, Thing rock = null, Graphic_Linked graphic = null)
+        public static ShadowOutline ForMaterial(Material material, Thing thing = null, Graphic_Linked graphic = null)
         {
             if (material?.mainTexture is not Texture2D texture)
                 return null;
@@ -76,7 +76,7 @@ namespace ReGrowthCore
 
             var corners = FilledCorners.None;
             if (graphic is Graphic_LinkedCornerFiller && atlas.IsOpaque(uv, 0.5f, 0.6f))
-                corners = GetFilledCorners(rock, graphic);
+                corners = GetFilledCorners(thing, graphic);
 
             if (!atlas.outlineCache.TryGetValue((uv, corners), out var outline))
             {
@@ -86,62 +86,6 @@ namespace ReGrowthCore
             return outline;
         }
 
-        private static Color32[] ReadPixels(Texture2D texture)
-        {
-            // Waylith can restore compressed and cached pixels even when the import
-            // flag says unreadable. Only use GPU readback if that fails.
-            try
-            {
-                return texture.GetPixels32();
-            }
-            catch (Exception ex) when (ex is InvalidOperationException or IndexOutOfRangeException)
-            {
-                // Packed buildings can lose their original CPU mip levels. Read
-                // just the selected tile from the page the game actually draws.
-                var group = TextureAtlasHelper.ToAtlasGroup(ThingCategory.Building);
-                if (GlobalTextureAtlasManager.TryGetStaticTile(group, texture, out var tile, false))
-                {
-                    var page = tile.atlas.ColorTexture;
-                    int x = Mathf.RoundToInt(tile.uvRect.x * page.width);
-                    int y = Mathf.RoundToInt(tile.uvRect.y * page.height);
-                    try
-                    {
-                        var pixels = page.GetPixels(x, y, texture.width, texture.height);
-                        return Array.ConvertAll(pixels, static pixel => (Color32)pixel);
-                    }
-                    catch (Exception readError) when (readError is InvalidOperationException or IndexOutOfRangeException)
-                    {
-                        return ReadRenderTexture(page, x, y, texture.width, texture.height);
-                    }
-                }
-                return ReadRenderTexture(texture);
-            }
-        }
-
-        private static Color32[] ReadRenderTexture(Texture2D texture, int x = 0, int y = 0, int width = 0, int height = 0)
-        {
-            if (width == 0) width = texture.width;
-            if (height == 0) height = texture.height;
-            var previous = RenderTexture.active;
-            var target = RenderTexture.GetTemporary(texture.width, texture.height, 0, RenderTextureFormat.ARGB32);
-            Texture2D copy = null;
-            try
-            {
-                Graphics.Blit(texture, target);
-                RenderTexture.active = target;
-                copy = new Texture2D(width, height, TextureFormat.RGBA32, false);
-                copy.ReadPixels(new Rect(x, y, width, height), 0, 0, false);
-                return copy.GetPixels32();
-            }
-            finally
-            {
-                RenderTexture.active = previous;
-                RenderTexture.ReleaseTemporary(target);
-                if (copy != null)
-                    UnityEngine.Object.Destroy(copy);
-            }
-        }
-
         private bool IsOpaque(Rect uv, float u, float v)
         {
             int column = Math.Min(width - 1, (int)((uv.x + u * uv.width) * width));
@@ -149,9 +93,9 @@ namespace ReGrowthCore
             return opaquePixels[row * width + column];
         }
 
-        private static FilledCorners GetFilledCorners(Thing rock, Graphic_Linked graphic)
+        private static FilledCorners GetFilledCorners(Thing thing, Graphic_Linked graphic)
         {
-            bool Links(IntVec3 offset) => graphic.ShouldLinkWith(rock.Position + offset, rock);
+            bool Links(IntVec3 offset) => graphic.ShouldLinkWith(thing.Position + offset, thing);
 
             bool west = Links(IntVec3.West);
             bool east = Links(IntVec3.East);

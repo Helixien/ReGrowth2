@@ -58,7 +58,7 @@ namespace ReGrowthCore
 
         private static Vector2? FindAnchor(Texture2D texture, Rect region)
         {
-            var pixels = ShadowPixels.Read(texture, region, 512, true, out int width, out int height);
+            var pixels = ShadowPixels.ReadTrunk(texture, region, out int width, out int height);
             if (pixels == null)
                 return null;
 
@@ -117,11 +117,13 @@ namespace ReGrowthCore
         {
             // Group entries by package ID. A matching path, sprite name and size
             // overrides the built-in anchor only while that mod is active.
-            // Use graphicData.texPath for all stages, even shared seedlings.
+            // Use graphicData.texPath for every stage, including polluted
+            // sprites. Snow overlays inherit the selected sprite's anchor.
             //
             // if (Verse.ModsConfig.IsActive("author.exampletrees"))
             //     Add("Things/Plant/ExampleCedar", 256, 256,
-            //         ("ExampleCedarA", 125.5f, 4.5f), ("ExampleCedar_Immature", 128f, 6.5f));
+            //         ("ExampleCedarA", 125.5f, 4.5f), ("ExampleCedar_Immature", 128f, 6.5f),
+            //         ("ExampleCedar_Polluted", 122.5f, 7.5f));
         }
 
         private static void RegisterBuiltInTrees()

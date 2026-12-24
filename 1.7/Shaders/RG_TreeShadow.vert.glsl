@@ -18,7 +18,7 @@ layout(set = 0, binding = 1) uniform FragmentUniforms
 } uFragment;
 layout(set = 2, binding = 0) uniform MaterialUniforms
 {
-    vec4 _RGTreeShadowColor;
+    vec4 _RGShadowColor;
     vec4 _MainTex_ST;
     float _SwayHead;
 } uMaterial;

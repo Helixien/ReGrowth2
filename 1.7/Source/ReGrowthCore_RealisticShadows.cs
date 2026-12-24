@@ -42,9 +42,9 @@ namespace ReGrowthCore
             Selected = enabled ? Selected | systems : Selected & ~systems;
         }
 
-        public override void CopyFrom(PatchOperationWorker other)
+        public override void CopyFrom(PatchOperationWorker savedWorker)
         {
-            if (other is ReGrowthCore_RealisticShadows saved)
+            if (savedWorker is ReGrowthCore_RealisticShadows saved)
                 Selected = saved.Selected;
         }
 

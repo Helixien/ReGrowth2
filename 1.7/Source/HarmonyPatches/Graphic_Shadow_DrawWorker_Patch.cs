@@ -7,9 +7,9 @@ using Verse;
 namespace ReGrowthCore
 {
     [HarmonyPatch(typeof(Graphic_Shadow), nameof(Graphic_Shadow.DrawWorker))]
-    public static class Graphic_Shadow_DrawWorker_Patch
+    internal static class Graphic_Shadow_DrawWorker_Patch
     {
-        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        private static List<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             // Replace only the draw call after the game's roof, biome and visibility checks.
             var codes = new List<CodeInstruction>(instructions);
@@ -49,7 +49,7 @@ namespace ReGrowthCore
                 && pawn.RaceProps.Humanlike && data == pawn.RaceProps.specialShadowData
                 && pawn.story?.bodyType is { } type && PawnShadow.Get(type, data) is { } shadow)
             {
-                ShadowProfiling.Drawing?.RecordDraw(ShadowSystem.Pawns);
+                ShadowProfiler.Drawing?.RecordDraw(ShadowSystem.Pawns);
                 mesh = shadow.Mesh;
                 position.x += shadow.Foot.x - data.offset.x;
                 position.z += shadow.Foot.y - data.offset.z;

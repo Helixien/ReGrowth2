@@ -11,7 +11,7 @@
 			<depthWrite>false</depthWrite>
 			<colorWrite>false</colorWrite>
 			<cullMode>None</cullMode>
-			<!-- Mark visible tree pixels just before the two prototype shadow passes.
+			<!-- Mark visible tree pixels just before the tree and boulder shadow passes.
 			     Bit 32 is separate from the game's sun shadow bit (4). -->
 			<stencilEnabled>true</stencilEnabled>
 			<stencilCompare>Always</stencilCompare>

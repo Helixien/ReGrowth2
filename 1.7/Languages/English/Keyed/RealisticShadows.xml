@@ -9,7 +9,7 @@
 	<RG_RealisticShadows.Pawns>Enable Pawn shadows</RG_RealisticShadows.Pawns>
 	<RG_RealisticShadows.Pawns.Desc>Use each humanlike pawn’s body type and keep the usual shadow fade.</RG_RealisticShadows.Pawns.Desc>
 	<RG_RealisticShadows.Ancients>Enable ancient structure shadows</RG_RealisticShadows.Ancients>
-	<RG_RealisticShadows.Ancients.Desc>Match existing shadows to ancient structures, wrecks and exostrider remains.</RG_RealisticShadows.Ancients.Desc>
+	<RG_RealisticShadows.Ancients.Desc>Match shadows to ancient structures, wrecks and exostrider remains. Add shadows to ancient razor wire.</RG_RealisticShadows.Ancients.Desc>
 	<RG_RealisticShadows.Buildings>Enable building shadows</RG_RealisticShadows.Buildings>
-	<RG_RealisticShadows.Buildings.Desc>Match shadows to walls and doors, including moving door panels.</RG_RealisticShadows.Buildings.Desc>
+	<RG_RealisticShadows.Buildings.Desc>Match shadows to walls, wooden fences and doors. Shadows follow connected rails and moving door panels.</RG_RealisticShadows.Buildings.Desc>
 </LanguageData>

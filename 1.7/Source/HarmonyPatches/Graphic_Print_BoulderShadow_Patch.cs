@@ -10,7 +10,7 @@ namespace ReGrowthCore
     [HarmonyPatch(typeof(Graphic), nameof(Graphic.Print))]
     internal static class Graphic_Print_BoulderShadow_Patch
     {
-        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        private static List<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             var codes = new List<CodeInstruction>(instructions);
             var plane = AccessTools.Method(typeof(Printer_Plane), nameof(Printer_Plane.PrintPlane));
@@ -33,8 +33,8 @@ namespace ReGrowthCore
             float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed, Thing thing)
         {
             Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (thing is Mineable)
-                ShadowRenderer.PrintSprite(thing, layer, material, size);
+            if (thing is Mineable && ShadowRenderer.TryGetSprite(thing, layer, material, out var plane))
+                BoulderShadow.Print(plane, thing.def.fillPercent);
         }
     }
 }

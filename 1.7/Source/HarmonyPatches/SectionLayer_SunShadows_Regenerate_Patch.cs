@@ -1,40 +1,18 @@
 using HarmonyLib;
 using RimWorld;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Reflection.Emit;
-using System.Runtime.CompilerServices;
-using UnityEngine;
 using Verse;
 
 namespace ReGrowthCore
 {
     // SectionLayer_SunShadows is internal in RimWorld 1.7.
     [HarmonyPatch("Verse.SectionLayer_SunShadows", nameof(SectionLayer.Regenerate), MethodType.Normal)]
-    public static class SectionLayer_SunShadows_Regenerate_Patch
+    internal static class SectionLayer_SunShadows_Regenerate_Patch
     {
-        private static Material rockShadowStencil;
-        private sealed class LayerState
+        private static List<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            internal ulong addedFlags;
-        }
-
-        // These layers outlive the setting. Remember only the change flags
-        // we added so that disabling the last feature also removes its work.
-        private static readonly ConditionalWeakTable<SectionLayer, LayerState> layers = new();
-
-        internal static void ClearStencils()
-        {
-            foreach (var (layer, state) in layers)
-            {
-                GetStencilMesh(layer)?.Clear(MeshParts.All);
-                layer.relevantChangeTypes &= ~state.addedFlags;
-            }
-            layers.Clear();
-        }
-
-        public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
-        {
+            DoorShadow.StaticShadowsPatched = false;
             var codes = new List<CodeInstruction>(instructions);
             int index = FindShadowHeightCheck(codes);
             // Read the same cell coordinates as the edifice lookup. Multi-cell
@@ -44,7 +22,7 @@ namespace ReGrowthCore
             int lookup = index < 0 ? -1 : codes.FindLastIndex(index, c => c.Calls(cellIndex));
             if (lookup < 2 || !codes[lookup - 2].IsLdloc() || !codes[lookup - 1].IsLdloc())
             {
-                Log.Warning("[ReGrowth] Could not identify the rock shadow height check. Keeping vanilla sun shadows.");
+                Log.Warning("[ReGrowth] Could not identify the static shadow height check. Keeping vanilla sun shadows.");
                 return codes;
             }
 
@@ -53,7 +31,7 @@ namespace ReGrowthCore
             codes[index].opcode = OpCodes.Ldarg_0;
             codes[index].operand = null;
             codes[index + 1].opcode = OpCodes.Call;
-            codes[index + 1].operand = AccessTools.Method(typeof(SectionLayer_SunShadows_Regenerate_Patch), nameof(PrintShadowOrGetHeight));
+            codes[index + 1].operand = AccessTools.Method(typeof(SectionShadow), nameof(SectionShadow.PrintShadowOrGetHeight));
             codes.Insert(index + 1, codes[lookup - 1].Clone());
             codes.Insert(index + 1, codes[lookup - 2].Clone());
             DoorShadow.StaticShadowsPatched = true;
@@ -88,101 +66,8 @@ namespace ReGrowthCore
             return match;
         }
 
-        // Vanilla clears and finalizes only its own submesh. Clear our stencil
-        // even if the last rock in this section has been mined.
-        public static void Prefix(SectionLayer __instance, out ulong __state)
-        {
-            var state = layers.GetOrCreateValue(__instance);
-            __instance.relevantChangeTypes &= ~state.addedFlags;
-            __state = __instance.relevantChangeTypes;
-            GetStencilMesh(__instance)?.Clear(MeshParts.All);
-        }
+        private static void Prefix(SectionLayer __instance) => SectionShadow.Begin(__instance);
 
-        public static void Postfix(SectionLayer __instance, ulong __state)
-        {
-            layers.GetOrCreateValue(__instance).addedFlags = __instance.relevantChangeTypes & ~__state;
-            var mesh = GetStencilMesh(__instance);
-            if (mesh != null && mesh.verts.Count > 0)
-                mesh.FinalizeMesh(MeshParts.Verts | MeshParts.Tris);
-        }
-
-        private static LayerSubMesh GetStencilMesh(SectionLayer layer)
-        {
-            if (rockShadowStencil != null)
-            {
-                foreach (var mesh in layer.subMeshes)
-                {
-                    if (mesh.material == rockShadowStencil)
-                        return mesh;
-                }
-            }
-            return null;
-        }
-
-        private static float PrintShadowOrGetHeight(Thing thing, SectionLayer layer, int x, int z)
-        {
-            var def = thing.def;
-            float height = def.staticSunShadowHeight;
-            if (height <= 0f)
-                return height;
-
-            var system = ShadowRenderer.SystemFor(thing, ShadowSystem.SunLayer);
-            if (system == ShadowSystem.None)
-                return height;
-
-            var map = thing.Map;
-            var root = thing.Position;
-            layer.relevantChangeTypes |= MapMeshFlagDefOf.FogOfWar;
-            if (map == null || root.Fogged(map))
-                return height;
-
-            var sample = ShadowProfiling.Building;
-            long start = sample == null ? 0 : Stopwatch.GetTimestamp();
-            var cell = new IntVec3(x, 0, z);
-            float result = PrintCell(thing, layer, cell, map, height, system == ShadowSystem.Rocks,
-                thing as Building_Door, out bool moving);
-            // Each occupied cell can need a stencil, but only the root prints
-            // an outline. Sliding panels are counted during frame sampling.
-            sample?.RecordBuild(system, start, result == 0f && cell == root && !moving);
-            return result;
-        }
-
-        private static float PrintCell(Thing thing, SectionLayer layer, IntVec3 cell, Map map, float height,
-            bool rock, Building_Door door, out bool moving)
-        {
-            // Doors draw their moving panels in real time. Only remove the
-            // stationary box when the replacement can draw the current art.
-            moving = door != null && DoorShadow.CanDraw(door);
-            ShadowOutline rockOutline = null;
-            StructureShadow shadow = default;
-            if (rock)
-            {
-                if (thing.Graphic is not Graphic_Linked linked)
-                    return height;
-                rockOutline = ShadowAtlas.GetOutline(thing, linked);
-                if (rockOutline == null)
-                    return height;
-            }
-            else if (!moving && !StructureShadow.TryGet(thing, thing.Graphic, thing.Rotation, 0f, out shadow))
-                return height;
-
-            // Let the sun reach exposed terrain through the sprite's cutouts.
-            layer.relevantChangeTypes |= MapMeshFlagDefOf.Terrain;
-            if (!cell.GetTerrain(map).dontRender)
-            {
-                rockShadowStencil ??= ShadowDefOf.RG_RockShadowStencil?.Material;
-                if (rockShadowStencil == null)
-                    return height;
-
-                Printer_Plane.PrintPlane(layer, cell.ToVector3ShiftedWithAltitude(AltitudeLayer.Shadows),
-                    Vector2.one, rockShadowStencil, topVerticesAltitudeBias: 0f);
-            }
-
-            if (rockOutline != null)
-                rockOutline.Print(layer.GetSubMesh(MatBases.SunShadow), cell, height);
-            else if (!moving && cell == thing.Position)
-                shadow.Print(layer.GetSubMesh(MatBases.SunShadow), thing, height, false);
-            return 0f;
-        }
+        private static void Postfix(SectionLayer __instance) => SectionShadow.Finish(__instance);
     }
 }
