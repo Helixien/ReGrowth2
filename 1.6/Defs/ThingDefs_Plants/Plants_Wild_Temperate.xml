@@ -38,23 +38,6 @@
 			<wildOrder>2</wildOrder>
 			<purpose>Food</purpose>
 		</plant>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<castRealisticShadow>true</castRealisticShadow>
-				<isLowPlant>true</isLowPlant>
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/RG_RaspberryPlant</texPath>
-						<size>(2048, 2048)</size>
-						<positions>
-							<RaspberryPlant>(1120, 102.5)</RaspberryPlant>
-							<RaspberryPlant_Immature>(1095, 102.5)</RaspberryPlant_Immature>
-							<RaspberryPlant_Leafless>(1120, 102.5)</RaspberryPlant_Leafless>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 	<ThingDef ParentName="PlantBase">
 		<defName>RG_Plant_TemperateIvy</defName>

@@ -44,23 +44,6 @@
 			<purpose>Food</purpose>
 			<humanFoodPlant>true</humanFoodPlant>
 		</plant>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<castRealisticShadow>true</castRealisticShadow>
-				<isLowPlant>true</isLowPlant>
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/RG_RaspberryPlant</texPath>
-						<size>(2048, 2048)</size>
-						<positions>
-							<RaspberryPlant>(1120, 102.5)</RaspberryPlant>
-							<RaspberryPlant_Immature>(1095, 102.5)</RaspberryPlant_Immature>
-							<RaspberryPlant_Leafless>(1120, 102.5)</RaspberryPlant_Leafless>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 	<ThingDef ParentName="PlantBase">
 		<defName>RG_Plant_BerryCultivated</defName>
@@ -108,22 +91,5 @@
 			<purpose>Food</purpose>
 			<humanFoodPlant>true</humanFoodPlant>
 		</plant>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<castRealisticShadow>true</castRealisticShadow>
-				<isLowPlant>true</isLowPlant>
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/BerryPlant</texPath>
-						<size>(128, 128)</size>
-						<positions>
-							<BerryBushA>(69, 0.5)</BerryBushA>
-							<BerryBushImmatureA>(69, 0.5)</BerryBushImmatureA>
-							<BerryBushLeaflessA>(69, 0.5)</BerryBushLeaflessA>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 </Defs>

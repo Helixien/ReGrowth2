@@ -1,43 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Patch>
 	<Operation Class="PatchOperationAddModExtension">
-		<xpath>/Defs/ThingDef[defName="Plant_Berry" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
-		<success>Always</success>
-		<value>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<castRealisticShadow>true</castRealisticShadow>
-				<isLowPlant>true</isLowPlant>
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/BerryPlant</texPath>
-						<size>(128, 128)</size>
-						<positions>
-							<BerryBushA>(69, 0.5)</BerryBushA>
-							<BerryBushImmatureA>(69, 0.5)</BerryBushImmatureA>
-							<BerryBushLeaflessA>(69, 0.5)</BerryBushLeaflessA>
-						</positions>
-					</li>
-					<li>
-						<texPath>Things/Plant/RG_BerryPlant</texPath>
-						<size>(256, 256)</size>
-						<positions>
-							<BerryBushA>(138.5, 8.5)</BerryBushA>
-							<BerryBush_ImmatureA>(129.5, 7.5)</BerryBush_ImmatureA>
-							<BerryBush_LeaflessA>(138.5, 8.5)</BerryBush_LeaflessA>
-						</positions>
-					</li>
-					<li>
-						<texPath>Things/Plant/BerryPlant_Leafless</texPath>
-						<size>(128, 128)</size>
-						<positions>
-							<BerryBushLeaflessA>(69, 0.5)</BerryBushLeaflessA>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</value>
-	</Operation>
-	<Operation Class="PatchOperationAddModExtension">
 		<xpath>/Defs/ThingDef[defName="Plant_SaguaroCactus" and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
 		<success>Always</success>
 		<value>
