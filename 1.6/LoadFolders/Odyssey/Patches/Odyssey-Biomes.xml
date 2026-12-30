@@ -2,6 +2,34 @@
 <Patch>
 	<Operation Class="PatchOperationSequence">
 		<operations>
+			<li Class="PatchOperationReplace">
+				<xpath>/Defs/BiomeDef[defName = "GlacialPlain"]/wildPlants</xpath>
+				<value>
+					<wildPlants>
+						<Plant_Grass>6</Plant_Grass>
+						<Plant_TallGrass>1</Plant_TallGrass>
+						<Plant_Moss>5</Plant_Moss>
+						<Plant_Brambles>1.2</Plant_Brambles>
+						<Plant_Bush>1.2</Plant_Bush>
+						<RG_Plant_BorealFern>1</RG_Plant_BorealFern>
+						<RG_Plant_Coldheart>0.6</RG_Plant_Coldheart>
+						<Plant_Fireweed>9.0</Plant_Fireweed>
+						<RG_Plant_LupineIceland>0.3</RG_Plant_LupineIceland>
+						<RG_Plant_TigerLily>0.1</RG_Plant_TigerLily>
+						<Plant_TreePine>0.6</Plant_TreePine>
+						<RG_Plant_BlueTreePine>0.7</RG_Plant_BlueTreePine>
+						<RG_Plant_LargeTreePine>0.1</RG_Plant_LargeTreePine>
+						<RG_Plant_OrangeTreePine>0.05</RG_Plant_OrangeTreePine>
+						<Plant_TreeBirch>0.15</Plant_TreeBirch>
+						<Plant_Berry>0.08</Plant_Berry>
+						<RG_Plant_Raspberry>0.08</RG_Plant_Raspberry>
+						<Plant_HealrootWild>0.16</Plant_HealrootWild>
+						<Plant_GrayGrass MayRequire="Ludeon.RimWorld.Biotech">9</Plant_GrayGrass>
+						<Plant_Ripthorn MayRequire="Ludeon.RimWorld.Biotech">4</Plant_Ripthorn>
+						<Plant_TreeGrayPine MayRequire="Ludeon.RimWorld.Biotech">1.2</Plant_TreeGrayPine>
+					</wildPlants>
+				</value>
+			</li>
 			<!-- ================ Glowforest ================ -->
 			<li Class="PatchOperationReplace">
 				<xpath>/Defs/BiomeDef[defName = "Glowforest"]/wildPlants</xpath>
