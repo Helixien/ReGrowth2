@@ -1,48 +1,57 @@
 using System.Collections.Generic;
-using Verse;
-using RimWorld;
 using HarmonyLib;
-using System.Linq;
+using RimWorld;
+using Verse;
 
 namespace ReGrowthCore
 {
-    [HarmonyPatch(typeof(MineAIUtility), "PotentialMineables")]
+    [HarmonyPatch(typeof(MineAIUtility), nameof(MineAIUtility.PotentialMineables))]
     public static class MineAIUtility_PotentialMineables_Patch
     {
-        private static List<Designation> tmpDesignations = new List<Designation>();
+        private sealed class MiningSearch
+        {
+            public readonly HashSet<Thing> seen = new();
+            public readonly List<Designation> orders = new();
+        }
+
         public static IEnumerable<Thing> Postfix(IEnumerable<Thing> __result, Pawn pawn)
         {
-            foreach (Thing t in __result)
+            // Each active iterator owns its scratch data, including when a search stops early.
+            var search = SimplePool<MiningSearch>.Get();
+            try
             {
-                yield return t;
-            }
-            tmpDesignations.Clear();
-            tmpDesignations.AddRange(pawn.Map.designationManager.SpawnedDesignationsOfDef(DesignationDefOf.Mine));
-            tmpDesignations.AddRange(pawn.Map.designationManager.SpawnedDesignationsOfDef(DesignationDefOf.MineVein));
-            foreach (Designation tmpDesignation in tmpDesignations)
-            {
-                var thing = tmpDesignation.target.Cell.GetFirstMineable(pawn.Map);
-                if (thing != null && (thing.def.size.x > 1 || thing.def.size.z > 1))
+                foreach (var thing in __result)
                 {
-                    bool flag = false;
-                    var cellRect = thing.OccupiedRect().ExpandedBy(1).EdgeCells;
-                    foreach (IntVec3 c in cellRect)
-                    {
-                        if (c.InBounds(pawn.Map) && c.Walkable(pawn.Map))
-                        {
-                            flag = true;
-                            break;
-                        }
-                    }
-                    if (flag)
-                    {
-                        if (__result.Contains(thing) is false)
-                        {
-                            yield return thing;
-                        }
-                    }
+                    if (thing != null && thing.def.size != IntVec2.One && !search.seen.Add(thing))
+                        continue;
+
+                    yield return thing;
                 }
 
+                // Vanilla checks around the order cell. Larger rocks can have an open face farther away.
+                var map = pawn.Map;
+                var orders = map.designationManager.designationsByDef;
+                search.orders.AddRange(orders[DesignationDefOf.Mine]);
+                search.orders.AddRange(orders[DesignationDefOf.MineVein]);
+                foreach (var order in search.orders)
+                {
+                    var rock = order.target.Cell.GetFirstMineable(map);
+                    if (rock == null || rock.def.size == IntVec2.One || !search.seen.Add(rock))
+                        continue;
+
+                    foreach (var cell in rock.OccupiedRect().ExpandedBy(1).EdgeCells)
+                    {
+                        if (!cell.InBounds(map) || !cell.Walkable(map)) continue;
+                        yield return rock;
+                        break;
+                    }
+                }
+            }
+            finally
+            {
+                search.seen.Clear();
+                search.orders.Clear();
+                SimplePool<MiningSearch>.Return(search);
             }
         }
     }
