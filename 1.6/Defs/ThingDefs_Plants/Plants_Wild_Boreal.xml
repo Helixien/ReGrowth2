@@ -52,6 +52,32 @@
 		</plant>
 	</ThingDef>
 	<ThingDef ParentName="PlantBase">
+		<defName>RG_Plant_FieldHorsetail</defName>
+		<label>field horsetail</label>
+		<description>A hardy plant with rings of fine green branches around a jointed stem. It grows in small patches on gravel exposed by retreating glaciers.</description>
+		<statBases>
+			<MaxHitPoints>85</MaxHitPoints>
+			<Nutrition>0.25</Nutrition>
+		</statBases>
+		<graphicData>
+			<texPath>Things/Plant/FieldHorsetail</texPath>
+			<graphicClass>Graphic_Random</graphicClass>
+		</graphicData>
+		<hideAtSnowOrSandDepth>0.5</hideAtSnowOrSandDepth>
+		<ingestible/>
+		<plant>
+			<fertilityMin>0.05</fertilityMin>
+			<fertilitySensitivity>0.2</fertilitySensitivity>
+			<growDays>3</growDays>
+			<maxMeshCount>4</maxMeshCount>
+			<visualSizeRange>0.45~0.65</visualSizeRange>
+			<topWindExposure>0.3</topWindExposure>
+			<wildClusterRadius>3</wildClusterRadius>
+			<wildClusterWeight>4</wildClusterWeight>
+			<wildOrder>1</wildOrder>
+		</plant>
+	</ThingDef>
+	<ThingDef ParentName="PlantBase">
 		<defName>RG_Plant_Coldheart</defName>
 		<label>coldheart</label>
 		<description>A genetically altered version of common ivy adapted to thrive in areas of cold temperatures.</description>

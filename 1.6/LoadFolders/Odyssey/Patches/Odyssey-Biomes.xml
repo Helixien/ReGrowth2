@@ -8,12 +8,13 @@
 					<wildPlants>
 						<Plant_Grass>6</Plant_Grass>
 						<Plant_TallGrass>1</Plant_TallGrass>
-						<Plant_Moss>5</Plant_Moss>
+						<Plant_Moss>7.5</Plant_Moss>
 						<Plant_Brambles>1.2</Plant_Brambles>
 						<Plant_Bush>1.2</Plant_Bush>
 						<RG_Plant_BorealFern>1</RG_Plant_BorealFern>
+						<RG_Plant_FieldHorsetail>1.0</RG_Plant_FieldHorsetail>
 						<RG_Plant_Coldheart>0.6</RG_Plant_Coldheart>
-						<Plant_Fireweed>9.0</Plant_Fireweed>
+						<Plant_Fireweed>2.25</Plant_Fireweed>
 						<RG_Plant_LupineIceland>0.3</RG_Plant_LupineIceland>
 						<RG_Plant_TigerLily>0.1</RG_Plant_TigerLily>
 						<Plant_TreePine>0.6</Plant_TreePine>
