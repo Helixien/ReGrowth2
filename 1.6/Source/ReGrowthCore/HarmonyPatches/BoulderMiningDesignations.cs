@@ -1,8 +1,7 @@
-using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
+using UnityEngine;
 using Verse;
 
 namespace ReGrowthCore
@@ -10,9 +9,6 @@ namespace ReGrowthCore
     [HarmonyPatch]
     public static class BoulderMiningDesignations
     {
-        // Only the origin belongs in the designation manager. The remaining tiles are draw-only.
-        private static readonly ConditionalWeakTable<DesignationManager, Dictionary<Designation, Designation[]>> overlays = new();
-
         private static Mineable BoulderAt(Map map, IntVec3 cell)
         {
             if (!cell.InBounds(map)) return null;
@@ -23,9 +19,8 @@ namespace ReGrowthCore
 
         [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.AddDesignation))]
         [HarmonyPrefix]
-        public static bool BeforeAdd(DesignationManager __instance, Designation newDes, out Mineable __state)
+        public static bool BeforeAdd(DesignationManager __instance, Designation newDes)
         {
-            __state = null;
             if (newDes.def != DesignationDefOf.Mine) return true;
 
             var rock = BoulderAt(__instance.map, newDes.target.Cell);
@@ -33,50 +28,55 @@ namespace ReGrowthCore
             if (__instance.DesignationAt(rock.Position, newDes.def) != null) return false;
 
             newDes.target = rock.Position;
-            __state = rock;
             return true;
         }
 
-        [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.AddDesignation))]
-        [HarmonyPostfix]
-        public static void AfterAdd(DesignationManager __instance, Designation newDes, Mineable __state)
+        private static Matrix4x4 MarkerMatrix(Mineable rock, Designation order)
         {
-            if (__state != null && newDes.designationManager == __instance)
-                CacheOverlay(__instance, newDes, __state);
+            var rect = rock.OccupiedRect();
+            var center = rect.CenterVector3;
+            center.y = order.DesignationDrawAltitude;
+            return Matrix4x4.TRS(center, Quaternion.identity, new Vector3(rect.Width, 1f, rect.Height));
         }
 
-        private static void CacheOverlay(DesignationManager manager, Designation order, Mineable rock)
+        // RimWorld caches one transform per cell order. Resize it only when the mining batch changes.
+        [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.CalculateCellDesignationDrawMatricies))]
+        [HarmonyPrefix]
+        public static void BeforeBatch(DesignationManager __instance, DesignationDef def, out bool __state)
         {
-            var markers = new Designation[rock.def.size.Area - 1];
-            int index = 0;
-            foreach (var cell in rock.OccupiedRect())
+            __state = def == DesignationDefOf.Mine && __instance.designationMatriciesDirty[def];
+        }
+
+        [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.CalculateCellDesignationDrawMatricies))]
+        [HarmonyPostfix]
+        public static void AfterBatch(DesignationManager __instance, DesignationDef def, bool __state)
+        {
+            if (!__state) return;
+
+            var orders = __instance.designationsByDef[def];
+            int i = 0;
+            foreach (var batch in __instance.cellDesignationDrawMatricies[def])
             {
-                if (cell == rock.Position) continue;
-                markers[index++] = new Designation(cell, order.def, order.colorDef) { designationManager = manager };
+                for (int j = 0; j < batch.Length; j++, i++)
+                {
+                    if (i >= orders.Count) return;
+                    var rock = BoulderAt(__instance.map, orders[i].target.Cell);
+                    if (rock != null) batch[j] = MarkerMatrix(rock, orders[i]);
+                }
             }
-            overlays.GetOrCreateValue(manager)[order] = markers;
         }
 
-        [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.RemoveDesignation))]
-        [HarmonyPostfix]
-        public static void AfterRemove(DesignationManager __instance, Designation des)
+        // The non-instanced renderer draws each designation directly.
+        [HarmonyPatch(typeof(Designation), nameof(Designation.DesignationDraw))]
+        [HarmonyPrefix]
+        public static bool BeforeDraw(Designation __instance)
         {
-            if (des.def == DesignationDefOf.Mine && overlays.TryGetValue(__instance, out var orders))
-                orders.Remove(des);
-        }
+            if (__instance.def != DesignationDefOf.Mine || __instance.designationManager == null) return true;
+            var rock = BoulderAt(__instance.designationManager.map, __instance.target.Cell);
+            if (rock == null) return true;
 
-        [HarmonyPatch(typeof(DesignationManager), nameof(DesignationManager.DrawDesignations))]
-        [HarmonyPostfix]
-        public static void DrawOverlays(DesignationManager __instance)
-        {
-            if (!overlays.TryGetValue(__instance, out var orders) || orders.Count == 0) return;
-            var view = Find.CameraDriver.CurrentViewRect.ExpandedBy(3);
-            foreach (var pair in orders)
-            {
-                if (!view.Contains(pair.Key.target.Cell)) continue;
-                foreach (var marker in pair.Value)
-                    marker.DesignationDraw();
-            }
+            Graphics.DrawMesh(MeshPool.plane10, MarkerMatrix(rock, __instance), __instance.IconMat, 0);
+            return false;
         }
 
         [HarmonyPatch(typeof(Map), nameof(Map.FinalizeInit))]
@@ -85,16 +85,10 @@ namespace ReGrowthCore
         {
             // Loading bypasses AddDesignation. Collapse partial orders from older saves after rocks spawn.
             var manager = __instance.designationManager;
-            overlays.Remove(manager);
             foreach (var order in manager.SpawnedDesignationsOfDef(DesignationDefOf.Mine).ToList())
             {
                 var rock = BoulderAt(__instance, order.target.Cell);
-                if (rock == null) continue;
-                if (order.target.Cell == rock.Position)
-                {
-                    CacheOverlay(manager, order, rock);
-                    continue;
-                }
+                if (rock == null || order.target.Cell == rock.Position) continue;
 
                 manager.RemoveDesignation(order);
                 if (manager.DesignationAt(rock.Position, order.def) == null)
