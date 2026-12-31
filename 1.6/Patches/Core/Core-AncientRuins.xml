@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAdd">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[not(building) and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]</xpath>
+		<value>
+			<building />
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[building/claimable and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]/building/claimable[translate(normalize-space(.), 'FALSE', 'false') != 'false']</xpath>
+		<value>
+			<claimable>false</claimable>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[building and not(building/claimable) and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]/building</xpath>
+		<value>
+			<claimable>false</claimable>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[building/deconstructible and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]/building/deconstructible[translate(normalize-space(.), 'FALSE', 'false') != 'false']</xpath>
+		<value>
+			<deconstructible>false</deconstructible>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[building and not(building/deconstructible) and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]/building</xpath>
+		<value>
+			<deconstructible>false</deconstructible>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[building/alwaysDeconstructible and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]/building/alwaysDeconstructible[translate(normalize-space(.), 'FALSE', 'false') != 'false']</xpath>
+		<value>
+			<alwaysDeconstructible>false</alwaysDeconstructible>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[building and not(building/alwaysDeconstructible) and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]/building</xpath>
+		<value>
+			<alwaysDeconstructible>false</alwaysDeconstructible>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[building/displayAttackToDestroyOnInspectPane and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]/building/displayAttackToDestroyOnInspectPane[translate(normalize-space(.), 'TRUE', 'true') != 'true']</xpath>
+		<value>
+			<displayAttackToDestroyOnInspectPane>true</displayAttackToDestroyOnInspectPane>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[building and not(building/displayAttackToDestroyOnInspectPane) and
+			contains('
+				|AncientATM|AncientAirConditioner|AncientFence|AncientGiantWheel|AncientHydrant|AncientLargeCrate|
+				|AncientLargeRustedEngineBlock|AncientLongCrate|AncientMegaCannonBarrel|AncientPipelineSection|AncientPipes|
+				|AncientPostbox|AncientRazorWire|AncientRustedEngineBlock|AncientShipBeacon|AncientShoppingCart|
+				|AncientSmallCrate|AncientToilet|AncientVendingMachine|AncientWashingMachine|AncientWheel|
+				|AncientConcreteBarrier|AncientLamppost|Urn|
+				|AncientBarrel|AncientBed|AncientCrate|AncientDisplayBank|AncientGenerator|AncientKitchenSink|AncientLamp|
+				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
+				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
+				|AncientStove|AncientSystemRack|
+				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
+				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
+				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
+				|AncientFilingCabinet|AncientIndustrialShelf|AncientLockers|AncientMetalCrate|AncientMilitaryGeneratorSmall|
+				|AncientMortar|AncientPipe|AncientPlantPot|AncientRustedMicrowave|AncientShelf|AncientShower|
+				|AncientSimpleResearchBench|AncientSingleBed|AncientSmallShelf|AncientTV|AncientTableBrewery|
+				|AncientTableButcher|AncientTableDrugLab|AncientTableMachining|AncientTableSmithingElectric|
+				|AncientTableSmithingFueled|AncientTableStoveElectric|AncientTableStoveFueled|AncientTableTailorElectric|
+				|AncientTableTailorHand|AncientUraniumSlugTurret|AncientWoodenCrate|RubblePile|
+				|ShuttleCrashed|ShuttleCrashed_Exitable|ShuttleCrashed_Exitable_Mechanitor|
+			', concat('|', defName, '|'))
+		]/building</xpath>
+		<value>
+			<displayAttackToDestroyOnInspectPane>true</displayAttackToDestroyOnInspectPane>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationRemove">
+		<success>Always</success>
+		<xpath>/Defs/ThingDef[defName = "Urn"]/*[self::minifiedDef or self::thingCategories]</xpath>
+	</Operation>
+</Patch>
