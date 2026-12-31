@@ -54,21 +54,14 @@ namespace ReGrowthCore
             for (int i = 0; i < worldGrid.Count; i++)
             {
                 Tile singleTile = worldGrid[i];
-                SurfaceTile surfaceTile = null;
-                // Other planetLayers may not have a SurfaceTile
-                if (worldGrid[i] is SurfaceTile)
-                    surfaceTile = (SurfaceTile)worldGrid[i];
-
-                Vector3 tileCenter = Find.WorldGrid.GetTileCenter(worldGrid[i].tile);
+                Vector3 tileCenter = Find.WorldGrid.GetTileCenter(singleTile.tile);
 
                 if (singleTile.PrimaryBiome?.GetModExtension<BiomesKitControl>() is { } modExt)
                 {
-                    bool noRoads = !singleTile.PrimaryBiome.allowRoads || surfaceTile?.potentialRoads == null;
-                    bool noRivers = !singleTile.PrimaryBiome.allowRivers || surfaceTile?.potentialRivers == null;
                     bool hillDrawn = false;
 
                     // --- Unique Hills ---
-                    if (modExt.uniqueHills && noRoads && noRivers)
+                    if (modExt.uniqueHills)
                     {
                         string path = "WorldMaterials/BiomesKit/" + singleTile.PrimaryBiome.defName + "/Hills/";
 
@@ -133,7 +126,7 @@ namespace ReGrowthCore
                     }
 
                     // --- Forested Plains ---
-                    if (modExt.forested && singleTile.hilliness == Hilliness.Flat && noRoads && noRivers)
+                    if (modExt.forested && singleTile.hilliness == Hilliness.Flat)
                     {
                         string path = "WorldMaterials/BiomesKit/" + singleTile.PrimaryBiome.defName + "/Forest/Forest_";
                         bool modified = false;
