@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/SitePartDef[@Name = "GravcoreLocationBase"]/leaveAbandonedSettlement</xpath>
+		<value>
+			<leaveAbandonedSettlement>false</leaveAbandonedSettlement>
+		</value>
+	</Operation>
+</Patch>
