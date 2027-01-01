@@ -11,23 +11,14 @@
 
 ## In-game tests && Isolate the game
 
-- Copy RimWorld and its Data folder into a disposable directory outside Steam and the repository. Exclude the installed Mods folder. Put a copy of ReGrowth 2 and the required mods in the copy's Mods folder. Verify the staged DLL hash matches the build under test. For 1.7, `loadFolders.xml` loads `1.6/Assemblies/ReGrowthCore.dll`.
-- Give each case a fresh save-data folder with its own `Config/ModsConfig.xml`, preferences and saves. Leave the player's installation, profile and campaigns untouched.
-- Load Harmony, Core, the relevant DLCs, dependencies, ReGrowth 2 and the test harness last. For Chapter 1 compatibility, run once with Vanilla Expanded Framework and Vanilla Gravship Expanded - Chapter 1, then again without both. Exclude Directly Abandon Settlement from these controls.
+- Use a disposable copy of the game outside the repository and the player's installation. Give each independent test case a separate profile with `-savedatafolder=<absolute test path>`. Use copies of any required saves and keep the player's files and settings untouched.
+- Verify that the game loads the intended build, content and dependencies. Keep temporary test tools and generated files outside the mod.
 
 ### Run and verify
 
-1. Create a temporary test mod in the disposable copy. Compile it against that game's assemblies and Harmony. Keep its source and DLL out of ReGrowth 2. The previous harness used a custom `-SiteTest` flag, hooked `Game.InitNewGame` and `Game.LoadGame`, then paused and ran assertions via `LongEventHandler.ExecuteWhenFinished`.
-2. Launch the copied executable from its own directory. Use an absolute scratch path for `-savedatafolder`. The previous new-game command used these arguments.
-
-   ```text
-   -Headless -quicktest -SiteTest -NoCrashDialog -NoFileLog -NoAudio -Verbose -savedatafolder=C:/Temp/ReGrowthTest/Case01
-   ```
-
-3. Capture stdout and stderr. Require an explicit completion line from the harness, check individual assertions and inspect logs for exceptions, XML errors and unresolved references. Treat timeouts or early exits as inconclusive. Stop only the process started for this test.
-4. For save checks, save while paused before and after the action. Compare the XML for expected changes, preserved IDs and unexpected persistent data. Copy the result into a fresh profile as `Saves/autostart.rws`, enable dev mode in that profile and restart with the same mods and harness flags, omitting `-quicktest`. Confirm the load callback ran and recheck world state. Keep a short results log before cleaning up the test directory.
-
-### What the checks covered
-
-- The harness invoked gizmo and confirmation callbacks directly and checked icon texture and color. Use a graphical run for screenshots, layout or pointer interaction, and enable audio for sound checks.
-- Gravship tests generated real maps from a simulated ship footprint. After initialization and the relay signal, the harness cleared the simulated landing preview and invoked Chapter 1's Keep and Discard actions. It compared these with `GravshipUtility.AbandonMap` and manual abandonment. Count marker and crater creation calls as well as surviving objects to distinguish prevention from later cleanup. Flights and animations were skipped.
+1. Define the behavior under test and the expected outcome. Choose the simplest setup that can reproduce it.
+2. Prefer headless runs (`-Headless`) for game logic and save checks when supported. Use a graphical session for visual checks, pointer interaction or screenshots. Enable audio when testing sound.
+3. Exercise the relevant in-game behavior and verify the resulting state. For comparisons, start from the same baseline and vary one condition at a time.
+4. When persistence matters, compare saves before and after the action, then reload in a fresh process. Check that the intended changes persist, unrelated data stays intact and repeated actions do not cause unexpected save growth.
+5. Check the logs for errors and confirm the test completed. Treat incomplete runs as inconclusive.
+6. Report the setup, expected and observed results, and any simulated or untested steps. Retain the requested evidence, then stop only the processes you started and clean up only the temporary files you created.
