@@ -11,14 +11,33 @@
 
 ## In-game tests && Isolate the game
 
-- Use a disposable copy of the game outside the repository and the player's installation. Give each independent test case a separate profile with `-savedatafolder=<absolute test path>`. Use copies of any required saves and keep the player's files and settings untouched.
-- Verify that the game loads the intended build, content and dependencies. Keep temporary test tools and generated files outside the mod.
+**Always run every in-game test headlessly.** Pass `-Headless` on every launch, including new games, compatibility checks, reloads and retries. Never fall back to a graphical session. If headless mode is unavailable or cannot verify a particular behavior, report that limitation and leave the affected check unverified.
+
+- Define the action to test, the expected result and what should stay unchanged. Choose the smallest setup that exercises the real behavior.
+- Copy RimWorld and its `Data` folder into a disposable directory outside Steam and the repository. Exclude the installed `Mods` folder. Stage the build under test and only the mods needed for the case. Check `loadFolders.xml` for the target game version and verify that the staged DLL hash matches the intended build.
+- Give each case a fresh profile with its own `Config/ModsConfig.xml`, preferences and saves. Use copies of any required saves. Leave the player's installation, settings and campaigns untouched.
+- For compatibility checks, run a baseline and repeat with the optional mod and its dependencies enabled. Keep the starting conditions and other settings consistent. Verify the active mods and load order in each run.
 
 ### Run and verify
 
-1. Define the behavior under test and the expected outcome. Choose the simplest setup that can reproduce it.
-2. Prefer headless runs (`-Headless`) for game logic and save checks when supported. Use a graphical session for visual checks, pointer interaction or screenshots. Enable audio when testing sound.
-3. Exercise the relevant in-game behavior and verify the resulting state. For comparisons, start from the same baseline and vary one condition at a time.
-4. When persistence matters, compare saves before and after the action, then reload in a fresh process. Check that the intended changes persist, unrelated data stays intact and repeated actions do not cause unexpected save growth.
-5. Check the logs for errors and confirm the test completed. Treat incomplete runs as inconclusive.
-6. Report the setup, expected and observed results, and any simulated or untested steps. Retain the requested evidence, then stop only the processes you started and clean up only the temporary files you created.
+1. Verify that the launch arguments include `-Headless` before starting the game. For UI and sound checks, use programmatic assertions where possible and state exactly what they verified.
+2. When automation is useful, build a temporary test mod against the copied game's assemblies and Harmony. Load it last and keep its source and DLL outside the project. Hook `Game.InitNewGame` or `Game.LoadGame` as appropriate. Use `LongEventHandler.ExecuteWhenFinished` to wait for initialization, then pause and check the starting state.
+3. Launch the copied executable from its own directory. For a new game, use the following launch arguments. Replace `<profile>` with the absolute path to the disposable profile and add any flags required by the harness.
+
+   ```text
+   -Headless -quicktest -NoCrashDialog -NoAudio -Verbose -savedatafolder="<profile>"
+   ```
+
+4. Capture stdout and stderr. If using `-NoFileLog`, verify that the redirected output includes game diagnostics. Exercise the action through the game and wait for queued work to finish before checking the result. For actions that can be cancelled, verify both outcomes.
+5. Check each assertion and require an explicit completion line from automated tests. Inspect the logs for exceptions, XML or patch errors and unresolved references. A timeout, early exit or missing completion line leaves the run unverified.
+
+### Save and reload checks
+
+1. Save while paused before and after the action, using separate save names. Compare the XML for expected changes, preserved IDs and unexpected persistent data. Check that unrelated records and references remain intact.
+2. Copy the resulting save into a fresh profile as `Saves/autostart.rws`. Enable dev mode in that profile's `Config/Prefs.xml`. Restart in a new process with `-Headless` and the same mods, load order and harness flags. Point `-savedatafolder` at the new profile and omit `-quicktest`.
+3. Confirm that the load callback ran and that the intended save loaded. Recheck the world state, object IDs and references against the expected result. Inspect the load log for missing references and errors.
+4. When checking for save bloat, repeat the action and save/reload cycle under comparable conditions. Compare record counts and XML contents across cycles. Look for duplicate entries, stale references or data that grows after the action has finished.
+
+### Report and clean up
+
+Keep a short results log with the game version, build, active mods, launch arguments, expected and observed results, and any simulated or untested steps. Preserve requested evidence before cleanup. Stop only processes started for the test and remove only the temporary files and directories created for it.
