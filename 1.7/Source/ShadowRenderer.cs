@@ -101,12 +101,11 @@ namespace ReGrowthCore
         }
 
         internal static bool TryRenderStructure(Thing thing, Graphic graphic, float height, Rot4 facing, float angle,
-            SectionLayer layer, Vector3 origin, ShadowExtensionBuildings building = null, string shadowMaskPath = null)
+            SectionLayer layer, Vector3 origin, ShadowExtensionBuildings building = null)
         {
             if (building != null && height <= 0f)
                 return true;
-            if (!StructureShadow.TryGet(thing, graphic, facing, angle, out var shadow,
-                building?.shadowMaskPath ?? shadowMaskPath, allowRectangle: building != null))
+            if (!StructureShadow.TryGet(thing, graphic, facing, angle, out var shadow, building))
                 return false;
             if (layer != null)
                 shadow.Print(layer, thing, height, building == null, building?.shadowStrength ?? 1f);

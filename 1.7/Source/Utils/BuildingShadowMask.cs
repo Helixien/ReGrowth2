@@ -14,7 +14,6 @@ namespace ReGrowthCore
         private const int GrayscaleBands = StrengthSteps * DepthSteps;
         private const int StraightBands = GrayscaleBands + DepthSteps;
         private const int OffsetSteps = 16;
-        private const byte WirePair = byte.MaxValue;
         private static readonly Vector2[] directions = [Vector2.right, Vector2.left, Vector2.up, Vector2.down];
         private static readonly Dictionary<string, BuildingShadowMask> masks = new();
         private readonly Dictionary<Rect, Part[]> tiles = new();
@@ -39,10 +38,6 @@ namespace ReGrowthCore
 
         private static byte BandFor(Color pixel)
         {
-            // Opaque cyan marks two thin, suspended wires sharing one footprint.
-            if (pixel.r < 0.1f && pixel.g > 0.9f && pixel.b > 0.9f && pixel.a > 0.9f)
-                return WirePair;
-
             // Green/yellow lean right/left, blue/magenta lean up/down in the mask.
             // Alpha moves the top by up to a quarter of the tile in 1/64 increments.
             if (Mathf.Abs(pixel.g - pixel.b) > 0.9f && (pixel.r < 0.1f || pixel.r > 0.9f))
@@ -79,7 +74,7 @@ namespace ReGrowthCore
         {
             int size = Math.Clamp(Mathf.RoundToInt(Math.Max(width * uv.width, height * uv.height)), 8, 128);
             var tile = new byte[size * size];
-            Span<bool> used = stackalloc bool[byte.MaxValue + 1];
+            Span<bool> used = stackalloc bool[StraightBands + directions.Length * OffsetSteps + 1];
             used.Clear();
             for (int y = 0; y < size; y++)
             {
@@ -103,13 +98,6 @@ namespace ReGrowthCore
                     solid[i] = tile[i] == band;
                 if (ShadowOutline.Trace(solid, size) is not { } outline)
                     continue;
-                if (band == WirePair)
-                {
-                    // StartHeight is relative to each projected end. Both wires span 1/16 of the post.
-                    parts.Add(new Part(outline, 1f, 3f / 4f, 4f / 16f));
-                    parts.Add(new Part(outline, 1f, 10f / 11f, 11f / 16f));
-                    continue;
-                }
                 if (band > StraightBands)
                 {
                     int index = band - StraightBands - 1;
