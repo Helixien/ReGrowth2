@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -9,13 +8,26 @@ namespace ReGrowthCore
 {
     public sealed class AbandonedSettlementGizmo : WorldObjectComp
     {
+        private bool hidden;
+
+        private static bool IsMarker(WorldObject obj) =>
+            obj?.GetType() == typeof(AbandonedSettlement) &&
+            obj.def == WorldObjectDefOf.AbandonedSettlement;
+
+        internal static bool IsHidden(WorldObject obj) =>
+            IsMarker(obj) && obj.GetComponent<AbandonedSettlementGizmo>()?.hidden == true;
+
         private bool IsSelectedMarker =>
-            Prefs.DevMode && Current.ProgramState == ProgramState.Playing &&
-            Scribe.mode == LoadSaveMode.Inactive &&
-            parent?.GetType() == typeof(AbandonedSettlement) &&
-            parent.def == WorldObjectDefOf.AbandonedSettlement &&
+            !hidden && Prefs.DevMode && Current.ProgramState == ProgramState.Playing &&
+            Scribe.mode == LoadSaveMode.Inactive && IsMarker(parent) &&
             !parent.Destroyed && parent.Tile.Valid && parent.Spawned &&
             Find.WorldSelector.SingleSelectedObject == parent;
+
+        public override void PostExposeData()
+        {
+            base.PostExposeData();
+            Scribe_Values.Look(ref hidden, "RG_abandonedMarkerHidden", false);
+        }
 
         public override IEnumerable<Gizmo> GetGizmos()
         {
@@ -24,53 +36,45 @@ namespace ReGrowthCore
 
             yield return new Command_Action
             {
-                defaultLabel = "RG.RemoveAbandonedMarker".Translate(),
-                defaultDesc = "RG.RemoveAbandonedMarker.Desc".Translate(),
+                defaultLabel = "RG.HideAbandonedMarker".Translate(),
+                defaultDesc = "RG.HideAbandonedMarker.Desc".Translate(),
                 icon = BaseContent.WhiteTex,
                 defaultIconColor = Color.magenta,
                 groupable = false,
-                action = RequestRemoval
+                action = RequestHide
             };
         }
 
-        private bool TargetsMarker(GlobalTargetInfo target) => target.WorldObject == parent;
-
-        private bool CanRemove()
+        private bool CanHide()
         {
             if (!IsSelectedMarker)
                 return false;
 
             if (parent.rewards?.Count > 0)
             {
-                Messages.Message("RG.RemoveAbandonedMarker.Rewards".Translate(), MessageTypeDefOf.RejectInput, false);
-                return false;
-            }
-
-            if (parent.questTags?.Count > 0 ||
-                Find.QuestManager.QuestsListForReading.Any(q =>
-                    q.QuestLookTargets.Any(TargetsMarker) || q.QuestSelectTargets.Any(TargetsMarker)) ||
-                Find.LetterStack.LettersListForReading.Any(l => l.lookTargets?.targets?.Any(TargetsMarker) == true) ||
-                Find.Archive.ArchivablesListForReading.Any(a => a.LookTargets?.targets?.Any(TargetsMarker) == true))
-            {
-                Messages.Message("RG.RemoveAbandonedMarker.Referenced".Translate(), MessageTypeDefOf.RejectInput, false);
+                Messages.Message("RG.HideAbandonedMarker.Rewards".Translate(), MessageTypeDefOf.RejectInput, false);
                 return false;
             }
 
             return true;
         }
 
-        private void RequestRemoval()
+        private void RequestHide()
         {
-            if (!CanRemove())
+            if (!CanHide())
                 return;
 
             var tile = parent.Tile;
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                "RG.RemoveAbandonedMarker.Confirm".Translate(tile.ToString()),
+                "RG.HideAbandonedMarker.Confirm".Translate(tile.ToString()),
                 () =>
                 {
-                    if (CanRemove() && parent.Tile == tile)
-                        parent.Destroy();
+                    if (!CanHide() || parent.Tile != tile)
+                        return;
+
+                    hidden = true;
+                    Find.WorldSelector.Deselect(parent);
+                    Find.World.renderer.Notify_StaticWorldObjectPosChanged();
                 }, true));
         }
     }

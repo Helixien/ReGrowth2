@@ -42,7 +42,7 @@ namespace ReGrowthCore
                 }
 
                 var center = (cell + offset(corner)).ToVector3() + new Vector3(scale / 2f, 0f, scale / 2f);
-                ShadowAtlas.ForMaterial(material(corner).Material).PrintSprite(layer.GetSubMesh(MatBases.SunShadow), center,
+                ShadowAtlas.ForMaterial(material(corner)?.Material)?.PrintSprite(layer.GetSubMesh(MatBases.SunShadow), center,
                     Quaternion.identity, Vector2.one * scale, false, armor.def.staticSunShadowHeight, false);
             }
         }

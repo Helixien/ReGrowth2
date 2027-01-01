@@ -30,12 +30,9 @@ namespace ReGrowthCore
 
         private ShadowAtlas(Texture2D texture)
         {
-            var pixels = ShadowPixels.Read(texture, int.MaxValue, false, out width, out height);
-            opaquePixels = new BitArray(pixels.Length);
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                opaquePixels[i] = pixels[i].a >= 0.5f;
-            }
+            opaquePixels = ShadowPixels.ReadBuildingMask(texture, out width, out height);
+            if (opaquePixels == null)
+                Log.Warning($"[ReGrowth] Could not read shadow texture '{texture.name}'. Using vanilla shadows.");
         }
 
         public static ShadowOutline ForLinked(Thing thing, Graphic_Linked graphic)
@@ -44,12 +41,15 @@ namespace ReGrowthCore
             return outline == ShadowOutline.Rectangle ? null : outline;
         }
 
-        public static ShadowOutline ForMaterial(Material material, Thing thing = null, Graphic_Linked graphic = null) =>
-            ForRegion((Texture2D)material.mainTexture, new Rect(material.mainTextureOffset, material.mainTextureScale), thing, graphic);
-
-        private static ShadowOutline ForRegion(Texture2D texture, Rect uv, Thing thing, Graphic_Linked graphic)
+        public static ShadowOutline ForMaterial(Material material, Thing thing = null, Graphic_Linked graphic = null)
         {
+            if (!ShadowPixels.TryGetRegion(material, out var texture, out var uv))
+                return null;
+
             var atlas = atlasCache.GetValue(texture, static key => new ShadowAtlas(key));
+            if (atlas.opaquePixels == null)
+                return null;
+
             var corners = FilledCorners.None;
             if (graphic is Graphic_LinkedCornerFiller && atlas.IsOpaque(uv, 0.5f, 0.6f))
                 corners = GetFilledCorners(thing, graphic);

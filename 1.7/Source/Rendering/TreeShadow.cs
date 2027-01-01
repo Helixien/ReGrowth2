@@ -14,7 +14,7 @@ namespace ReGrowthCore
         private const float AlphaCutoff = 0.35f;
         private const float RootNarrowing = 0.85f;
 
-        private sealed record Trunk(Vector2? Point, float Width);
+        private readonly record struct Trunk(Vector2? Point, float Width);
 
         private readonly record struct Span(int Left, int Right, int Row)
         {
@@ -24,7 +24,7 @@ namespace ReGrowthCore
         }
 
         private static readonly HashSet<Material> windMaterials = new();
-        private static readonly ConditionalWeakTable<Texture2D, Trunk> trunks = new();
+        private static readonly ConditionalWeakTable<Texture2D, Dictionary<Rect, Trunk>> trunks = new();
 
         private PlantSelection? selection;
         private LayerSubMesh cast;
@@ -43,7 +43,10 @@ namespace ReGrowthCore
             if (plantSelection.Cast is false && plantSelection.Mask is false)
                 return;
 
-            var quad = new ShadowPlane(layer.GetSubMesh(material));
+            if (!snow)
+                cast = null;
+            if (!ShadowPlane.TryGet(layer, material, out var quad) || quad.Mesh.colors.Count != quad.Mesh.verts.Count)
+                return;
             if (plantSelection.Mask)
             {
                 PrintMask(quad, layer.GetSubMesh(GetMaterial(ShadowDefOf.RG_TreeShadowMask, quad, material)));
@@ -59,7 +62,6 @@ namespace ReGrowthCore
                 return;
             }
 
-            cast = null;
             float scale = plant.def.plant.visualSizeRange.LerpThroughRange(plant.Growth);
             var height = Mathf.Clamp01(Height(plant.def, plantSelection.Extension, scale));
             if (height <= 0f)
@@ -97,7 +99,7 @@ namespace ReGrowthCore
             var width = plane.verts[first + 3].x - origin.x;
             var depth = plane.verts[first + 1].z - origin.z;
 
-            var trunk = trunks.GetValue((Texture2D)source.mainTexture, MeasureTrunk);
+            var trunk = GetTrunk(source);
             var crop = trunk.Point.HasValue;
             var rootU = trunk.Point?.x ?? (0.5f + (data?.offset.x ?? 0f) * scale / width);
             var rootV = trunk.Point?.y ?? (data?.offset.z < 0f
@@ -192,11 +194,28 @@ namespace ReGrowthCore
             return material;
         }
 
-        private static bool Sways(Material material) => material.HasProperty(ShaderPropertyIDs.SwayHead);
+        private static bool Sways(Material material) => material != null && material.HasProperty(ShaderPropertyIDs.SwayHead);
 
-        private static Trunk MeasureTrunk(Texture2D texture)
+        private static Trunk GetTrunk(Material source)
         {
-            var pixels = ShadowPixels.Read(texture, 512, true, out var width, out var height);
+            if (!ShadowPixels.TryGetRegion(source, out var texture, out var region))
+                return default;
+
+            var cache = trunks.GetOrCreateValue(texture);
+            if (!cache.TryGetValue(region, out var trunk))
+            {
+                trunk = MeasureTrunk(texture, region);
+                cache.Add(region, trunk);
+            }
+            return trunk;
+        }
+
+        private static Trunk MeasureTrunk(Texture2D texture, Rect region)
+        {
+            var pixels = ShadowPixels.ReadTrunk(texture, region, out var width, out var height);
+            if (pixels == null)
+                return default;
+
             var rows = pixels.Length / width - 1;
             var band = Math.Max(2, height / 64);
             var first = -1;
@@ -217,7 +236,7 @@ namespace ReGrowthCore
             }
             if (first < 0)
             {
-                return new Trunk(null, 0f);
+                return default;
             }
 
             foot = RootJoint(pixels, width, foot, Math.Min(rows, first + height * 30 / 256 + 1)) ?? foot;

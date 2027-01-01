@@ -31,6 +31,8 @@ namespace ReGrowthCore
                 return false;
 
             var key = (plant.def, sprite.MeshAt(facing), sprite.MatAt(facing, plant), ShadowRenderer.FadeTreeShadows);
+            if (key.Item2 == null || key.Item3 == null)
+                return false;
             if (!cache.TryGetValue(key, out var parts))
             {
                 parts = Build(plant.def, key.Item2, key.Item3, selection);
@@ -38,23 +40,23 @@ namespace ReGrowthCore
             }
 
             position += sprite.DrawOffset(facing);
-            if (selection.Mask)
+            if (selection.Mask && parts.mask.Mesh != null)
             {
                 var rotation = sprite.data?.addTopAltitudeBias == true
                     ? Quaternion.Euler(Vector3.left * 2f) : Quaternion.identity;
                 Graphics.DrawMesh(parts.mask.Mesh, position, rotation, parts.mask.Material, 0);
             }
-            if (selection.Cast)
-            {
-                position.y = 0f;
-                Graphics.DrawMesh(parts.cast.Mesh, position, Quaternion.identity, parts.cast.Material, 0);
-            }
-            return selection.Cast;
+            if (!selection.Cast || parts.cast.Mesh == null)
+                return false;
+            position.y = 0f;
+            Graphics.DrawMesh(parts.cast.Mesh, position, Quaternion.identity, parts.cast.Material, 0);
+            return true;
         }
 
         private static (DrawPart mask, DrawPart cast) Build(ThingDef def, Mesh spriteMesh, Material sprite, PlantSelection selection)
         {
-            var plane = ShadowPlane.FromSprite(spriteMesh, sprite);
+            if (!ShadowPlane.TryGet(spriteMesh, sprite, out var plane))
+                return default;
             DrawPart mask = default;
             if (selection.Mask)
             {

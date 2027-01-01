@@ -25,7 +25,7 @@ namespace ReGrowthCore
         internal static PawnShadow Get(Pawn pawn, float height)
         {
             var type = pawn.story?.bodyType;
-            if (type?.bodyNakedGraphicPath is null)
+            if (string.IsNullOrEmpty(type?.bodyNakedGraphicPath) || height <= 0f)
                 return null;
             var key = (type, HumanlikeMeshPoolUtility.HumanlikeBodyWidthForPawn(pawn), height);
             if (!shadows.TryGetValue(key, out var shadow))
@@ -44,8 +44,13 @@ namespace ReGrowthCore
 
         private static PawnShadow Build(BodyTypeDef type, float width, float height)
         {
-            var material = GraphicDatabase.Get<Graphic_Multi>(type.bodyNakedGraphicPath, ShaderDatabase.CutoutSkin).MatSouth;
-            var pixels = ShadowPixels.Read((Texture2D)material.mainTexture, 256, false, out int w, out int h);
+            var material = GraphicDatabase.Get<Graphic_Multi>(type.bodyNakedGraphicPath, ShaderDatabase.CutoutSkin)?.MatSouth;
+            if (!ShadowPixels.TryGetRegion(material, out var texture, out var region))
+                return null;
+            var pixels = ShadowPixels.ReadBody(texture, region, out int w, out int h);
+            if (pixels == null || w < 2)
+                return null;
+
             int bottom = Array.FindIndex(pixels, Solid) / w;
             int top = Array.FindLastIndex(pixels, Solid) / w;
             if (top <= bottom)

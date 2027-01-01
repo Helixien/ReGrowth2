@@ -5,10 +5,14 @@ namespace ReGrowthCore
 {
     internal static class BoulderShadow
     {
-        internal static void Print(SectionLayer layer, Material material, float height)
+        private const float ShadowHeightMultiplier = 0.25f;
+
+        internal static void Print(SectionLayer layer, Material material, float fillPercent)
         {
-            var sprite = layer.GetSubMesh(material);
-            var quad = new ShadowPlane(sprite);
+            float height = fillPercent * ShadowHeightMultiplier;
+            if (!ShadowPlane.TryGet(layer, material, out var quad))
+                return;
+            var sprite = quad.Mesh;
             int first = quad.First;
             var right = sprite.verts[first + 3] - sprite.verts[first];
             var up = sprite.verts[first + 1] - sprite.verts[first];
