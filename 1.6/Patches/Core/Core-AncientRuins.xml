@@ -13,6 +13,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
@@ -43,6 +44,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
@@ -72,6 +74,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
@@ -102,6 +105,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
@@ -131,6 +135,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
@@ -161,6 +166,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
@@ -190,6 +196,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
@@ -220,6 +227,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
@@ -249,6 +257,7 @@
 				|AncientLockerBank|AncientMechDropBeacon|AncientMicrowave|AncientMilitaryCrate|AncientOperatingTable|
 				|AncientOven|AncientRefrigerator|AncientSecurityTurret|AncientSpacerCrate|AncientStorageCylinder|
 				|AncientStove|AncientSystemRack|
+				|AncientBasicRecharger|AncientStandardRecharger|AncientBandNode|AncientToxifierGenerator|
 				|AncientAmmoStack|AncientAntenna|AncientArmchair|AncientAutocannonTurret|AncientBathtub|AncientCardboardBox|
 				|AncientChembarrel|AncientChembarrelPallet|AncientColdStorage|AncientCraneArm|AncientCraneArmSmall|
 				|AncientCratePallet|AncientDestroyedConsole|AncientDestroyedConsoleLarge|AncientDoubleBed|
