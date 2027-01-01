@@ -61,6 +61,12 @@
 					<immatureGraphicPath>Things/Plant/_Immature/RG_Devilstrand_Immature</immatureGraphicPath>
 				</value>
 			</li>
+			<li Class="PatchOperationReplace">
+				<xpath>/Defs/ThingDef[defName="Plant_Reeds"]/graphicData/texPath</xpath>
+				<value>
+					<texPath>Things/Plant/RG_Reeds</texPath>
+				</value>
+			</li>
 		</operations>
 	</Operation>
 </Patch>
