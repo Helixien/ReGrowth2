@@ -75,6 +75,7 @@
 						<RG_Plant_TigerLily>0.2</RG_Plant_TigerLily>
 						<!--<RG_Plant_RimReed>0.25</RG_Plant_RimReed>-->
 						<RG_Plant_BorealFern>1.0</RG_Plant_BorealFern>
+						<RG_Plant_FieldHorsetail>0.05</RG_Plant_FieldHorsetail>
 						<RG_Plant_Coldheart>0.4</RG_Plant_Coldheart>
 						<RG_Plant_BlueTreePine>0.04</RG_Plant_BlueTreePine>
 						<RG_Plant_OrangeTreePine>0.005</RG_Plant_OrangeTreePine>
@@ -113,6 +114,7 @@
 						<Plant_Bulrush MayRequire="Ludeon.RimWorld.Odyssey">0.2</Plant_Bulrush>
 						<!-- ================ New plants ================ -->
 						<RG_Plant_BorealFern>1.0</RG_Plant_BorealFern>
+						<RG_Plant_FieldHorsetail>0.05</RG_Plant_FieldHorsetail>
 						<RG_Plant_Coldheart>0.05</RG_Plant_Coldheart>
 						<RG_Plant_LargeTreePine>0.05</RG_Plant_LargeTreePine>
 						<RG_Plant_OrangeTreePine>0.4</RG_Plant_OrangeTreePine>

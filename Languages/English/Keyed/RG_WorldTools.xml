@@ -3,5 +3,9 @@
     <RG.HideAbandonedMarker>DEV: Hide marker</RG.HideAbandonedMarker>
     <RG.HideAbandonedMarker.Desc>Hide this abandoned settlement on the world map while keeping it in the save for quests and messages.</RG.HideAbandonedMarker.Desc>
     <RG.HideAbandonedMarker.Confirm>Hide the abandoned settlement marker on tile {0}? It will stay hidden after reloading. The settlement will still occupy the tile.</RG.HideAbandonedMarker.Confirm>
-    <RG.HideAbandonedMarker.Rewards>This marker still holds rewards. Collect them before hiding it.</RG.HideAbandonedMarker.Rewards>
+    <RG.DeleteAbandonedMarker>DEV: Delete marker</RG.DeleteAbandonedMarker>
+    <RG.DeleteAbandonedMarker.Desc>Permanently delete this abandoned settlement from the save. Other objects on the tile will remain.</RG.DeleteAbandonedMarker.Desc>
+    <RG.DeleteAbandonedMarker.Confirm>Permanently delete the abandoned settlement on tile {0} from the save? Its abandonment date will be lost. Other mods may still depend on this marker. This cannot be undone.</RG.DeleteAbandonedMarker.Confirm>
+    <RG.DeleteAbandonedMarker.Referenced>A quest, message or letter is linked to this settlement. You can hide the marker instead.</RG.DeleteAbandonedMarker.Referenced>
+    <RG.AbandonedMarker.Rewards>This marker still holds rewards. Collect them before hiding or deleting it.</RG.AbandonedMarker.Rewards>
 </LanguageData>

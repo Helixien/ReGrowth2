@@ -12,7 +12,7 @@
 						<Plant_Brambles>1.2</Plant_Brambles>
 						<Plant_Bush>1.2</Plant_Bush>
 						<RG_Plant_BorealFern>1</RG_Plant_BorealFern>
-						<RG_Plant_FieldHorsetail>1.0</RG_Plant_FieldHorsetail>
+						<RG_Plant_FieldHorsetail>6</RG_Plant_FieldHorsetail>
 						<RG_Plant_Coldheart>0.6</RG_Plant_Coldheart>
 						<Plant_Fireweed>2.25</Plant_Fireweed>
 						<RG_Plant_LupineIceland>0.3</RG_Plant_LupineIceland>
@@ -29,6 +29,32 @@
 						<Plant_Ripthorn MayRequire="Ludeon.RimWorld.Biotech">4</Plant_Ripthorn>
 						<Plant_TreeGrayPine MayRequire="Ludeon.RimWorld.Biotech">1.2</Plant_TreeGrayPine>
 					</wildPlants>
+				</value>
+			</li>
+			<li Class="PatchOperationReplace">
+				<success>Always</success>
+				<xpath>/Defs/BiomeDef[defName = "GlacialPlain"]/terrainPatchMakers/li/thresholds[
+					count(li) = 2 and li[terrain = "Gravel" and min = 0.3 and max = 0.6]
+					and li[terrain = "Soil" and min = 0.6 and max = 999]
+				]</xpath>
+				<value>
+					<thresholds>
+						<li>
+							<terrain>Gravel</terrain>
+							<min>0.3</min>
+							<max>0.426</max>
+						</li>
+						<li>
+							<terrain>MossyTerrain</terrain>
+							<min>0.426</min>
+							<max>0.504</max>
+						</li>
+						<li>
+							<terrain>Soil</terrain>
+							<min>0.504</min>
+							<max>999</max>
+						</li>
+					</thresholds>
 				</value>
 			</li>
 			<!-- ================ Glowforest ================ -->
