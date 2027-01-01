@@ -5,6 +5,7 @@
 
 # Local Markdown files
 *.md
+!/AGENTS.md
 
 # User-specific files
 *.rsuser
