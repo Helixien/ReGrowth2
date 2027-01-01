@@ -207,26 +207,6 @@
 				<saveKeysPrefix>aspenLeaves</saveKeysPrefix>
 			</li>
 		</comps>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/RG_TreeRedAspen</texPath>
-						<size>(256, 256)</size>
-						<positions>
-							<TreeRedAspenA>(126.5, 8.5)</TreeRedAspenA>
-							<TreeRedAspenB>(125, 11.5)</TreeRedAspenB>
-							<TreeRedAspenC>(124, 12.5)</TreeRedAspenC>
-							<TreeBirch_LeaflessA>(128, 8.5)</TreeBirch_LeaflessA>
-							<TreeBirch_LeaflessB>(125.5, 11.5)</TreeBirch_LeaflessB>
-							<TreeBirch_LeaflessC>(123.5, 12.5)</TreeBirch_LeaflessC>
-							<TreeRedAspen_Immature>(129.5, 8.5)</TreeRedAspen_Immature>
-							<TreeYellowAspen_Immature>(129.5, 8.5)</TreeYellowAspen_Immature>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 	<ThingDef ParentName="DeciduousTreeBase">
 		<defName>RG_Plant_TreeAspenYellow</defName>
@@ -262,25 +242,5 @@
 				<saveKeysPrefix>aspenLeaves</saveKeysPrefix>
 			</li>
 		</comps>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/RG_TreeYellowAspen</texPath>
-						<size>(256, 256)</size>
-						<positions>
-							<TreeYellowAspenA>(126.5, 8.5)</TreeYellowAspenA>
-							<TreeYellowAspenB>(125, 11.5)</TreeYellowAspenB>
-							<TreeYellowAspenC>(124, 12.5)</TreeYellowAspenC>
-							<TreeBirch_LeaflessA>(128, 8.5)</TreeBirch_LeaflessA>
-							<TreeBirch_LeaflessB>(125.5, 11.5)</TreeBirch_LeaflessB>
-							<TreeBirch_LeaflessC>(123.5, 12.5)</TreeBirch_LeaflessC>
-							<TreeRedAspen_Immature>(129.5, 8.5)</TreeRedAspen_Immature>
-							<TreeYellowAspen_Immature>(129.5, 8.5)</TreeYellowAspen_Immature>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 </Defs>

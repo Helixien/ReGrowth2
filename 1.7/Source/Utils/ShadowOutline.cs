@@ -6,7 +6,6 @@ namespace ReGrowthCore
 {
     internal sealed class ShadowOutline
     {
-        // Two vertices per point must fit in a 16-bit mesh for a 17x17 section.
         private const int MaxPointsPerCell = 96;
         private const float InitialTolerance = 0.8f;
         private const byte North = 1;
@@ -26,14 +25,11 @@ namespace ReGrowthCore
 
         public static ShadowOutline Trace(bool[] solid, int size)
         {
-            // A fully opaque sprite can still be larger than its vanilla shadow box.
             if (System.Array.IndexOf(solid, false) < 0)
                 return Rectangle;
             if (System.Array.IndexOf(solid, true) < 0)
                 return null;
 
-            // Coarsen detailed outlines before falling back to vanilla.
-            // The fifth pass fits dense four-way razor wire into the same vertex budget.
             float tolerance = InitialTolerance;
             for (int pass = 0; pass < 5; pass++, tolerance *= 1.5f)
             {
@@ -79,7 +75,6 @@ namespace ReGrowthCore
 
         private static byte[] GetBoundaryEdges(bool[] solid, int size, int stride)
         {
-            // Keep solid pixels on the right, including around holes.
             var edges = new byte[stride * stride];
             for (int i = 0; i < solid.Length; i++)
             {
@@ -109,7 +104,6 @@ namespace ReGrowthCore
             do
             {
                 path.Add(new Vector2(corner % stride, corner / stride));
-                // Prefer a right turn where two islands touch at one corner.
                 direction = (direction + 1) & 3;
                 while ((edges[corner] & (1 << direction)) == 0)
                     direction = (direction + 3) & 3;
@@ -120,7 +114,6 @@ namespace ReGrowthCore
             path.Add(path[0]);
         }
 
-        // Douglas-Peucker simplification with a point budget shared across contours.
         private static bool TrySimplify(List<Vector2> path, int first, int last, float toleranceSquared,
             List<Vector2> points, int limit)
         {
@@ -150,7 +143,6 @@ namespace ReGrowthCore
                 return true;
             }
 
-            // Reserve a point for the second half even on a very uneven split.
             return TrySimplify(path, first, split, toleranceSquared, points, limit - 1)
                 && TrySimplify(path, split, last, toleranceSquared, points, limit);
         }
@@ -163,8 +155,6 @@ namespace ReGrowthCore
 
         private static Color32 ProjectedColor(float height, bool fade)
         {
-            // Both vanilla shaders project alpha along the sun vector. SunShadowFade
-            // also interpolates from shadow colour to white using the red channel.
             return new Color32(fade ? (byte)255 : (byte)0, 0, 0, (byte)(255f * Mathf.Clamp01(height)));
         }
 
@@ -177,8 +167,6 @@ namespace ReGrowthCore
             Append(mesh, center - (right + up) * 0.5f, right, up, ProjectedColor(height, fade), flip);
         }
 
-        // Moving panels and realtime buildings reuse a unit mesh. Their draw
-        // matrix supplies position, size and rotation without rebuilding it.
         public Mesh GetMesh(float height, bool fade, bool flip)
         {
             var color = ProjectedColor(height, fade);
@@ -203,7 +191,6 @@ namespace ReGrowthCore
             foreach (var contour in contours)
             {
                 int start = mesh.verts.Count;
-                // Reverse mirrored contours so back-face culling keeps the outward faces.
                 for (int i = 0; i < contour.Length; i++)
                 {
                     var point = contour[flip ? contour.Length - 1 - i : i];

@@ -30,9 +30,7 @@ namespace ReGrowthCore
             shadow = default;
             if (graphic is Graphic_RandomRotated rotated)
             {
-                // Graphic.Print passes zero to its shadow after applying the
-                // seeded ground rotation to the sprite. Restore that angle.
-                float angle = thing.def.graphicData?.onGroundRandomRotateAngle ?? 0f;
+                var angle = thing.def.graphicData.onGroundRandomRotateAngle;
                 if (angle > 0f && extraRotation == 0f)
                     extraRotation = -angle + (thing.thingIDNumber * 542) % (2f * angle);
                 graphic = rotated.SubGraphic;
@@ -41,29 +39,22 @@ namespace ReGrowthCore
                 graphic = random.SubGraphicFor(thing);
             if (graphic is Graphic_Appearances appearances)
                 graphic = appearances.SubGraphicFor(thing);
-            if (graphic == null)
-                return false;
 
             if (graphic is Graphic_Linked linked)
             {
                 var linkedOutline = ShadowAtlas.ForLinked(thing, linked);
-                if (linkedOutline == null)
-                    return false;
                 shadow = new StructureShadow(linkedOutline, Quaternion.identity, Vector2.one, false, Vector3.zero, linked: true);
-                return true;
+                return linkedOutline is not null;
             }
 
-            // Natural rocks without a linked wall atlas keep their cell shadow.
             if (thing.def.building?.isNaturalRock == true)
                 return false;
 
-            // Directional artwork switches width and depth
-            // when facing sideways, while a single sprite rotates as a whole.
             var outline = ShadowAtlas.ForMaterial(graphic.MatAt(facing, thing));
-            var size = graphic.drawSize;
-            if (outline == null || size.x <= 0f || size.y <= 0f)
+            if (outline is null)
                 return false;
 
+            var size = graphic.drawSize;
             bool flip = false;
             if (!graphic.ShouldDrawRotated && facing.IsHorizontal)
             {
@@ -73,9 +64,7 @@ namespace ReGrowthCore
                     extraRotation += graphic.data?.flipExtraRotation ?? 0f;
             }
 
-            var rotation = graphic.QuatFromRot(facing);
-            if (extraRotation != 0f)
-                rotation *= Quaternion.AngleAxis(extraRotation, Vector3.up);
+            var rotation = graphic.QuatFromRot(facing) * Quaternion.AngleAxis(extraRotation, Vector3.up);
             shadow = new StructureShadow(outline, rotation, size, flip, graphic.DrawOffset(facing));
             return true;
         }
@@ -88,10 +77,10 @@ namespace ReGrowthCore
                 outline.PrintSprite(mesh, thing.TrueCenter() + offset, rotation, size, flip, height, fade);
         }
 
-        public void Draw(Vector3 position, float height, bool fade, bool addOffset)
+        public void DrawPart(Vector3 position, float height) => Draw(position + offset, height, false);
+
+        public void Draw(Vector3 position, float height, bool fade)
         {
-            if (addOffset)
-                position += offset;
             position.y = AltitudeLayer.Shadows.AltitudeFor();
             var transform = Matrix4x4.TRS(position, rotation, new Vector3(size.x, 1f, size.y));
             Graphics.DrawMesh(outline.GetMesh(height, fade, flip), transform,

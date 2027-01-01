@@ -135,22 +135,6 @@
 			<harvestYield>23</harvestYield>
 			<immatureGraphicPath>Things/Plant/_Immature/RG_TundraTreePine_Immature</immatureGraphicPath>
 		</plant>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/RG_TundraTreePine</texPath>
-						<size>(256, 256)</size>
-						<positions>
-							<TundraTreePineA>(125, 8.5)</TundraTreePineA>
-							<TundraTreePineB>(128.5, 8.5)</TundraTreePineB>
-							<TundraTreePine_Immature>(129, 6.5)</TundraTreePine_Immature>
-							<TundraTreePine_Polluted>(125, 8.5)</TundraTreePine_Polluted>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 	<!--====================================== Old - Currently not used - Might get a rework in the future ======================================== -->
 	<!--	<ThingDef ParentName="PlantBase">

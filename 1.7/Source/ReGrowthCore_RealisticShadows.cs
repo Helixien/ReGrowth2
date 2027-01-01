@@ -8,26 +8,26 @@ namespace ReGrowthCore
         private static readonly (string name, ShadowSystem systems)[] options = [
             ("Rocks", ShadowSystem.Rocks),
             ("Boulders", ShadowSystem.Boulders),
-            ("Trees", ShadowSystem.TreePair),
+            ("Trees", ShadowSystem.Trees),
             ("Pawns", ShadowSystem.Pawns),
-            ("Ancients", ShadowSystem.AncientStructures),
+            ("Ancients", ShadowSystem.Ancients),
             ("Buildings", ShadowSystem.Buildings)
         ];
 
-        internal ShadowSystem Selected { get; private set; } = ShadowSystem.All;
-
+        private ShadowSystem selected = ShadowSystem.All;
         private bool fadeTreeShadows;
-        internal bool FadeTreeShadows => fadeTreeShadows;
+        private bool profiler;
 
         public override void ExposeData()
         {
             foreach (var (name, systems) in options)
             {
-                bool enabled = (Selected & systems) != 0;
+                var enabled = (selected & systems) != 0;
                 Scribe_Values.Look(ref enabled, name, true);
                 Set(systems, enabled);
             }
-            Scribe_Values.Look(ref fadeTreeShadows, "FadeTreeShadows", false);
+            Scribe_Values.Look(ref fadeTreeShadows, "FadeTreeShadows");
+            Scribe_Values.Look(ref profiler, "Profiler");
         }
 
         public override void DoSettings(ModSettingsContainer container, Listing_Standard list)
@@ -35,39 +35,41 @@ namespace ReGrowthCore
             foreach (var (name, systems) in options)
             {
                 string key = "RG_RealisticShadows." + name;
-                bool enabled = (Selected & systems) != 0;
+                var enabled = (selected & systems) != 0;
                 DoCheckbox(list, key.Translate(), ref enabled, (key + ".Desc").Translate());
                 Set(systems, enabled);
-                if (systems == ShadowSystem.TreePair && enabled)
+                if (systems == ShadowSystem.Trees && enabled)
                     DoCheckbox(list, "RG_RealisticShadows.FadeTreeShadows".Translate(), ref fadeTreeShadows,
                         "RG_RealisticShadows.FadeTreeShadows.Desc".Translate());
             }
+            DoCheckbox(list, "RG_RealisticShadows.Profiler".Translate(), ref profiler,
+                "RG_RealisticShadows.Profiler.Desc".Translate());
         }
 
         private void Set(ShadowSystem systems, bool enabled)
         {
-            Selected = enabled ? Selected | systems : Selected & ~systems;
+            selected = enabled ? selected | systems : selected & ~systems;
         }
 
         public override void CopyFrom(PatchOperationWorker savedWorker)
         {
-            if (savedWorker is ReGrowthCore_RealisticShadows saved)
-            {
-                Selected = saved.Selected;
-                fadeTreeShadows = saved.fadeTreeShadows;
-            }
+            var saved = (ReGrowthCore_RealisticShadows)savedWorker;
+            selected = saved.selected;
+            fadeTreeShadows = saved.fadeTreeShadows;
+            profiler = saved.profiler;
         }
 
         public override void Reset()
         {
-            Selected = ShadowSystem.All;
+            selected = ShadowSystem.All;
             fadeTreeShadows = false;
+            profiler = false;
         }
 
         public override void ApplySettings()
         {
             base.ApplySettings();
-            ShadowRenderer.Configure(Selected, fadeTreeShadows);
+            ShadowRenderer.Configure(selected, fadeTreeShadows, profiler);
         }
     }
 }

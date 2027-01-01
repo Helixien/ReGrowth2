@@ -156,22 +156,5 @@
 			<wildClusterWeight>25</wildClusterWeight>
 			<visualSizeRange>1.1~1.8</visualSizeRange>
 		</plant>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/RG_WhiteWillow</texPath>
-						<size>(256, 256)</size>
-						<positions>
-							<WhiteWillowA>(142.5, 7.5)</WhiteWillowA>
-							<WhiteWillowB>(143, 7.5)</WhiteWillowB>
-							<TreeWillow_Leafless>(142.5, 7.5)</TreeWillow_Leafless>
-							<TreeWillow_Polluted>(142.5, 7.5)</TreeWillow_Polluted>
-							<WhiteWillow_Immature>(122, 9.5)</WhiteWillow_Immature>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 </Defs>

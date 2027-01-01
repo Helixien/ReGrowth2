@@ -1,5 +1,4 @@
 using HarmonyLib;
-using RimWorld;
 using UnityEngine;
 using Verse;
 
@@ -10,10 +9,9 @@ namespace ReGrowthCore
     {
         private static readonly int shadowColor = Shader.PropertyToID("_RGShadowColor");
 
-        public static void Postfix()
+        private static void Postfix()
         {
-            // Share the current sky's shadow strength across tree and boulder materials.
-            if (ShadowRenderer.Enabled(ShadowSystem.Trees | ShadowSystem.Boulders))
+            if (ShadowRenderer.Enabled(ShadowSystem.Sprites))
                 Shader.SetGlobalVector(shadowColor, MatBases.SunShadow.color);
         }
     }

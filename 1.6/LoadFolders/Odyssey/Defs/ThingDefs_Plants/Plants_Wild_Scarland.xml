@@ -233,20 +233,6 @@
 			<pollution>Any</pollution>
 			<pollutedGraphicPath>Things/Plant/Toxipine</pollutedGraphicPath>
 		</plant>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/Toxipine</texPath>
-						<size>(256, 256)</size>
-						<positions>
-							<ToxipineA>(130, 8.5)</ToxipineA>
-							<ToxipineB>(129.5, 7.5)</ToxipineB>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 	<!--=========================== Splitpine Trees ==========================-->
 	<ThingDef ParentName="TreeBase">
@@ -273,20 +259,6 @@
 			<harvestYield>28</harvestYield>
 			<pollution>Any</pollution>
 		</plant>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/SplitPine</texPath>
-						<size>(256, 256)</size>
-						<positions>
-							<SplitPineA>(128, 7.5)</SplitPineA>
-							<SplitPineB>(128.5, 7.5)</SplitPineB>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 	<!--=========================== Toxiteak Trees ==========================-->
 	<ThingDef ParentName="TreeBase">
@@ -308,25 +280,5 @@
 			<harvestYield>50</harvestYield>
 			<visualSizeRange>1.0~2.2</visualSizeRange>
 		</plant>
-		<modExtensions>
-			<li Class="ReGrowthCore.ShadowExtensionPlants">
-				<ShadowAnchor>
-					<li>
-						<texPath>Things/Plant/TreeToxiTeak</texPath>
-						<size>(256, 256)</size>
-						<positions>
-							<ToxiTeakA>(134, 18.5)</ToxiTeakA>
-							<ToxiTeakB>(117.5, 23.5)</ToxiTeakB>
-							<ToxiTeakC>(117.5, 23.5)</ToxiTeakC>
-							<ToxiTeakD>(125, 7.5)</ToxiTeakD>
-							<ToxiTeak_LeaflessA>(134, 18.5)</ToxiTeak_LeaflessA>
-							<ToxiTeak_LeaflessB>(117.5, 23.5)</ToxiTeak_LeaflessB>
-							<ToxiTeak_LeaflessC>(117.5, 23.5)</ToxiTeak_LeaflessC>
-							<ToxiTeak_LeaflessD>(125, 7.5)</ToxiTeak_LeaflessD>
-						</positions>
-					</li>
-				</ShadowAnchor>
-			</li>
-		</modExtensions>
 	</ThingDef>
 </Defs>

@@ -29,17 +29,18 @@ void main()
 {
     vColor = mix(uMaterial._RGShadowColor, vec4(1.0), inColor.r);
     vUv = vec3(inUv0.xy, inUv1.z);
-    if (inUv1.z < 0.0)
-    {
-        // Contact vertices are already on the ground. Ignore both sun and wind.
-        gl_Position = uVertex.ViewProj * push.modelMatrix * vec4(inPosition, 1.0);
-        return;
-    }
-
     // Keep the trunk fixed. Rotate the sprite's width across the cast direction,
     // so the canopy stays wide even when the sun is due east or west.
     vec2 castDir = uFragment.SunDir.xz;
-    vec2 across = vec2(-castDir.y, castDir.x) / max(length(castDir), 0.00001);
+    vec2 along = castDir / max(length(castDir), 0.00001);
+    vec2 across = vec2(-along.y, along.x);
+    if (inUv1.z < 0.0)
+    {
+        float reach = length(vec2(along.x, along.y * 0.45));
+        vec2 contact = inPosition.xz + (across * inUv0.x + along * inUv0.y * reach) * inUv0.z;
+        gl_Position = uVertex.ViewProj * push.modelMatrix * vec4(contact.x, 0.0, contact.y, 1.0);
+        return;
+    }
     vec2 ground = inPosition.xz + inPosition.y * castDir + inUv0.z * across;
 
     // Match PlantWindSway.vert.glsl in world space, including the small

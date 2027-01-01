@@ -1,23 +1,14 @@
 using UnityEngine;
+using Verse;
 
 namespace ReGrowthCore
 {
     internal static class BoulderShadow
     {
-        internal static void Print(in ShadowPlane quad, float height)
+        internal static void Print(SectionLayer layer, Material material, float height)
         {
-            bool cast = TryPrint(quad, Mathf.Clamp01(height));
-            ShadowProfiler.Building?.RecordBuild(ShadowSystem.Boulders, quad.Started, cast, !cast);
-        }
-
-        private static bool TryPrint(in ShadowPlane quad, float height)
-        {
-            if (height <= 0f)
-                return false;
-
-            // Both boulder sizes use square world quads. Their textures can be
-            // rectangular. Recover the world direction of increasing texture U.
-            var sprite = quad.Mesh;
+            var sprite = layer.GetSubMesh(material);
+            var quad = new ShadowPlane(sprite);
             int first = quad.First;
             var right = sprite.verts[first + 3] - sprite.verts[first];
             var up = sprite.verts[first + 1] - sprite.verts[first];
@@ -25,17 +16,12 @@ namespace ReGrowthCore
             var b = quad.MapUV(sprite.uvs[first + 2], 0f);
             var span = b - a;
             float determinant = right.x * up.z - right.z * up.x;
-            if (span.x == 0f || span.y == 0f || Mathf.Abs(determinant) < 0.00001f)
-                return false;
             if (span.x < 0f)
                 right = -right;
             if (determinant * span.x * span.y < 0f)
                 height = -height;
 
-            var material = quad.MaterialFor(ShadowDefOf.RG_BoulderShadow);
-            if (material == null)
-                return false;
-            var mesh = quad.Layer.GetSubMesh(material);
+            var mesh = layer.GetSubMesh(quad.MaterialFor(ShadowDefOf.RG_BoulderShadow));
             var middle = (a + b) * 0.5f;
             for (int i = first; i < first + 4; i++)
             {
@@ -45,7 +31,6 @@ namespace ReGrowthCore
                 mesh.uvsChannelTwo.Add(new Vector3(middle.x, middle.y, right.z));
             }
             ShadowPlane.AddQuad(mesh);
-            return true;
         }
     }
 }

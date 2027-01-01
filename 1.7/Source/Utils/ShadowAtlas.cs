@@ -22,8 +22,6 @@ namespace ReGrowthCore
             NorthEast = 8
         }
 
-        // Retextures can share the same def and path. Cache by the actual texture
-        // without keeping a replaced texture alive.
         private static readonly ConditionalWeakTable<Texture2D, ShadowAtlas> atlasCache = new();
         private readonly Dictionary<(Rect uv, FilledCorners corners), ShadowOutline> outlineCache = new();
         private readonly BitArray opaquePixels;
@@ -32,56 +30,26 @@ namespace ReGrowthCore
 
         private ShadowAtlas(Texture2D texture)
         {
-            width = texture.width;
-            height = texture.height;
-            try
+            var pixels = ShadowPixels.Read(texture, int.MaxValue, false, out width, out height);
+            opaquePixels = new BitArray(pixels.Length);
+            for (int i = 0; i < pixels.Length; i++)
             {
-                var pixels = ShadowPixels.ReadBuilding(texture);
-                if (pixels.Length != width * height || pixels.Length == 0)
-                    throw new InvalidOperationException("Unexpected pixel count.");
-
-                // Cutout and CutoutComplex discard alpha below 0.5. Only retain that one bit.
-                var mask = new BitArray(pixels.Length);
-                for (int i = 0; i < pixels.Length; i++)
-                    mask[i] = pixels[i].a >= 128;
-
-                opaquePixels = mask;
-            }
-            catch (Exception ex)
-            {
-                Log.Warning($"[ReGrowth] Could not read shadow texture '{texture.name}'. Using vanilla shadows. {ex.Message}");
+                opaquePixels[i] = pixels[i].a >= 0.5f;
             }
         }
 
         public static ShadowOutline ForLinked(Thing thing, Graphic_Linked graphic)
         {
-            // MatSingleFor includes the current neighbor links and atlas padding.
             var outline = ForMaterial(graphic.MatSingleFor(thing), thing, graphic);
-            // Interior wall and rock tiles can keep the cheaper built-in cell shadow.
             return outline == ShadowOutline.Rectangle ? null : outline;
         }
 
-        public static ShadowOutline ForMaterial(Material material, Thing thing = null, Graphic_Linked graphic = null)
-        {
-            if (material?.mainTexture is not Texture2D texture)
-                return null;
-
-            var uv = new Rect(material.mainTextureOffset, material.mainTextureScale);
-            if (!ShadowPixels.ValidRegion(uv))
-                return null;
-
-            return ForRegion(texture, uv, thing, graphic);
-        }
-
-        public static ShadowOutline ForTexture(Texture2D texture) =>
-            ForRegion(texture, new Rect(0f, 0f, 1f, 1f), null, null);
+        public static ShadowOutline ForMaterial(Material material, Thing thing = null, Graphic_Linked graphic = null) =>
+            ForRegion((Texture2D)material.mainTexture, new Rect(material.mainTextureOffset, material.mainTextureScale), thing, graphic);
 
         private static ShadowOutline ForRegion(Texture2D texture, Rect uv, Thing thing, Graphic_Linked graphic)
         {
             var atlas = atlasCache.GetValue(texture, static key => new ShadowAtlas(key));
-            if (atlas.opaquePixels == null)
-                return null;
-
             var corners = FilledCorners.None;
             if (graphic is Graphic_LinkedCornerFiller && atlas.IsOpaque(uv, 0.5f, 0.6f))
                 corners = GetFilledCorners(thing, graphic);
@@ -141,7 +109,6 @@ namespace ReGrowthCore
 
         private static bool IsCornerFilled(float u, float v, FilledCorners corners)
         {
-            // Graphic_LinkedCornerFiller shifts the half-cell covers north.
             v -= CornerFillerOffset;
             if (v < 0f)
                 return false;

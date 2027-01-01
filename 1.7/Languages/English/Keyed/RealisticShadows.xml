@@ -14,4 +14,47 @@
 	<RG_RealisticShadows.Ancients.Desc>Match shadows to ancient structures, wrecks and exostrider remains. Add shadows to ancient razor wire.</RG_RealisticShadows.Ancients.Desc>
 	<RG_RealisticShadows.Buildings>Enable building shadows</RG_RealisticShadows.Buildings>
 	<RG_RealisticShadows.Buildings.Desc>Match shadows to walls, wooden fences and doors. Shadows follow connected rails and moving door panels.</RG_RealisticShadows.Buildings.Desc>
+	<RG_RealisticShadows.Profiler>Enable shadow profiler</RG_RealisticShadows.Profiler>
+	<RG_RealisticShadows.Profiler.Desc>Add a shadow profiler to the ReGrowth section of the development mode debug actions. It compares frame, map rebuild and load times for each kind of shadow.</RG_RealisticShadows.Profiler.Desc>
+	<RG_ShadowProfiler.Title>ReGrowth shadow profiler</RG_ShadowProfiler.Title>
+	<RG_ShadowProfiler.None>Baseline</RG_ShadowProfiler.None>
+	<RG_ShadowProfiler.Trees>Trees and plants</RG_ShadowProfiler.Trees>
+	<RG_ShadowProfiler.Boulders>Boulders</RG_ShadowProfiler.Boulders>
+	<RG_ShadowProfiler.Rocks>Rocks and ores</RG_ShadowProfiler.Rocks>
+	<RG_ShadowProfiler.Pawns>Pawns</RG_ShadowProfiler.Pawns>
+	<RG_ShadowProfiler.Ancients>Ancient structures</RG_ShadowProfiler.Ancients>
+	<RG_ShadowProfiler.Walls>Walls and fences</RG_ShadowProfiler.Walls>
+	<RG_ShadowProfiler.Doors>Doors</RG_ShadowProfiler.Doors>
+	<RG_ShadowProfiler.All>All enabled</RG_ShadowProfiler.All>
+	<RG_ShadowProfiler.Column.Mode>Mode</RG_ShadowProfiler.Column.Mode>
+	<RG_ShadowProfiler.Column.Fps>FPS</RG_ShadowProfiler.Column.Fps>
+	<RG_ShadowProfiler.Column.Mean>Mean ms</RG_ShadowProfiler.Column.Mean>
+	<RG_ShadowProfiler.Column.P95>P95 ms</RG_ShadowProfiler.Column.P95>
+	<RG_ShadowProfiler.Column.Delta>Delta ms</RG_ShadowProfiler.Column.Delta>
+	<RG_ShadowProfiler.Column.Things>Things ms</RG_ShadowProfiler.Column.Things>
+	<RG_ShadowProfiler.Column.Sun>Sun ms</RG_ShadowProfiler.Column.Sun>
+	<RG_ShadowProfiler.Column.Load>Load s</RG_ShadowProfiler.Column.Load>
+	<RG_ShadowProfiler.Session>Mode: {0}. Load: {1}.</RG_ShadowProfiler.Session>
+	<RG_ShadowProfiler.NoLoad>none recorded</RG_ShadowProfiler.NoLoad>
+	<RG_ShadowProfiler.NewColony>new colony</RG_ShadowProfiler.NewColony>
+	<RG_ShadowProfiler.ChooseMode>Choose mode</RG_ShadowProfiler.ChooseMode>
+	<RG_ShadowProfiler.CompareAll>Compare all (~{0} s)</RG_ShadowProfiler.CompareAll>
+	<RG_ShadowProfiler.CompareBaseline>Compare on and off (~{0} s)</RG_ShadowProfiler.CompareBaseline>
+	<RG_ShadowProfiler.CopyReport>Copy report</RG_ShadowProfiler.CopyReport>
+	<RG_ShadowProfiler.Method>Comparisons pause the game, hold the camera still and lift the FPS limit. Each mode runs twice, with 1 second of warm-up and 2 seconds measured each time.</RG_ShadowProfiler.Method>
+	<RG_ShadowProfiler.Status>Pass {0} of {1}: {2}</RG_ShadowProfiler.Status>
+	<RG_ShadowProfiler.Running>Keep RimWorld in focus. Closing this window cancels the comparison.</RG_ShadowProfiler.Running>
+	<RG_ShadowProfiler.Cancel>Cancel comparison</RG_ShadowProfiler.Cancel>
+	<RG_ShadowProfiler.Cancelled>Comparison cancelled. Any earlier results are kept.</RG_ShadowProfiler.Cancelled>
+	<RG_ShadowProfiler.Complete>Comparison complete. The shadow mode and FPS limit are restored.</RG_ShadowProfiler.Complete>
+	<RG_ShadowProfiler.ModeChanged>Mode changed. Reload the same save to record a load time.</RG_ShadowProfiler.ModeChanged>
+	<RG_ShadowProfiler.Copied>Report copied.</RG_ShadowProfiler.Copied>
+	<RG_ShadowProfiler.NothingEnabled>Enable a shadow option in the ReGrowth settings first.</RG_ShadowProfiler.NothingEnabled>
+	<RG_ShadowProfiler.ShadowsOff>Shadows are off in this biome or in the debug view settings.</RG_ShadowProfiler.ShadowsOff>
+	<RG_ShadowProfiler.Explanation>Baseline turns off all ReGrowth shadows. Delta is the change in mean frame time from the baseline. Things and Sun are rebuilds of those layers for the whole map. For load times, choose a mode and reload the same save.</RG_ShadowProfiler.Explanation>
+	<RG_ShadowProfiler.CountRebuilds>Count live rebuilds</RG_ShadowProfiler.CountRebuilds>
+	<RG_ShadowProfiler.CountRebuilds.Desc>Closes this window and counts map section rebuilds while you play. Reopen the profiler to stop and see the count. Time spent paused is included.</RG_ShadowProfiler.CountRebuilds.Desc>
+	<RG_ShadowProfiler.Rebuilds>{0}, {1} s: {2} things rebuilds ({3}/s), {4} sun rebuilds ({5}/s)</RG_ShadowProfiler.Rebuilds>
+	<RG_ShadowProfiler.ReportTitle>ReGrowth shadow profiler. Mode: {0}. Map: {1} x {2}. Load: {3}.</RG_ShadowProfiler.ReportTitle>
+	<RG_ShadowProfiler.EngineCap>Engine frame limit during the comparison: {0}</RG_ShadowProfiler.EngineCap>
 </LanguageData>

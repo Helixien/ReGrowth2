@@ -9,32 +9,39 @@ namespace ReGrowthCore
     [HarmonyPatch(typeof(Graphic), nameof(Graphic.Print))]
     internal static class Graphic_Print_BoulderShadow_Patch
     {
-        private static List<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
-            var codes = new List<CodeInstruction>(instructions);
             var plane = AccessTools.Method(typeof(Printer_Plane), nameof(Printer_Plane.PrintPlane));
-            int index = codes.FindIndex(code => code.Calls(plane));
-            if (index < 0 || index != codes.FindLastIndex(code => code.Calls(plane)))
+            LocalBuilder material = null;
+            var patched = false;
+            foreach (var instruction in instructions)
             {
-                Log.Warning("[ReGrowth] Could not identify the sprite in Graphic.Print. Skipping boulder shadows.");
-                return codes;
+                yield return instruction;
+                if (instruction.operand is LocalBuilder local && local.LocalType == typeof(Material))
+                {
+                    material = local;
+                }
+                if (patched is false && instruction.Calls(plane))
+                {
+                    yield return new CodeInstruction(OpCodes.Ldarg_1);
+                    yield return new CodeInstruction(OpCodes.Ldarg_2);
+                    yield return new CodeInstruction(OpCodes.Ldloc, material);
+                    yield return CodeInstruction.Call(typeof(Graphic_Print_BoulderShadow_Patch), nameof(PrintShadow));
+                    patched = true;
+                }
             }
-
-            // Graphic_Random has already selected a variant. Keep the actual material
-            // used by PrintPlane, including its atlas replacement and colour.
-            codes[index].opcode = OpCodes.Ldarg_2;
-            codes[index].operand = null;
-            codes.Insert(index + 1, CodeInstruction.Call(typeof(Graphic_Print_BoulderShadow_Patch), nameof(PrintPlane)));
-            return codes;
+            if (patched is false)
+            {
+                Log.Error("[ReGrowth] Sprite not found in Graphic.Print");
+            }
         }
 
-        private static void PrintPlane(MapDrawLayer layer, Vector3 center, Vector2 size, Material material,
-            float rotation, bool flip, Vector2[] uvs, Color32[] colors, float altitudeBias, float windSeed, Thing thing)
+        private static void PrintShadow(SectionLayer layer, Thing thing, Material material)
         {
-            Printer_Plane.PrintPlane(layer, center, size, material, rotation, flip, uvs, colors, altitudeBias, windSeed);
-            if (ShadowEligibility.IsBoulder(thing)
-                && ShadowRenderer.TryGetSprite(ShadowSystem.Boulders, layer, material, out var plane))
-                BoulderShadow.Print(plane, thing.def.fillPercent);
+            if (ShadowEligibility.IsBoulder(thing))
+            {
+                BoulderShadow.Print(layer, material, thing.def.fillPercent);
+            }
         }
     }
 }

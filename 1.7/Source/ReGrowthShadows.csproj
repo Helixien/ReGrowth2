@@ -15,6 +15,7 @@
     <Reference Include="Waylith" HintPath="$(RimWorldDir)/Waylith.dll" Private="false" />
     <Reference Include="Brutal.Vulkan" HintPath="$(RimWorldDir)/Brutal.Vulkan.dll" Private="false" />
     <Reference Include="0ModSettingsFramework" HintPath="../../1.6/Assemblies/0ModSettingsFramework.dll" Private="false" />
+    <Reference Include="ReGrowthCore" HintPath="../../1.6/Assemblies/ReGrowthCore.dll" Private="false" />
     <Reference Include="0Harmony" HintPath="$(HarmonyDir)/0Harmony.dll" Private="false" />
   </ItemGroup>
 </Project>
