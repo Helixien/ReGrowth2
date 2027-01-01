@@ -1,4 +1,3 @@
-using HarmonyLib;
 using RimWorld;
 using Verse;
 
@@ -9,7 +8,7 @@ namespace ReGrowthCore
     {
         static ShadowStartup()
         {
-            new Harmony("ReGrowthCore.RealisticShadows").PatchAll(typeof(ShadowStartup).Assembly);
+            ShadowRenderer.Initialize();
         }
     }
 

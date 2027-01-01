@@ -7,6 +7,7 @@ namespace ReGrowthCore
     internal readonly struct StructureShadow
     {
         private readonly ShadowOutline outline;
+        private readonly BuildingShadowMask.Part[] mask;
         private readonly Quaternion rotation;
         private readonly Vector2 size;
         private readonly bool flip;
@@ -14,9 +15,10 @@ namespace ReGrowthCore
         private readonly Vector3 offset;
 
         private StructureShadow(ShadowOutline outline, Quaternion rotation, Vector2 size, bool flip,
-            Vector3 offset, bool linked = false)
+            Vector3 offset, bool linked = false, BuildingShadowMask.Part[] mask = null)
         {
             this.outline = outline;
+            this.mask = mask;
             this.rotation = rotation;
             this.size = size;
             this.flip = flip;
@@ -25,7 +27,7 @@ namespace ReGrowthCore
         }
 
         public static bool TryGet(Thing thing, Graphic graphic, Rot4 facing, float extraRotation,
-            out StructureShadow shadow)
+            out StructureShadow shadow, ShadowExtensionBuildings building = null)
         {
             shadow = default;
             if (graphic is Graphic_RandomRotated rotated)
@@ -42,16 +44,23 @@ namespace ReGrowthCore
 
             if (graphic is Graphic_Linked linked)
             {
-                var linkedOutline = ShadowAtlas.ForLinked(thing, linked);
-                shadow = new StructureShadow(linkedOutline, Quaternion.identity, Vector2.one, false, Vector3.zero, linked: true);
-                return linkedOutline is not null;
+                var material = linked.MatSingleFor(thing);
+                var parts = BuildingShadowMask.ForMaterial(building?.shadowMaskPath, material);
+                var shape = parts == null ? ShadowAtlas.ForMaterial(material, thing, linked) : null;
+                if (building == null && (shape == null || shape == ShadowOutline.Rectangle))
+                    return false;
+                shadow = new StructureShadow(shape ?? ShadowOutline.Rectangle, Quaternion.identity, Vector2.one,
+                    false, Vector3.zero, linked: true, mask: parts);
+                return true;
             }
 
             if (thing.def.building?.isNaturalRock == true)
                 return false;
 
-            var outline = ShadowAtlas.ForMaterial(graphic.MatAt(facing, thing));
-            if (outline is null)
+            var source = graphic.MatAt(facing, thing);
+            var mask = BuildingShadowMask.ForMaterial(building?.shadowMaskPath, source);
+            var outline = mask == null ? ShadowAtlas.ForMaterial(source) : null;
+            if (outline == null && building == null)
                 return false;
 
             var size = graphic.drawSize;
@@ -65,16 +74,32 @@ namespace ReGrowthCore
             }
 
             var rotation = graphic.QuatFromRot(facing) * Quaternion.AngleAxis(extraRotation, Vector3.up);
-            shadow = new StructureShadow(outline, rotation, size, flip, graphic.DrawOffset(facing));
+            shadow = new StructureShadow(outline ?? ShadowOutline.Rectangle, rotation, size, flip,
+                graphic.DrawOffset(facing), mask: mask);
             return true;
         }
 
-        public void Print(LayerSubMesh mesh, Thing thing, float height, bool fade)
+        public void Print(SectionLayer layer, Thing thing, float height, bool fade, float strength = 1f)
         {
+            if (mask != null)
+            {
+                // Solid parts use the earlier SunShadow pass. Its stencil keeps later glass from stacking.
+                foreach (var part in mask)
+                    PrintPart(layer, thing, part.Outline, height * part.EndHeight, false, part.Strength, part.StartHeight);
+                return;
+            }
+            if (strength > 0f)
+                PrintPart(layer, thing, outline, height, fade, strength, 0f);
+        }
+
+        private void PrintPart(SectionLayer layer, Thing thing, ShadowOutline shape, float height, bool fade,
+            float strength, float startHeight)
+        {
+            var mesh = layer.GetSubMesh(fade || strength < 1f ? MatBases.SunShadowFade : MatBases.SunShadow);
             if (linked && !fade)
-                outline.Print(mesh, thing.Position, height);
+                shape.Print(mesh, thing.Position, height, strength, startHeight);
             else
-                outline.PrintSprite(mesh, thing.TrueCenter() + offset, rotation, size, flip, height, fade);
+                shape.PrintSprite(mesh, thing.TrueCenter() + offset, rotation, size, flip, height, fade, strength, startHeight);
         }
 
         public void DrawPart(Vector3 position, float height) => Draw(position + offset, height, false);

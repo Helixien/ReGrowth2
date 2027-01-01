@@ -8,7 +8,19 @@ namespace ReGrowthCore
     internal static class RealtimeTreeShadow
     {
         private readonly record struct DrawPart(Mesh Mesh, Material Material);
-        private static readonly Dictionary<(ThingDef, Mesh, Material, bool), (DrawPart mask, DrawPart cast)> cache = [];
+        private static readonly Dictionary<(ThingDef, Mesh, Material), (DrawPart mask, DrawPart cast)> cache = [];
+
+        internal static void Clear()
+        {
+            foreach (var (mask, cast) in cache.Values)
+            {
+                if (mask.Mesh != null)
+                    Object.Destroy(mask.Mesh);
+                if (cast.Mesh != null)
+                    Object.Destroy(cast.Mesh);
+            }
+            cache.Clear();
+        }
 
         internal static bool TryDraw(Plant plant, Vector3 position, Rot4 facing)
         {
@@ -30,7 +42,7 @@ namespace ReGrowthCore
             if (sprite is not (Graphic_Single or Graphic_Multi) || sprite.QuatFromRot(facing) != Quaternion.identity)
                 return false;
 
-            var key = (plant.def, sprite.MeshAt(facing), sprite.MatAt(facing, plant), ShadowRenderer.FadeTreeShadows);
+            var key = (plant.def, sprite.MeshAt(facing), sprite.MatAt(facing, plant));
             if (key.Item2 == null || key.Item3 == null)
                 return false;
             if (!cache.TryGetValue(key, out var parts))

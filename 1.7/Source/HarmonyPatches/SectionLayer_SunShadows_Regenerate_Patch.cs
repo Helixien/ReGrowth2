@@ -41,18 +41,8 @@ namespace ReGrowthCore
             }
         }
 
-        private static void Prefix(SectionLayer __instance)
-        {
-            __instance.GetSubMesh(ShadowDefOf.RG_RockShadowStencil.Material).Clear(MeshParts.All);
-        }
+        private static void Prefix(SectionLayer __instance) => SectionShadow.Begin(__instance);
 
-        private static void Postfix(SectionLayer __instance)
-        {
-            var stencil = __instance.GetSubMesh(ShadowDefOf.RG_RockShadowStencil.Material);
-            if (stencil.verts.Count > 0)
-            {
-                stencil.FinalizeMesh(MeshParts.Verts | MeshParts.Tris);
-            }
-        }
+        private static void Postfix(SectionLayer __instance) => SectionShadow.Finish(__instance);
     }
 }

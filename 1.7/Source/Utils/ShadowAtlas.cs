@@ -35,12 +35,6 @@ namespace ReGrowthCore
                 Log.Warning($"[ReGrowth] Could not read shadow texture '{texture.name}'. Using vanilla shadows.");
         }
 
-        public static ShadowOutline ForLinked(Thing thing, Graphic_Linked graphic)
-        {
-            var outline = ForMaterial(graphic.MatSingleFor(thing), thing, graphic);
-            return outline == ShadowOutline.Rectangle ? null : outline;
-        }
-
         public static ShadowOutline ForMaterial(Material material, Thing thing = null, Graphic_Linked graphic = null)
         {
             if (!ShadowPixels.TryGetRegion(material, out var texture, out var uv))

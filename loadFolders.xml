@@ -41,6 +41,7 @@
 		<li IfModActive="VanillaExpanded.VExplorationE">1.6/LoadFolders/Vanilla Landmarks Expanded</li>
 		<li IfModActive="VanillaExpanded.VPlantsE">1.6/LoadFolders/Vanilla Plants Expanded</li>
 		<li IfModActive="VanillaExpanded.VPlantsE">1.7/LoadFolders/Vanilla Plants Expanded</li>
+		<li IfModActive="ReBuild.COTR.DoorsAndCorners">1.7/LoadFolders/ReBuild</li>
 		<li IfModActive="vanillaexpanded.gravship">1.7/LoadFolders/Vanilla Gravship Expanded</li>
 		<li IfModActive="vanillaexpanded.gravship2">1.7/LoadFolders/Vanilla Gravship Expanded 2</li>
 		<li IfModActive="DankPyon.Medieval.Overhaul">1.6/LoadFolders/Medieval Overhaul</li>

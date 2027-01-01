@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -27,12 +28,18 @@ namespace ReGrowthCore
             this.modes = modes;
             samples = modes.ToDictionary(mode => mode, mode => new ShadowSample(mode));
 
-            var present = EngineApplication.Instance.RenderContext.PresentMode;
+            if (EngineApplication.Instance?.RenderContext is not { } context)
+                return;
             foreach (var mode in new[] { VSyncMode.VSync, VSyncMode.TripleBuffer })
-                if (present == WindowRenderContext.VSyncModeToPreferredPresentMode(mode))
+                if (context.PresentMode == WindowRenderContext.VSyncModeToPreferredPresentMode(mode))
                 {
-                    originalVSync ??= mode;
+                    originalVSync = mode;
+                    break;
                 }
+        }
+
+        internal void Start()
+        {
             EngineWindow.TargetFrameRateOverride = 0;
             if (originalVSync is not null)
                 EngineWindow.SetVSyncMode(VSyncMode.Off);
@@ -74,19 +81,35 @@ namespace ReGrowthCore
         {
             pass++;
             current = samples[modes[pass < modes.Length ? pass : 2 * modes.Length - 1 - pass]];
-            ShadowRenderer.Mode = current.Mode;
+            ShadowRenderer.SetMode(current.Mode);
             current.Rebuild(map);
             firstFrame = 0;
             ready = Stopwatch.GetTimestamp() + Stopwatch.Frequency;
         }
 
-        internal void Restore()
+        internal bool Restore()
         {
-            ShadowRenderer.Mode = originalMode;
-            EngineWindow.TargetFrameRateOverride = originalCap;
+            // A failing engine or mod callback must not prevent the remaining cleanup.
+            bool restored = true;
+            TryRestore("frame rate limit", () => EngineWindow.TargetFrameRateOverride = originalCap);
             if (originalVSync is { } mode)
-                EngineWindow.SetVSyncMode(mode);
-            ShadowRenderer.Invalidate(ShadowSystem.All);
+                TryRestore("VSync", () => EngineWindow.SetVSyncMode(mode));
+            TryRestore("shadow mode", () => ShadowRenderer.SetMode(originalMode));
+            TryRestore("map shadows", () => ShadowRenderer.Invalidate(ShadowSystem.All));
+            return restored;
+
+            void TryRestore(string setting, Action restore)
+            {
+                try
+                {
+                    restore();
+                }
+                catch (Exception ex)
+                {
+                    restored = false;
+                    Log.Error($"[ReGrowth] Could not restore {setting} after shadow profiling.\n{ex}");
+                }
+            }
         }
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using UnityEngine;
 using Verse;
@@ -32,27 +33,39 @@ namespace ReGrowthCore
             base.WindowUpdate();
             if (benchmark == null)
                 return;
-            if (Application.isFocused is false || Find.CurrentMap != map)
+            try
             {
-                StopBenchmark("RG_ShadowProfiler.Cancelled");
+                if (Application.isFocused is false || Find.CurrentMap != map)
+                    StopBenchmark("RG_ShadowProfiler.Cancelled");
+                else if (benchmark.Update())
+                    StopBenchmark("RG_ShadowProfiler.Complete");
             }
-            else if (benchmark.Update())
+            catch (Exception ex)
             {
-                StopBenchmark("RG_ShadowProfiler.Complete");
+                BenchmarkFailed(ex);
             }
+        }
+
+        private void BenchmarkFailed(Exception ex)
+        {
+            StopBenchmark("RG_ShadowProfiler.Failed");
+            Log.Error($"[ReGrowth] Shadow comparison failed.\n{ex}");
         }
 
         private void StopBenchmark(string message)
         {
-            benchmark.Restore();
+            var active = benchmark;
             benchmark = null;
+            if (active != null && !active.Restore())
+                message = "RG_ShadowProfiler.Failed";
             notice = message.Translate();
         }
 
         public override void PostClose()
         {
+            if (benchmark != null)
+                StopBenchmark("RG_ShadowProfiler.Cancelled");
             base.PostClose();
-            benchmark?.Restore();
         }
 
         public override void DoWindowContents(Rect rect)
@@ -93,7 +106,7 @@ namespace ReGrowthCore
             list.Label("RG_ShadowProfiler.Explanation".Translate());
             if (list.ButtonText("RG_ShadowProfiler.CountRebuilds".Translate()))
             {
-                ShadowProfiler.Rebuilds = new ShadowRebuildCount();
+                ShadowProfiler.CountRebuilds();
                 Close();
             }
             list.Label(ShadowProfiler.RebuildLabel(map) ?? "RG_ShadowProfiler.CountRebuilds.Desc".Translate());
@@ -143,7 +156,15 @@ namespace ReGrowthCore
             }
             else
             {
-                benchmark = new ShadowBenchmark(map, modes);
+                try
+                {
+                    benchmark = new ShadowBenchmark(map, modes);
+                    benchmark.Start();
+                }
+                catch (Exception ex)
+                {
+                    BenchmarkFailed(ex);
+                }
             }
         }
 

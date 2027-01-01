@@ -12,7 +12,7 @@ namespace ReGrowthCore
     {
         private static readonly ShadowSystem[] allModes = [
             ShadowSystem.None, ShadowSystem.Trees, ShadowSystem.Boulders, ShadowSystem.Rocks, ShadowSystem.Pawns,
-            ShadowSystem.Ancients, ShadowSystem.Walls, ShadowSystem.Doors, ShadowSystem.All
+            ShadowSystem.Ancients, ShadowSystem.Walls, ShadowSystem.Doors, ShadowSystem.GlassWalls, ShadowSystem.All
         ];
         internal static readonly string[] Columns = ["Mode", "Fps", "Mean", "P95", "Delta", "Things", "Sun", "Load"];
         internal static readonly Type SunLayer = typeof(SectionLayer).Assembly.GetType("Verse.SectionLayer_SunShadows", true);
@@ -23,7 +23,7 @@ namespace ReGrowthCore
         internal static string LoadName;
         internal static Dictionary<ShadowSystem, ShadowSample> Results;
         internal static int ResultsMap;
-        internal static ShadowRebuildCount Rebuilds;
+        internal static ShadowRebuildCount Rebuilds { get; private set; }
 
         [DebugActionYielder]
         private static IEnumerable<DebugActionNode> DebugActions()
@@ -38,12 +38,29 @@ namespace ReGrowthCore
 
         private static void Open()
         {
-            Rebuilds?.Stop();
+            StopCounting();
             Find.WindowStack.Add(new Dialog_ShadowProfiler());
+        }
+
+        internal static void CountRebuilds()
+        {
+            if (!Enabled)
+                return;
+            ShadowPatches.CountRebuilds(true);
+            Rebuilds = new ShadowRebuildCount();
+        }
+
+        private static void StopCounting()
+        {
+            if (Rebuilds is not { Seconds: null })
+                return;
+            Rebuilds.Stop();
+            ShadowPatches.CountRebuilds(false);
         }
 
         internal static void Reset(bool enabled)
         {
+            StopCounting();
             Enabled = enabled;
             Rebuilds = null;
             Results = null;
@@ -52,15 +69,11 @@ namespace ReGrowthCore
             Modes = Array.FindAll(allModes, mode => mode == ShadowSystem.None || (ShadowRenderer.Configured & mode) != 0);
         }
 
-        internal static void SwitchMode(ShadowSystem mode)
-        {
-            var previous = ShadowRenderer.Active;
-            ShadowRenderer.Mode = mode;
-            ShadowRenderer.Invalidate(previous ^ ShadowRenderer.Active);
-        }
+        internal static void SwitchMode(ShadowSystem mode) => ShadowRenderer.Invalidate(ShadowRenderer.SetMode(mode));
 
         internal static ShadowSample BeginLoad(string name)
         {
+            StopCounting();
             Results = null;
             Rebuilds = null;
             if (name == null || LoadName != name)

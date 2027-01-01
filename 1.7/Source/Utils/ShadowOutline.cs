@@ -14,14 +14,18 @@ namespace ReGrowthCore
         private const byte West = 8;
 
         private readonly Vector2[][] contours;
+        private readonly Vector2 topOffset;
         private Dictionary<(byte height, bool fade, bool flip), Mesh> meshes;
         public static readonly ShadowOutline Rectangle = new(
             [[Vector2.zero, Vector2.up, Vector2.one, Vector2.right]]);
 
-        private ShadowOutline(Vector2[][] contours)
+        private ShadowOutline(Vector2[][] contours, Vector2 topOffset = default)
         {
             this.contours = contours;
+            this.topOffset = topOffset;
         }
+
+        internal ShadowOutline WithTopOffset(Vector2 offset) => new(contours, offset);
 
         public static ShadowOutline Trace(bool[] solid, int size)
         {
@@ -147,10 +151,10 @@ namespace ReGrowthCore
                 && TrySimplify(path, split, last, toleranceSquared, points, limit);
         }
 
-        public void Print(LayerSubMesh mesh, IntVec3 cell, float height)
+        public void Print(LayerSubMesh mesh, IntVec3 cell, float height, float strength = 1f, float startHeight = 0f)
         {
             var origin = new Vector3(cell.x, AltitudeLayer.Shadows.AltitudeFor(), cell.z);
-            Append(mesh, origin, Vector3.right, Vector3.forward, ProjectedColor(height, false), false);
+            Append(mesh, origin, Vector3.right, Vector3.forward, ProjectedColor(height, false), false, strength, startHeight);
         }
 
         private static Color32 ProjectedColor(float height, bool fade)
@@ -159,12 +163,12 @@ namespace ReGrowthCore
         }
 
         public void PrintSprite(LayerSubMesh mesh, Vector3 center, Quaternion rotation, Vector2 size,
-            bool flip, float height, bool fade)
+            bool flip, float height, bool fade, float strength = 1f, float startHeight = 0f)
         {
             var right = rotation * Vector3.right * (flip ? -size.x : size.x);
             var up = rotation * Vector3.forward * size.y;
             center.y = AltitudeLayer.Shadows.AltitudeFor();
-            Append(mesh, center - (right + up) * 0.5f, right, up, ProjectedColor(height, fade), flip);
+            Append(mesh, center - (right + up) * 0.5f, right, up, ProjectedColor(height, fade), flip, strength, startHeight);
         }
 
         public Mesh GetMesh(float height, bool fade, bool flip)
@@ -186,8 +190,17 @@ namespace ReGrowthCore
         }
 
         private void Append(LayerSubMesh mesh, Vector3 origin, Vector3 right, Vector3 up,
-            Color32 projectedColor, bool flip)
+            Color32 projectedColor, bool flip, float strength = 1f, float startHeight = 0f)
         {
+            // SunShadowFade mixes toward white using red. Alpha independently controls projection.
+            Color32 groundColor = default;
+            if (startHeight > 0f)
+                groundColor.a = (byte)Mathf.RoundToInt(startHeight * projectedColor.a);
+            if (strength < 1f)
+                groundColor.r = projectedColor.r = (byte)Mathf.RoundToInt((1f - Mathf.Clamp01(strength)) * 255f);
+
+            // Shift only the upper vertices in sprite space. The sun shader adds its cast vector afterwards.
+            var shift = right * topOffset.x + up * topOffset.y;
             foreach (var contour in contours)
             {
                 int start = mesh.verts.Count;
@@ -196,8 +209,8 @@ namespace ReGrowthCore
                     var point = contour[flip ? contour.Length - 1 - i : i];
                     var vertex = origin + right * point.x + up * point.y;
                     mesh.verts.Add(vertex);
-                    mesh.verts.Add(vertex);
-                    mesh.colors.Add(default);
+                    mesh.verts.Add(vertex + shift);
+                    mesh.colors.Add(groundColor);
                     mesh.colors.Add(projectedColor);
                 }
 

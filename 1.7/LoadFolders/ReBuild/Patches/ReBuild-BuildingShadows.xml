@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="RB_GlassWall" or defName="RB_ReinforcedGlassWall")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionBuildings"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionBuildings">
+				<isGlassWall>true</isGlassWall>
+				<shadowHeight>1</shadowHeight>
+				<shadowStrength>0.2</shadowStrength>
+				<shadowMaskPath>ReGrowth/ShadowMasks/GlassWall</shadowMaskPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="RB_ClerestoryWall" or defName="RB_ReinforcedClerestoryWall")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionBuildings"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionBuildings">
+				<isGlassWall>true</isGlassWall>
+				<shadowHeight>1</shadowHeight>
+				<shadowStrength>0.2</shadowStrength>
+				<shadowMaskPath>ReGrowth/ShadowMasks/ClerestoryWall</shadowMaskPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="RB_GravshipWindowHull"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionBuildings"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionBuildings">
+				<isGlassWall>true</isGlassWall>
+				<shadowHeight>1</shadowHeight>
+				<shadowStrength>0.2</shadowStrength>
+				<shadowMaskPath>ReGrowth/ShadowMasks/GravshipWindowHull</shadowMaskPath>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="RB_GravshipPanoramaHull"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionBuildings"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionBuildings">
+				<isGlassWall>true</isGlassWall>
+				<shadowHeight>1</shadowHeight>
+				<shadowStrength>0.2</shadowStrength>
+				<shadowMaskPath>ReGrowth/ShadowMasks/GravshipPanoramaHull</shadowMaskPath>
+			</li>
+		</value>
+	</Operation>
+</Patch>

@@ -11,7 +11,8 @@ namespace ReGrowthCore
             ("Trees", ShadowSystem.Trees),
             ("Pawns", ShadowSystem.Pawns),
             ("Ancients", ShadowSystem.Ancients),
-            ("Buildings", ShadowSystem.Buildings)
+            ("Buildings", ShadowSystem.Buildings),
+            ("GlassWalls", ShadowSystem.GlassWalls)
         ];
 
         private ShadowSystem selected = ShadowSystem.All;
@@ -23,7 +24,10 @@ namespace ReGrowthCore
             foreach (var (name, systems) in options)
             {
                 var enabled = (selected & systems) != 0;
-                Scribe_Values.Look(ref enabled, name, true);
+                // Older profiles controlled glass through Buildings. Save the separate choice explicitly.
+                bool glass = systems == ShadowSystem.GlassWalls;
+                bool defaultValue = !glass || (selected & ShadowSystem.Buildings) != 0;
+                Scribe_Values.Look(ref enabled, name, defaultValue, forceSave: glass);
                 Set(systems, enabled);
             }
             Scribe_Values.Look(ref fadeTreeShadows, "FadeTreeShadows");
@@ -34,6 +38,8 @@ namespace ReGrowthCore
         {
             foreach (var (name, systems) in options)
             {
+                if (systems == ShadowSystem.GlassWalls && !ShadowEligibility.HasGlassWalls)
+                    continue;
                 string key = "RG_RealisticShadows." + name;
                 var enabled = (selected & systems) != 0;
                 DoCheckbox(list, key.Translate(), ref enabled, (key + ".Desc").Translate());

@@ -14,6 +14,8 @@
 	<RG_RealisticShadows.Ancients.Desc>Match shadows to ancient structures, wrecks and exostrider remains. Add shadows to ancient razor wire.</RG_RealisticShadows.Ancients.Desc>
 	<RG_RealisticShadows.Buildings>Enable building shadows</RG_RealisticShadows.Buildings>
 	<RG_RealisticShadows.Buildings.Desc>Match shadows to walls, wooden fences and doors. Shadows follow connected rails and moving door panels.</RG_RealisticShadows.Buildings.Desc>
+	<RG_RealisticShadows.GlassWalls>Enable glass wall shadows</RG_RealisticShadows.GlassWalls>
+	<RG_RealisticShadows.GlassWalls.Desc>Cast full shadows from frames and lighter shadows through glass. This setting works independently of building shadows.</RG_RealisticShadows.GlassWalls.Desc>
 	<RG_RealisticShadows.Profiler>Enable shadow profiler</RG_RealisticShadows.Profiler>
 	<RG_RealisticShadows.Profiler.Desc>Add a shadow profiler to the ReGrowth section of the development mode debug actions. It compares frame, map rebuild and load times for each kind of shadow.</RG_RealisticShadows.Profiler.Desc>
 	<RG_ShadowProfiler.Title>ReGrowth shadow profiler</RG_ShadowProfiler.Title>
@@ -25,6 +27,7 @@
 	<RG_ShadowProfiler.Ancients>Ancient structures</RG_ShadowProfiler.Ancients>
 	<RG_ShadowProfiler.Walls>Walls and fences</RG_ShadowProfiler.Walls>
 	<RG_ShadowProfiler.Doors>Doors</RG_ShadowProfiler.Doors>
+	<RG_ShadowProfiler.GlassWalls>Glass walls</RG_ShadowProfiler.GlassWalls>
 	<RG_ShadowProfiler.All>All enabled</RG_ShadowProfiler.All>
 	<RG_ShadowProfiler.Column.Mode>Mode</RG_ShadowProfiler.Column.Mode>
 	<RG_ShadowProfiler.Column.Fps>FPS</RG_ShadowProfiler.Column.Fps>
@@ -46,6 +49,7 @@
 	<RG_ShadowProfiler.Running>Keep RimWorld in focus. Closing this window cancels the comparison.</RG_ShadowProfiler.Running>
 	<RG_ShadowProfiler.Cancel>Cancel comparison</RG_ShadowProfiler.Cancel>
 	<RG_ShadowProfiler.Cancelled>Comparison cancelled. Any earlier results are kept.</RG_ShadowProfiler.Cancelled>
+	<RG_ShadowProfiler.Failed>Shadow comparison failed. See the log for details.</RG_ShadowProfiler.Failed>
 	<RG_ShadowProfiler.Complete>Comparison complete. The shadow mode and FPS limit are restored.</RG_ShadowProfiler.Complete>
 	<RG_ShadowProfiler.ModeChanged>Mode changed. Reload the same save to record a load time.</RG_ShadowProfiler.ModeChanged>
 	<RG_ShadowProfiler.Copied>Report copied.</RG_ShadowProfiler.Copied>

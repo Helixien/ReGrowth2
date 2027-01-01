@@ -9,10 +9,6 @@ namespace ReGrowthCore
     {
         private static readonly int shadowColor = Shader.PropertyToID("_RGShadowColor");
 
-        private static void Postfix()
-        {
-            if (ShadowRenderer.Enabled(ShadowSystem.Sprites))
-                Shader.SetGlobalVector(shadowColor, MatBases.SunShadow.color);
-        }
+        private static void Postfix() => Shader.SetGlobalVector(shadowColor, MatBases.SunShadow.color);
     }
 }

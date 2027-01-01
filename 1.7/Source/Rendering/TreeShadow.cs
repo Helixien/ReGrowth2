@@ -1,3 +1,4 @@
+using HarmonyLib;
 using RimWorld;
 using System;
 using System.Collections.Generic;
@@ -195,6 +196,16 @@ namespace ReGrowthCore
         }
 
         private static bool Sways(Material material) => material != null && material.HasProperty(ShaderPropertyIDs.SwayHead);
+
+        internal static void StopWind()
+        {
+            if (windMaterials.Count == 0)
+                return;
+            // RimWorld exposes registration only. Leave all other plant materials in place.
+            if (AccessTools.Field(typeof(WindManager), "plantMaterials")?.GetValue(null) is List<Material> materials)
+                materials.RemoveAll(windMaterials.Contains);
+            windMaterials.Clear();
+        }
 
         private static Trunk GetTrunk(Material source)
         {

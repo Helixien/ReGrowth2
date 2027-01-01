@@ -9,6 +9,10 @@
 - If the user asks a question and also explicitly requests work, answer the question first and carry out only the requested work.
 - If it is unclear whether the user wants an explanation or an action, answer what you can and ask before acting.
 
+## Developer gizmos
+
+- When the user asks for a "pink square", use RimWorld's vanilla pink square with a red X, as on `DEV: Toggle power on`. Leave `Command_Action.icon` unset and keep the default tint so RimWorld draws `BaseContent.BadTex`. Show these gizmos only when `Prefs.DevMode` is enabled.
+
 ## In-game tests && Isolate the game
 
 **Always run every in-game test headlessly.** Pass `-Headless` on every launch, including new games, compatibility checks, reloads and retries. Never fall back to a graphical session. If headless mode is unavailable or cannot verify a particular behavior, report that limitation and leave the affected check unverified.
@@ -37,6 +41,27 @@
 2. Copy the resulting save into a fresh profile as `Saves/autostart.rws`. Enable dev mode in that profile's `Config/Prefs.xml`. Restart in a new process with `-Headless` and the same mods, load order and harness flags. Point `-savedatafolder` at the new profile and omit `-quicktest`.
 3. Confirm that the load callback ran and that the intended save loaded. Recheck the world state, object IDs and references against the expected result. Inspect the load log for missing references and errors.
 4. When checking for save bloat, repeat the action and save/reload cycle under comparable conditions. Compare record counts and XML contents across cycles. Look for duplicate entries, stale references or data that grows after the action has finished.
+
+### Testing Realistic Shadows performance
+
+Follow the isolation and `-Headless` rules above for every case. Use the existing build for an audit. For 1.7, check the root, `1.6` and `1.7` entries in `loadFolders.xml` and record hashes for both `ReGrowthCore.dll` and `ReGrowthShadows.dll`. Use Harmony, Core, ReGrowth and the temporary test mod last. Add other dependencies only for a named compatibility case.
+
+1. **Freeze one representative map.** Include exposed natural rock and ore edges, boulders, mature trees, unroofed humanlike pawns, ancient wrecks and wire, walls, linked wooden fences and doors. Record counts, map size, biome and save hash. Copy this same paused save to each fresh profile. Verify `Game.LoadGame` ran, the tick stayed fixed, `DebugViewSettings.drawShadows` is true and the biome permits shadows.
+2. **Verify the scene before timing.** Use the same camera centre, two zooms and resolution for each comparison. Headless UI dimensions can be zero. If necessary supply a fixed viewport in the harness, for example 1920 × 1080 with camera sizes 24 and 50. Assert that `CurrentViewRect` contains the target objects and that both map and dynamic draw calls ran. Check generated mesh vertices, nonempty alpha masks and eligible object counts. A rectangular wall can legitimately fall back to vanilla. An empty headless texture read cannot establish custom outline cost. Label fallback results and keep any simulated texture reads separate.
+3. **Pair each setting with its control.** Use `ShadowRenderer.Configure` from the external harness and verify `ShadowRenderer.Active` after switching. Keep game shadows enabled throughout. With all custom options and profiling off, check that the shadow patch manager has no installed groups. Run these pairs in both orders, keeping unrelated options fixed.
+
+   | Control | Comparison |
+   |---|---|
+   | All ReGrowth shadows off | Each of Rocks, Boulders, Trees, Pawns, Ancients and Buildings alone, then all six together |
+   | All ReGrowth shadows off | Walls and fences alone, then Doors alone to diagnose Buildings |
+   | Trees alone, fade off | Trees alone, fade on |
+   | All six, profiler off | All six, profiler enabled and idle |
+
+4. **Separate warm and cold costs.** Time fresh-process loads with the selected configuration applied before the measured load. Record the start and end callbacks. Measure patch switching separately. For warm tests, exercise both states until rebuild timings settle, then run A B B A and repeat in fresh processes. Rebuild both layers after each change outside the frame timer. Let queued work settle, discard warm-up frames and collect at least 100 frames per view per pass. Record the frame cap, tick, mean, median, P95 and between-run variation. Headless timings measure game-thread work and loop intervals. Leave displayed FPS, GPU cost and visual accuracy unverified.
+5. **Measure rebuilds separately.** Time repeated `MapDrawer.RegenerateLayerNow` calls for `SectionLayer_ThingsGeneral` and `SectionLayer_SunShadows` separately and together. Also time the same fixed group of sections with `RegenerateSingleLayer` and divide by the number of sections. Record main-thread allocation deltas separately from retained memory. For live frequency, start the counter after settling and advance an equal number of ticks from the same save and view. Report Things and Sun section counts and the workload. Never charge a forced whole-map rebuild to every frame.
+6. **Check the built-in profiler when relevant.** In development mode, `Enable shadow profiler` exposes ReGrowth → Shadow profiler on a loaded map. Exercise its code through the headless harness. `Compare all` tests configured modes and splits Walls and fences from Doors. Test `ShadowSystem.Buildings` as a pair too. `Compare on and off` compares the configured set to baseline. `Choose mode` and reloading the same save supply load data. `Count live rebuilds` stops on reopening the profiler and includes paused time. Capture `ShadowProfiler.Report(map)` for the same text as `Copy report`. If testing the benchmark itself, verify that completion and cancellation restore the previous mode, frame cap and supported VSync setting.
+
+Keep the raw samples, configuration pairs, coverage checks and compact results log outside the repository. State which timings were simulated or too variable to interpret. Include the measured all-on comparison since shared patches make individual costs non-additive.
 
 ### Report and clean up
 
