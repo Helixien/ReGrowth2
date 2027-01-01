@@ -27,6 +27,9 @@ namespace ReGrowthCore
         private static readonly HashSet<Material> windMaterials = new();
         private static readonly ConditionalWeakTable<Texture2D, Dictionary<Rect, Trunk>> trunks = new();
 
+        [ThreadStatic] private static SectionLayer activeLayer;
+        [ThreadStatic] private static Dictionary<(Texture2D, ShaderDef, Material), LayerSubMesh> meshes;
+
         private PlantSelection? selection;
         private LayerSubMesh cast;
         private int castFirst;
@@ -50,7 +53,7 @@ namespace ReGrowthCore
                 return;
             if (plantSelection.Mask)
             {
-                PrintMask(quad, layer.GetSubMesh(GetMaterial(ShadowDefOf.RG_TreeShadowMask, quad, material)));
+                PrintMask(quad, GetMesh(layer, ShadowDefOf.RG_TreeShadowMask, quad, material));
             }
             if (plantSelection.Cast is false)
                 return;
@@ -70,7 +73,7 @@ namespace ReGrowthCore
                 return;
             }
 
-            cast = layer.GetSubMesh(GetMaterial(ShadowDefOf.RG_TreeShadow, quad, material));
+            cast = GetMesh(layer, ShadowDefOf.RG_TreeShadow, quad, material);
             castFirst = cast.verts.Count;
             cropHeight = PrintCast(quad, cast, plant.def, plantSelection, source, scale, height);
         }
@@ -165,7 +168,7 @@ namespace ReGrowthCore
 
         private readonly void PrintSnow(in ShadowPlane quad, SectionLayer layer, Material source)
         {
-            var mesh = layer.GetSubMesh(GetMaterial(ShadowDefOf.RG_TreeShadow, quad, source));
+            var mesh = GetMesh(layer, ShadowDefOf.RG_TreeShadow, quad, source);
             for (int i = 0; i < 4; i++)
             {
                 int index = castFirst + i;
@@ -182,6 +185,26 @@ namespace ReGrowthCore
             if (crop > 0f && (corner == 0 || corner == 3))
                 uv = Vector3.Lerp(uv, quad.Mesh.uvs[quad.First + (corner == 0 ? 1 : 2)], crop);
             return quad.MapUV(uv, across);
+        }
+
+        internal static void SetLayer(SectionLayer layer)
+        {
+            // Only reuse mesh destinations within a single section rebuild.
+            meshes?.Clear();
+            activeLayer = layer;
+        }
+
+        private static LayerSubMesh GetMesh(SectionLayer layer, ShaderDef def, in ShadowPlane quad, Material windSource)
+        {
+            var cache = ReferenceEquals(layer, activeLayer) ? meshes ??= [] : null;
+            // Snow can share a texture but use a different material for wind registration.
+            var key = (quad.Texture, def, windSource);
+            if (cache != null && cache.TryGetValue(key, out var mesh))
+                return mesh;
+
+            mesh = layer.GetSubMesh(GetMaterial(def, quad, windSource));
+            cache?.Add(key, mesh);
+            return mesh;
         }
 
         internal static Material GetMaterial(ShaderDef def, in ShadowPlane quad, Material windSource)

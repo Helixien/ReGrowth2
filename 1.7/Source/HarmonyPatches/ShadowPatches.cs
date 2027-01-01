@@ -12,7 +12,8 @@ namespace ReGrowthCore
 
         internal static void Apply()
         {
-            bool realtime = Enabled(ShadowSystem.Trees) && ShadowEligibility.HasRealtimePlants;
+            bool trees = Enabled(ShadowSystem.Trees);
+            bool realtime = trees && ShadowEligibility.HasRealtimePlants;
             bool doors = Enabled(ShadowSystem.Doors);
 
             Set(typeof(SectionLayer_SunShadows_Regenerate_Patch), Enabled(ShadowSystem.SunLayer));
@@ -24,7 +25,8 @@ namespace ReGrowthCore
             Set(typeof(SectionLayer_SunShadows_Door_Patch), doors);
             Set(typeof(Building_Door_DrawMovers_Patch), doors);
             Set(typeof(DoorGraphic_Draw_Patch), doors);
-            Set(typeof(Plant_Print_Patch), Enabled(ShadowSystem.Trees));
+            Set(typeof(SectionLayer_Things_Regenerate_Patch), trees);
+            Set(typeof(Plant_Print_Patch), trees);
             Set(typeof(Thing_DrawAt_Patch), realtime);
             Set(typeof(Graphic_Print_BoulderShadow_Patch), Enabled(ShadowSystem.Boulders));
             Set(typeof(SkyManager_SkyManagerUpdate_Patch), Enabled(ShadowSystem.Sprites));

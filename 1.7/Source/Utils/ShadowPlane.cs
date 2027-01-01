@@ -7,14 +7,14 @@ namespace ReGrowthCore
     {
         internal readonly LayerSubMesh Mesh;
         internal readonly int First;
-        private readonly Texture2D texture;
+        internal readonly Texture2D Texture;
         private readonly Rect region;
 
         private ShadowPlane(LayerSubMesh mesh, Texture2D texture, Rect region)
         {
             Mesh = mesh;
             First = mesh.verts.Count - 4;
-            this.texture = texture;
+            Texture = texture;
             this.region = region;
         }
 
@@ -56,7 +56,7 @@ namespace ReGrowthCore
             new(region.x + uv.x * region.width, region.y + uv.y * region.height, z);
 
         internal Material MaterialFor(ShaderDef def) =>
-            MaterialPool.MatFrom(texture, def.Shader, Color.white);
+            MaterialPool.MatFrom(Texture, def.Shader, Color.white);
 
         internal static void AddQuad(LayerSubMesh mesh)
         {
