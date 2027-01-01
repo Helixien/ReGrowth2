@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VQEA_DestroyedGravExtender"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.40</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VQEA_DestroyedSmallHeatsink"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.45</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VGE_DamagedEscapePod"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.50</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VQEA_DestroyedSmallThruster"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.55</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VQEA_DestroyedSmallOxygenTank" or
+			defName="VQEA_DestroyedSmallAstrofuelTank")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.65</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VQEA_DestroyedLargeThruster"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.75</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+</Patch>

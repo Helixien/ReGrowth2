@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ShaderDef>
+		<defName>RG_BoulderShadow</defName>
+		<shaderProgram>
+			<vertexShaderFileName>RG_BoulderShadow.vert.glsl</vertexShaderFileName>
+			<fragmentShaderFileName>RG_BoulderShadow.frag.glsl</fragmentShaderFileName>
+			<useTexture>true</useTexture>
+			<blendMode>MultiplyDestination</blendMode>
+			<!-- Shade already drawn sprites. The fragment shader excludes this boulder. -->
+			<depthTest>false</depthTest>
+			<depthWrite>false</depthWrite>
+			<cullMode>None</cullMode>
+			<!-- Skip tree pixels (32) and existing sun shadows (4). Only write the shadow bit. -->
+			<stencilEnabled>true</stencilEnabled>
+			<stencilCompare>Greater</stencilCompare>
+			<stencilPassOp>Replace</stencilPassOp>
+			<stencilRef>4</stencilRef>
+			<stencilReadMask>36</stencilReadMask>
+			<stencilWriteMask>4</stencilWriteMask>
+			<renderQueue>3174</renderQueue>
+		</shaderProgram>
+	</ShaderDef>
+</Defs>

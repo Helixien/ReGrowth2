@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VGE_GravJunk"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.15</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VGE_DestroyedGravlift"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.25</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedTargetingTerminal" or
+			defName="VGE_DestroyedSmallWeaponPlatform" or
+			defName="VGE_AncientGravmine")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.30</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedCopilotConsole" or
+			defName="VGE_DestroyedEngineeringConsole" or
+			defName="VGE_DestroyedMediumWeaponPlatform" or
+			defName="VGE_DestroyedTargetingConsole")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.35</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedPilotCockpit" or
+			defName="VGE_DestroyedPilotConsole" or
+			defName="VGE_DestroyedGunnerSubpersonaCore" or
+			defName="VGE_DestroyedGravtechConsole" or
+			defName="VGE_DestroyedGravcorePowerCell" or
+			defName="VGE_DestroyedLargeWeaponPlatform")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.40</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedFlightComputer" or
+			defName="VGE_DestroyedGiantWeaponPlatform" or
+			defName="VGE_DestroyedAuxiliaryOxygenTank" or
+			defName="VGE_DestroyedAuxiliaryAstrofuelTank")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.45</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedFuelOptimizer" or
+			defName="VGE_DestroyedOxygenReclaimer" or
+			defName="VGE_DestroyedPilotBridge" or
+			defName="VGE_DestroyedMaintenanceHub" or
+			defName="VGE_DestroyedCapacitorHarmonizer")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.50</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedLifeSupportSystem" or
+			defName="VGE_DestroyedAstropurifier" or
+			defName="VGE_DestroyedGravheatAbsorber" or
+			defName="VGE_DestroyedGravjumperEngine" or
+			defName="VGE_DestroyedGravlunchCloaker" or
+			defName="VGE_DestroyedSmallElectricThruster")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.55</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedAstrofuelGenerator" or
+			defName="VGE_DestroyedGravFieldAmplifier")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.60</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedLargeHeatsink" or
+			defName="VGE_DestroyedWarComputer")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.65</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[defName="VGE_DestroyedGravcorePowerCoil"
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.70</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedAstrofuelSynthesizer" or
+			defName="VGE_DestroyedLargeElectricThruster")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.75</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedIndustrialAstrofuelGenerator" or
+			defName="VGE_DestroyedGravlockTether")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.80</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedLargeOxygenTank" or
+			defName="VGE_DestroyedLargeChemfuelTank" or
+			defName="VGE_DestroyedGravEngine")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.85</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedGiantThruster" or
+			defName="VGE_DestroyedGiantElectricThruster")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>0.95</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VGE_DestroyedGiantAstrofuelTank" or
+			defName="VGE_DestroyedGravhulkEngine" or
+			defName="VGE_AncientSignalJammer")
+			and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionAncients"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionAncients">
+				<shadowHeight>1.00</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+</Patch>

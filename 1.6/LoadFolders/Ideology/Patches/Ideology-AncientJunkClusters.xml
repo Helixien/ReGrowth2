@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/GenStepDef[defName="AncientJunkClusters"]/genStep/groups/li/things[AncientRustedCar and not(RG_AncientRustedHog)]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/GenStepDef[defName="AncientJunkClusters"]/genStep/groups/li/things[AncientRustedCar and not(RG_AncientRustedHog)]</xpath>
+			<value>
+				<RG_AncientRustedHog>0.2</RG_AncientRustedHog>
+			</value>
+		</match>
+	</Operation>
+</Patch>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="DankPyon_GreatOak" or defName="DankPyon_GreatWillow") and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<useFirstGraphicForShadow>true</useFirstGraphicForShadow>
+				<shadowHeight>0.33</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="DankPyon_GreatIter" or defName="DankPyon_GreatFir") and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<useFirstGraphicForShadow>true</useFirstGraphicForShadow>
+				<shadowHeight>0.31</shadowHeight>
+			</li>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="DankPyon_Tree_Apple" or defName="DankPyon_Tree_Lemon" or defName="DankPyon_Tree_Mulberry" or defName="DankPyon_Tree_GriffonBerry") and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+			</li>
+		</value>
+	</Operation>
+</Patch>

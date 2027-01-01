@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ShaderDef>
+		<defName>RG_RockShadowStencil</defName>
+		<shaderProgram>
+			<fragmentShaderFileName>StencilMask.frag.glsl</fragmentShaderFileName>
+			<useTexture>false</useTexture>
+			<!-- Opaque rock has already written depth. Only exposed ground passes at shadow height. -->
+			<depthTest>true</depthTest>
+			<depthWrite>false</depthWrite>
+			<colorWrite>false</colorWrite>
+			<stencilEnabled>true</stencilEnabled>
+			<!-- IndoorMask writes 23. Match its weather bits (19) and clear only the sun bit (4). -->
+			<stencilCompare>Equal</stencilCompare>
+			<stencilPassOp>Replace</stencilPassOp>
+			<stencilRef>19</stencilRef>
+			<stencilReadMask>19</stencilReadMask>
+			<stencilWriteMask>4</stencilWriteMask>
+			<!-- After the indoor/terrain masks (3160/3165), before SunShadow (3170). -->
+			<renderQueue>3166</renderQueue>
+		</shaderProgram>
+	</ShaderDef>
+	<MaterialDef>
+		<defName>RG_RockShadowStencil</defName>
+		<resourcePath>ReGrowth/RockShadowStencil</resourcePath>
+		<shader>RG_RockShadowStencil</shader>
+	</MaterialDef>
+</Defs>

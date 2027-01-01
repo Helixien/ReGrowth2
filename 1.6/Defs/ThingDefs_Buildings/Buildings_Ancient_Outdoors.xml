@@ -2,17 +2,21 @@
 <Defs>
 	<ThingDef ParentName="NonDeconstructibleAncientBuildingBase">
 		<defName>RG_AncientRustedHog</defName>
-		<label>ancient hog</label>
-		<description>An ancient, broken light reconnaissance jeep. Everything that isn't rusted away was looted long ago.</description>
+		<label>ancient military scouting jeep</label>
+		<description>The rusted remains of a light military jeep. Scouts once drove it ahead of armored columns to find safe routes. Anything useful was stripped out long ago.</description>
 		<graphicData>
 			<texPath>Things/Building/Ruins/RustedWarJeep</texPath>
 			<graphicClass>Graphic_Multi</graphicClass>
-			<drawSize>(3,5)</drawSize>
+			<!-- Preserve the sprite proportions and center the side view over the occupied cells. -->
+			<drawSize>(2.4,4)</drawSize>
+			<drawOffsetEast>(0,0,-0.15)</drawOffsetEast>
+			<drawOffsetWest>(0,0,-0.15)</drawOffsetWest>
 			<shadowData>
-				<volume>(2.5, 0.85, 4.5)</volume>
+				<volume>(1.85, 0.7, 3.5)</volume>
 			</shadowData>
 		</graphicData>
-		<size>(3,5)</size>
+		<uiIconPath>Things/Building/Ruins/RustedWarJeep_east_south</uiIconPath>
+		<size>(2,4)</size>
 		<fillPercent>0.5</fillPercent>
 		<passability>PassThroughOnly</passability>
 		<pathCost>50</pathCost>

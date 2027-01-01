@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ShaderDef>
+		<defName>RG_TreeShadow</defName>
+		<shaderProgram>
+			<vertexShaderFileName>RG_TreeShadow.vert.glsl</vertexShaderFileName>
+			<fragmentShaderFileName>RG_TreeShadow.frag.glsl</fragmentShaderFileName>
+			<useTexture>true</useTexture>
+			<blendMode>MultiplyDestination</blendMode>
+			<depthTest>false</depthTest>
+			<depthWrite>false</depthWrite>
+			<cullMode>None</cullMode>
+			<!-- Skip tree pixels (32) and existing sun shadows (4). Only write the shadow bit. -->
+			<stencilEnabled>true</stencilEnabled>
+			<stencilCompare>Greater</stencilCompare>
+			<stencilPassOp>Replace</stencilPassOp>
+			<stencilRef>4</stencilRef>
+			<stencilReadMask>36</stencilReadMask>
+			<stencilWriteMask>4</stencilWriteMask>
+			<renderQueue>3174</renderQueue>
+		</shaderProgram>
+	</ShaderDef>
+</Defs>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>/Defs/ThingDef[(defName="VCE_AppleTree" or defName="VCE_PeachTree" or defName="VCE_CherryTree" or defName="VCE_PlumTree" or defName="VCE_PearTree" or defName="VCE_BananaTree" or defName="VCE_OrangeTree") and not(modExtensions/li[@Class="ReGrowthCore.ShadowExtensionPlants"])]</xpath>
+		<success>Always</success>
+		<value>
+			<li Class="ReGrowthCore.ShadowExtensionPlants">
+				<treatAsTree>true</treatAsTree>
+			</li>
+		</value>
+	</Operation>
+</Patch>
