@@ -36,6 +36,9 @@ namespace ReGrowthCore
         internal static BitArray ReadBuildingMask(Texture2D texture, out int width, out int height) =>
             Read(texture, new Rect(0f, 0f, 1f, 1f), ThingCategory.Building, int.MaxValue, BuildingMask, out width, out height);
 
+        internal static Color[] ReadShadowMask(Texture2D texture, out int width, out int height) =>
+            Read(texture, new Rect(0f, 0f, 1f, 1f), ThingCategory.Building, 1024, ReadColors, out width, out height);
+
         private static T Read<T>(Texture2D texture, Rect region, ThingCategory category, int limit,
             Func<Texture2D, RectInt, int, T> read, out int width, out int height) where T : class
         {
