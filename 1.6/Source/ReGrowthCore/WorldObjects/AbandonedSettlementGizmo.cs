@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using RimWorld;
 using RimWorld.Planet;
-using UnityEngine;
 using Verse;
 
 namespace ReGrowthCore
@@ -34,48 +33,64 @@ namespace ReGrowthCore
             if (!IsSelectedMarker)
                 yield break;
 
-            yield return new Command_Action
+            yield return MarkerCommand("RG.HideAbandonedMarker", delete: false);
+            yield return MarkerCommand("RG.DeleteAbandonedMarker", delete: true);
+        }
+
+        private Command_Action MarkerCommand(string key, bool delete)
+        {
+            return new Command_Action
             {
-                defaultLabel = "RG.HideAbandonedMarker".Translate(),
-                defaultDesc = "RG.HideAbandonedMarker.Desc".Translate(),
-                icon = BaseContent.WhiteTex,
-                defaultIconColor = Color.magenta,
+                defaultLabel = key.Translate(),
+                defaultDesc = (key + ".Desc").Translate(),
                 groupable = false,
-                action = RequestHide
+                action = () => RequestChange(key, delete)
             };
         }
 
-        private bool CanHide()
+        private bool CanChange(bool delete)
         {
             if (!IsSelectedMarker)
                 return false;
 
             if (parent.rewards?.Count > 0)
             {
-                Messages.Message("RG.HideAbandonedMarker.Rewards".Translate(), MessageTypeDefOf.RejectInput, false);
+                Messages.Message("RG.AbandonedMarker.Rewards".Translate(), MessageTypeDefOf.RejectInput, false);
+                return false;
+            }
+
+            if (delete && AbandonedSettlementReferences.HasLinks(parent))
+            {
+                Messages.Message("RG.DeleteAbandonedMarker.Referenced".Translate(), MessageTypeDefOf.RejectInput, false);
                 return false;
             }
 
             return true;
         }
 
-        private void RequestHide()
+        private void RequestChange(string key, bool delete)
         {
-            if (!CanHide())
+            if (!CanChange(delete))
                 return;
 
             var tile = parent.Tile;
             Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                "RG.HideAbandonedMarker.Confirm".Translate(tile.ToString()),
+                (key + ".Confirm").Translate(tile.ToString()),
                 () =>
                 {
-                    if (!CanHide() || parent.Tile != tile)
+                    if (!CanChange(delete) || parent.Tile != tile)
                         return;
+
+                    if (delete)
+                    {
+                        parent.Destroy();
+                        return;
+                    }
 
                     hidden = true;
                     Find.WorldSelector.Deselect(parent);
                     Find.World.renderer.Notify_StaticWorldObjectPosChanged();
-                }, true));
+                }, delete));
         }
     }
 }
