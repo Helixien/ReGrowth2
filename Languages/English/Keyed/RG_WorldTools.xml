@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+    <RG.RemoveAbandonedMarker>DEV: Remove marker</RG.RemoveAbandonedMarker>
+    <RG.RemoveAbandonedMarker.Desc>Remove only this abandoned settlement marker. Other objects on the tile will remain.</RG.RemoveAbandonedMarker.Desc>
+    <RG.RemoveAbandonedMarker.Confirm>Permanently remove the abandoned settlement marker on tile {0}? Its abandonment date will be lost. This will leave other world objects in place and will not restore the old map.</RG.RemoveAbandonedMarker.Confirm>
+    <RG.RemoveAbandonedMarker.Rewards>This marker still holds rewards. Collect them before removing it.</RG.RemoveAbandonedMarker.Rewards>
+    <RG.RemoveAbandonedMarker.Referenced>A quest, message or archive entry is linked to this marker. It cannot be removed safely.</RG.RemoveAbandonedMarker.Referenced>
+</LanguageData>
