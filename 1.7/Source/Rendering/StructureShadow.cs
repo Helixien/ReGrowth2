@@ -27,7 +27,7 @@ namespace ReGrowthCore
         }
 
         public static bool TryGet(Thing thing, Graphic graphic, Rot4 facing, float extraRotation,
-            out StructureShadow shadow, ShadowExtensionBuildings building = null)
+            out StructureShadow shadow, string shadowMaskPath = null, bool allowRectangle = false)
         {
             shadow = default;
             if (graphic is Graphic_RandomRotated rotated)
@@ -45,9 +45,9 @@ namespace ReGrowthCore
             if (graphic is Graphic_Linked linked)
             {
                 var material = linked.MatSingleFor(thing);
-                var parts = BuildingShadowMask.ForMaterial(building?.shadowMaskPath, material);
+                var parts = BuildingShadowMask.ForMaterial(shadowMaskPath, material);
                 var shape = parts == null ? ShadowAtlas.ForMaterial(material, thing, linked) : null;
-                if (building == null && (shape == null || shape == ShadowOutline.Rectangle))
+                if (parts == null && !allowRectangle && (shape == null || shape == ShadowOutline.Rectangle))
                     return false;
                 shadow = new StructureShadow(shape ?? ShadowOutline.Rectangle, Quaternion.identity, Vector2.one,
                     false, Vector3.zero, linked: true, mask: parts);
@@ -58,9 +58,9 @@ namespace ReGrowthCore
                 return false;
 
             var source = graphic.MatAt(facing, thing);
-            var mask = BuildingShadowMask.ForMaterial(building?.shadowMaskPath, source);
+            var mask = BuildingShadowMask.ForMaterial(shadowMaskPath, source);
             var outline = mask == null ? ShadowAtlas.ForMaterial(source) : null;
-            if (outline == null && building == null)
+            if (outline == null && mask == null && !allowRectangle)
                 return false;
 
             var size = graphic.drawSize;

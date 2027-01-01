@@ -21,7 +21,7 @@ namespace ReGrowthCore
                 && def.GetModExtension<ShadowExtensionAncients>() is { } extension && ShadowEligibility.NeedsShadow(def))
             {
                 ShadowRenderer.TryRenderStructure(__instance, __instance.Graphic, extension.shadowHeight,
-                    __instance.Rotation, 0f, layer, default);
+                    __instance.Rotation, 0f, layer, default, shadowMaskPath: extension.shadowMaskPath);
             }
         }
     }

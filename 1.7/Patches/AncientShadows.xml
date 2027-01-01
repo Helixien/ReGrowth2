@@ -5,6 +5,7 @@
 		<value>
 			<li Class="ReGrowthCore.ShadowExtensionAncients">
 				<shadowHeight>0.5</shadowHeight>
+				<shadowMaskPath>ReGrowth/ShadowMasks/AncientRazorWire</shadowMaskPath>
 			</li>
 		</value>
 	</Operation>
