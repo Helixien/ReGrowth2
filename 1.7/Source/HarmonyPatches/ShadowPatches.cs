@@ -21,6 +21,7 @@ namespace ReGrowthCore
             bool extensions = Enabled(ShadowSystem.Walls | ShadowSystem.GlassWalls)
                 && Enabled(ShadowEligibility.BuildingExtensionSystems);
             Set(typeof(Thing_Print_StructureShadow_Patch), Enabled(ShadowSystem.Ancients) || extensions);
+            Set(typeof(SectionLayer_SunShadows_Door_Patch), doors);
             Set(typeof(Building_Door_DrawMovers_Patch), doors);
             Set(typeof(DoorGraphic_Draw_Patch), doors);
             Set(typeof(Plant_Print_Patch), Enabled(ShadowSystem.Trees));

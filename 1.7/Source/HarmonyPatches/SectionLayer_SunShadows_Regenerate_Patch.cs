@@ -45,4 +45,23 @@ namespace ReGrowthCore
 
         private static void Postfix(SectionLayer __instance) => SectionShadow.Finish(__instance);
     }
+
+    [HarmonyPatch("Verse.SectionLayer_SunShadows", nameof(SectionLayer.Regenerate), MethodType.Normal)]
+    internal static class SectionLayer_SunShadows_Door_Patch
+    {
+        private static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
+        {
+            // Only replace the neighbor comparisons that decide whether to skip an edge.
+            var neighborHeight = AccessTools.Method(typeof(SectionShadow), nameof(SectionShadow.NeighborHeight));
+            return new CodeMatcher(instructions)
+                .MatchStartForward(
+                    CodeMatch.LoadsField(AccessTools.Field(typeof(Thing), nameof(Thing.def))),
+                    CodeMatch.LoadsField(AccessTools.Field(typeof(ThingDef), nameof(ThingDef.staticSunShadowHeight))),
+                    CodeMatch.IsLdloc(),
+                    new CodeMatch(i => i.opcode == OpCodes.Bge_Un || i.opcode == OpCodes.Bge_Un_S))
+                .Repeat(match => match.SetAndAdvance(OpCodes.Ldarg_0, null).SetAndAdvance(OpCodes.Call, neighborHeight),
+                    _ => Log.Error("[ReGrowth] Neighbor shadow height checks not found in SectionLayer_SunShadows.Regenerate"))
+                .InstructionEnumeration();
+        }
+    }
 }

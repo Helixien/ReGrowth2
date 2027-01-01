@@ -61,6 +61,21 @@ namespace ReGrowthCore
             layers.Clear();
         }
 
+        private static LayerState VisibleState(Building building, SectionLayer layer)
+        {
+            var state = layers.GetOrCreateValue(layer);
+            state.Require(layer, MapMeshFlagDefOf.FogOfWar);
+            return building.Position.Fogged(building.Map) ? null : state;
+        }
+
+        internal static float NeighborHeight(Building neighbor, SectionLayer layer)
+        {
+            // A moving door panel leaves the end of the adjacent wall exposed, even when closed.
+            float height = neighbor.def.staticSunShadowHeight;
+            return neighbor is Building_Door door && height > 0f
+                && VisibleState(door, layer) != null && DoorShadow.CanDraw(door) ? 0f : height;
+        }
+
         internal static float PrintShadowOrGetHeight(float height, Building building, SectionLayer layer, int x, int z)
         {
             if (height <= 0f)
@@ -72,12 +87,11 @@ namespace ReGrowthCore
             if (system == ShadowSystem.None)
                 return height;
 
-            var state = layers.GetOrCreateValue(layer);
-            state.Require(layer, MapMeshFlagDefOf.FogOfWar);
-            var map = building.Map;
-            if (building.Position.Fogged(map))
+            var state = VisibleState(building, layer);
+            if (state == null)
                 return height;
 
+            var map = building.Map;
             state.Require(layer, MapMeshFlagDefOf.Terrain);
             var cell = new IntVec3(x, 0, z);
             var root = cell == building.Position;
