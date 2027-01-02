@@ -13,25 +13,18 @@ namespace ReGrowthCore
     {
         public static void Postfix(ref AcceptanceReport __result, ThingDef plantDef, IntVec3 c, Map map, ref Thing blockingThing, bool canWipePlantsExceptTree = false, bool writeNoReason = false)
         {
-            var extension = plantDef?.GetModExtension<PlantExtension>();
-            if (extension != null)
-            {
-                if (extension.terrainListToGrowOnly != null)
-                {
-                    var terrain = c.GetTerrain(map);
-                    if (!extension.terrainListToGrowOnly.Contains(terrain))
-                    {
-                        if (!writeNoReason)
-                        {
-                            __result = "RG.TerrainNotSupported".Translate(terrain.LabelCap, plantDef.label);
-                        }
-                        else
-                        {
-                            __result = false;
-                        }
-                    }
-                }
-            }
+            if (!__result.Accepted) return;
+
+            var allowedTerrains = plantDef?.GetModExtension<PlantExtension>()?.terrainListToGrowOnly;
+            if (allowedTerrains == null) return;
+
+            var terrain = c.GetTerrain(map);
+            if (allowedTerrains.Contains(terrain)) return;
+
+            if (writeNoReason)
+                __result = false;
+            else
+                __result = "RG.TerrainNotSupported".Translate(terrain.LabelCap, plantDef.label);
         }
     }
 }

@@ -9,6 +9,12 @@
 - If the user asks a question and also explicitly requests work, answer the question first and carry out only the requested work.
 - If it is unclear whether the user wants an explanation or an action, answer what you can and ask before acting.
 
+## Wiki entries
+
+- Wiki entries serve only to explain what each field is and what it does. Include a short XML example when it helps show how to use the fields.
+- Follow the [Vanilla Expanded Framework wiki](https://github.com/Vanilla-Expanded/VanillaExpandedFramework/wiki) for structure and wording. Keep the language neutral and focused on usage.
+- Never include audit reports, findings, known issues, troubleshooting, workarounds, recommendations or notes about anything the user chose to leave unchanged. Keep those discussions in chat.
+
 ## Developer gizmos
 
 - When the user asks for a "pink square", use RimWorld's vanilla pink square with a red X, as on `DEV: Toggle power on`. Leave `Command_Action.icon` unset and keep the default tint so RimWorld draws `BaseContent.BadTex`. Show these gizmos only when `Prefs.DevMode` is enabled.

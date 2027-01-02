@@ -9,9 +9,12 @@ namespace ReGrowthCore
 {
     public class PlantExtension : DefModExtension
     {
+        private const float DefaultMinLeaflessTemperature = -18f;
+        private const float DefaultMaxLeaflessTemperature = -10f;
+
         public List<TerrainDef> terrainListToGrowOnly;
-        public float minLeaflessTemperature = -18f;
-        public float maxLeaflessTemperature = -10f;
+        public float minLeaflessTemperature = DefaultMinLeaflessTemperature;
+        public float maxLeaflessTemperature = DefaultMaxLeaflessTemperature;
         public float minDieOfHeatTemperature = 45f;
         public float maxDieOfHeatTemperature = 50f;
         public bool plantRestEnabled = true;
@@ -20,6 +23,10 @@ namespace ReGrowthCore
         public bool diesFromColdTemperature = true;
         public bool diesFromHeatTemperature = false;
         public bool ignoresLightForGrow = false;
+
+        internal bool UsesVanillaColdThreshold =>
+            minLeaflessTemperature == DefaultMinLeaflessTemperature &&
+            maxLeaflessTemperature == DefaultMaxLeaflessTemperature;
     }
 
     public class PlantExpandable : Plant
@@ -31,11 +38,16 @@ namespace ReGrowthCore
             get
             {
                 var extension = Extension;
-                if (extension.plantRestEnabled)
-                {
-                    return GenLocalDate.DayPercent(this) < extension.restEndsInDayPct || GenLocalDate.DayPercent(this) > extension.restBeginsInDayPct;
-                }
-                return false;
+                if (!extension.plantRestEnabled) return false;
+
+                float start = extension.restBeginsInDayPct;
+                float end = extension.restEndsInDayPct;
+                if (start == end) return false;
+
+                float now = GenLocalDate.DayPercent(this);
+                return start < end
+                    ? now > start && now < end
+                    : now > start || now < end;
             }
         }
 
@@ -49,7 +61,8 @@ namespace ReGrowthCore
             {
                 MakeLeafless(LeaflessCause.NoPollution);
             }
-            else if (Extension.diesFromColdTemperature && base.AmbientTemperature < LeaflessTemperatureThresh)
+            else if (Extension.diesFromColdTemperature && this.GetRoom()?.UsesOutdoorTemperature == true
+                && AmbientTemperature < LeaflessTemperatureThresh)
             {
                 MakeLeafless(LeaflessCause.Cold);
             }
@@ -86,6 +99,8 @@ namespace ReGrowthCore
             get
             {
                 var extension = Extension;
+                if (extension.UsesVanillaColdThreshold)
+                    return base.LeaflessTemperatureThresh;
 
                 return Rand.RangeSeeded(extension.minLeaflessTemperature, extension.maxLeaflessTemperature, thingIDNumber ^ 838051265);
             }
