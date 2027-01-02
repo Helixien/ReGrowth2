@@ -1,19 +1,17 @@
 using RimWorld;
 using RimWorld.Planet;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Reflection;
 using Verse;
 
 namespace ReGrowthCore
 {
+	// Keep the original public fields for existing XML and compiled mods.
 	public class BiomesKitControl : DefModExtension
 	{
 		public List<BiomeDef> spawnOnBiomes = new List<BiomeDef>();
 		public int? biomePriority;
-		public string materialPath = "World/MapGraphics/Default";
+		public string materialPath = WorldMapExtension.DefaultMaterialPath;
 		public bool forested = false;
 		public bool uniqueHills = false;
 		public float forestSnowyBelow = -9999;
@@ -71,5 +69,27 @@ namespace ReGrowthCore
 		public double perlinLacunarity;
 		public double perlinPersistence;
 		public int perlinOctaves;
+
+		internal void AddMissingExtensions(BiomeDef biome)
+		{
+			AddIfMissing<BiomeGenerationExtension>(biome);
+			AddIfMissing<WorldMapExtension>(biome);
+		}
+
+		// Copy legacy settings once at startup. An explicit extension takes precedence for its own group.
+		private void AddIfMissing<T>(BiomeDef biome) where T : DefModExtension, new()
+		{
+			if (biome.HasModExtension<T>())
+				return;
+
+			var extension = new T();
+			foreach (var field in typeof(T).GetFields(BindingFlags.Instance | BindingFlags.Public))
+			{
+				var legacy = typeof(BiomesKitControl).GetField(field.Name);
+				if (legacy?.FieldType == field.FieldType)
+					field.SetValue(extension, legacy.GetValue(this));
+			}
+			biome.modExtensions.Add(extension);
+		}
 	}
 }

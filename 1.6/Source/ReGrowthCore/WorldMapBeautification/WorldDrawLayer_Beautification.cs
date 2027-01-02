@@ -56,7 +56,7 @@ namespace ReGrowthCore
                 Tile singleTile = worldGrid[i];
                 Vector3 tileCenter = Find.WorldGrid.GetTileCenter(singleTile.tile);
 
-                if (singleTile.PrimaryBiome?.GetModExtension<BiomesKitControl>() is { } modExt)
+                if (singleTile.PrimaryBiome?.GetModExtension<WorldMapExtension>() is { } modExt)
                 {
                     bool hillDrawn = false;
 
@@ -162,7 +162,7 @@ namespace ReGrowthCore
                     }
 
                     // --- Custom Material Overlay ---
-                    if (modExt.materialPath != "World/MapGraphics/Default")
+                    if (modExt.materialPath != WorldMapExtension.DefaultMaterialPath)
                     {
                         Material mat = MaterialPool.MatFrom(modExt.materialPath, ShaderDatabase.WorldOverlayTransparentLit,
                             modExt.materialLayer);

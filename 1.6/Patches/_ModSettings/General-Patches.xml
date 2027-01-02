@@ -660,29 +660,11 @@
 		<category>RG_GeneralSettings</category>
 		<order>35</order>
 		<operations>
-			<!-- Add the custom WorldGenStepDef -->
-			<li Class="PatchOperationAdd">
-				<xpath>/Defs</xpath>
-				<value>
-					<WorldGenStepDef>
-						<defName>BiomesKitWorldGenStep</defName>
-						<order>999</order>
-						<worldGenStep Class="ReGrowthCore.LateBiomeWorker"/>
-					</WorldGenStepDef>
-				</value>
-			</li>
-			<!-- Add the custom WorldGenStepDef to the Surface PlanetLayerDef -->
-			<li Class="PatchOperationAdd">
-				<xpath>/Defs/PlanetLayerDef[defName="Surface"]/worldGenSteps</xpath>
-				<value>
-					<li>BiomesKitWorldGenStep</li>
-				</value>
-			</li>
 			<!-- ================ Temperate Biomes ================ -->
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="TemperateForest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSparseBelow>1100</forestSparseBelow>
@@ -703,7 +685,7 @@
 			<li Class="PatchOperationAddModExtension" MayRequire="Ludeon.RimWorld.Odyssey">
 				<xpath>/Defs/BiomeDef[defName="Grasslands"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSparseBelow>1100</forestSparseBelow>
@@ -721,7 +703,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="TemperateSwamp"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<mountainsSemiSnowyBelow>10</mountainsSemiSnowyBelow>
@@ -740,7 +722,7 @@
 			<li Class="PatchOperationAddModExtension" MayRequire="Ludeon.RimWorld.Odyssey">
 				<xpath>/Defs/BiomeDef[defName="Glowforest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSparseBelow>1100</forestSparseBelow>
@@ -762,7 +744,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="BorealForest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSnowyBelow>0</forestSnowyBelow>
@@ -788,7 +770,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="Tundra"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSnowyBelow>0</forestSnowyBelow>
@@ -814,7 +796,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="ColdBog"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<snowpilesBelow>-15</snowpilesBelow>
@@ -837,7 +819,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="IceSheet"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<uniqueHills>true</uniqueHills>
 						<snowpilesBelow>999</snowpilesBelow>
 						<mountainsSnowyBelow>-5</mountainsSnowyBelow>
@@ -857,7 +839,7 @@
 			<li Class="PatchOperationAddModExtension" MayRequire="Ludeon.RimWorld.Odyssey">
 				<xpath>/Defs/BiomeDef[defName="GlacialPlain"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<snowpilesBelow>999</snowpilesBelow>
@@ -879,7 +861,7 @@
 			<li Class="PatchOperationAddModExtension" MayRequire="Ludeon.RimWorld.Odyssey">
 				<xpath>/Defs/BiomeDef[defName="Scarlands"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<uniqueHills>true</uniqueHills>
 						<mountainsSemiSnowyBelow>10</mountainsSemiSnowyBelow>
 						<impassableSemiSnowyBelow>25</impassableSemiSnowyBelow>
@@ -898,7 +880,7 @@
 			<li Class="PatchOperationAddModExtension" MayRequire="Ludeon.RimWorld.Odyssey">
 				<xpath>/Defs/BiomeDef[defName="LavaField"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<uniqueHills>true</uniqueHills>
 						<materialRandomRotation>false</materialRandomRotation>
 						<smallHillSizeMultiplier>1.5</smallHillSizeMultiplier>
@@ -911,7 +893,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="AridShrubland"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestDenseAbove>1800</forestDenseAbove>
@@ -929,7 +911,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="Desert"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestDenseAbove>500</forestDenseAbove>
@@ -953,7 +935,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="ExtremeDesert"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<uniqueHills>true</uniqueHills>
 						<mountainsSemiSnowyBelow>10</mountainsSemiSnowyBelow>
 						<impassableSemiSnowyBelow>25</impassableSemiSnowyBelow>
@@ -975,7 +957,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="TropicalRainforest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestDenseAbove>3500</forestDenseAbove>
@@ -992,7 +974,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="TropicalSwamp"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<mountainsSemiSnowyBelow>10</mountainsSemiSnowyBelow>
@@ -1010,7 +992,7 @@
 			<li Class="PatchOperationAddModExtension">
 				<xpath>/Defs/BiomeDef[defName="RG_AspenForest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSparseBelow>1100</forestSparseBelow>
@@ -1027,7 +1009,7 @@
 			<li Class="PatchOperationAddModExtension" MayRequire="ReGrowth.BOTR.BoilingForest">
 				<xpath>/Defs/BiomeDef[defName="RG_BoilingForest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSparseBelow>1100</forestSparseBelow>
@@ -1045,7 +1027,7 @@
 			<li Class="PatchOperationAddModExtension" MayRequireAnyOf="DankPyon.Medieval.Overhaul">
 				<xpath>/Defs/BiomeDef[defName="DankPyon_DarkForest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSnowyBelow>1</forestSnowyBelow>
@@ -1072,7 +1054,7 @@
 			<!--<li Class="PatchOperationAddModExtension" MayRequireAnyOf="DankPyon.Medieval.Overhaul">
 				<xpath>/Defs/BiomeDef[defName="DankPyon_AncientForest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestDenseAbove>1100</forestDenseAbove>
@@ -1090,7 +1072,7 @@
 			<li Class="PatchOperationAddModExtension" MayRequire="Neronix17.Outland.ToxicForest">
 				<xpath>/Defs/BiomeDef[defName="Outland_ToxicForest"]</xpath>
 				<value>
-					<li Class="ReGrowthCore.BiomesKitControl">
+					<li Class="ReGrowthCore.WorldMapExtension">
 						<forested>true</forested>
 						<uniqueHills>true</uniqueHills>
 						<forestSparseBelow>1100</forestSparseBelow>
@@ -1110,7 +1092,7 @@
 			</li>
 			<!-- ================ Winter Taiga Biome ================ -->
 			<!--			<li Class="PatchOperationAdd" MayRequire="reel.FrozenForest">
-				<xpath>/Defs/BiomeDef[defName = "WinterTaiga"]/modExtensions/li[@Class="ReGrowthCore.BiomesKitControl"]</xpath>
+				<xpath>/Defs/BiomeDef[defName = "WinterTaiga"]/modExtensions/li[@Class="ReGrowthCore.WorldMapExtension"]</xpath>
 				<value>
 					<forested>true</forested>
 					<uniqueHills>true</uniqueHills>

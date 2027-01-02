@@ -4,7 +4,19 @@
 		<defName>RG_AspenForest</defName>
 		<label>aspen forest</label>
 		<description>Forests of genetically modified aspen trees, keeping their colourful leaves nearly all year. Despite the harsh winters and colder summers, aspen forests sustain a diverse population of small and large animals.</description>
-		<workerClass>ReGrowthCore.BiomeWorker_AspenForest</workerClass>
+		<workerClass>ReGrowthCore.UniversalBiomeWorker</workerClass>
+		<modExtensions>
+			<li Class="ReGrowthCore.BiomeGenerationExtension">
+				<minTemperature>-5</minTemperature>
+				<maxTemperature>0</maxTemperature>
+				<minRainfall>300</minRainfall>
+				<scoring>
+					<temperatureWeight>-1</temperatureWeight>
+					<minNoise>0.05</minNoise>
+					<noiseWeight>1</noiseWeight>
+				</scoring>
+			</li>
+		</modExtensions>
 		<animalDensity>2.5</animalDensity>
 		<plantDensity>0.40</plantDensity>
 		<settlementSelectionWeight>0.9</settlementSelectionWeight>
